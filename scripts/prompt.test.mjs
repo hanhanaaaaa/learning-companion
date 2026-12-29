@@ -102,6 +102,52 @@ test('prompt text is static and never interpolates unrelated settings data', () 
   assert.equal(withExtra.includes('{{'), false)
 })
 
+test('visualization guidance follows the saved toggle and explicit off forbids mathviz output', () => {
+  const plain = buildTeachingPrompt({ teachingEnabled: true, style: 'natural' })
+  const visual = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: true })
+  const explicitOff = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: false })
+  assert.equal(plain.includes('mathviz'), false)
+  assert.equal(plain.includes('augmentedColumn'), false)
+  assert.equal(visual.includes('mathviz'), true)
+  assert.match(visual, /gaussian/)
+  assert.match(visual, /augmentedColumn/)
+  assert.match(visual, /determinant/)
+  assert.match(visual, /不要提前|不要在出题时|不要在出题时就把/)
+  assert.equal(buildTeachingPrompt({ teachingEnabled: false, style: 'natural', visualizationEnabled: true }), '')
+  assert.match(explicitOff, /可视化讲解已关闭/)
+  assert.match(explicitOff, /不要输出 `mathviz`/)
+  assert.equal(explicitOff.includes('augmentedColumn'), false)
+  assert.notEqual(explicitOff, plain)
+  assert.equal(buildTeachingPrompt({ teachingEnabled: false, style: 'natural', visualizationEnabled: false }), '')
+  assert.equal(buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: 'true' }), plain)
+  assert.equal(buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: undefined }), plain)
+})
+
+test('all three styles remain distinct with visualization guidance enabled', () => {
+  const built = Object.fromEntries(
+    SUPPORTED_STYLES.map((style) => [style, buildTeachingPrompt({ teachingEnabled: true, style, visualizationEnabled: true })]),
+  )
+  assert.equal(new Set(Object.values(built)).size, 3)
+  assert.match(built.natural, /自然引导/)
+  assert.match(built.concise, /简明直接/)
+  assert.match(built.strict, /严格循序/)
+})
+
+test('visualization guidance stays static even when unrelated data is present', () => {
+  const expected = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: true })
+  const withExtra = buildTeachingPrompt({
+    teachingEnabled: true,
+    style: 'natural',
+    visualizationEnabled: true,
+    chatLog: 'SECRET_CHAT_MARKER',
+    cookie: 'SECRET_COOKIE_MARKER',
+    updatedAt: 123,
+  })
+  assert.equal(withExtra, expected)
+  assert.equal(withExtra.includes('SECRET_'), false)
+  assert.equal(withExtra.includes('{{'), false)
+})
+
 let failed = 0
 for (const [name, fn] of tests) {
   try {

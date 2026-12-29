@@ -1,9 +1,10 @@
-# Learning Companion 技术报告（第三阶段）
+# Learning Companion 技术报告（第三、四阶段）
 
 - 更新时间：2026-12-29
 - 对应宿主：DeepSeek Harness `0.3.0-rc.5`
-- 对应插件：`@local/learning-companion` `0.3.0`
-- 本阶段范围：自然教学人格、三种讲解风格、动态系统提示词注入、原生教学 Skill；不包含第四阶段的可视化、互动练习卡或学习进度。
+- 对应插件：`@local/learning-companion` `0.4.0`
+- 本阶段范围：自然教学人格、三种讲解风格、动态系统提示词注入、原生教学 Skill，以及第四阶段的数学可视化；不包含互动练习卡、Java 可视化或学习进度。
+- 第 1–8 节为第三阶段主体；第 9 节记录第四阶段的增量实现与接口。
 
 ## 1. 设计目标与约束
 
@@ -228,9 +229,97 @@ DSH skill catalog → 从已注册 Skill 生成（无需本插件拼装）
 
 ## 8. 暂未做 / 下一步
 
-- 第四阶段：LaTeX 数学可视化组件、矩阵高斯消元逐步演示等。
+- 第四阶段已在第 9 节完成并实测；等待审查。
 - 第五阶段：互动题卡、判题、错题重练。
 - 第六阶段：Java 可视化。
 - 第七阶段：学习记录与掌握状态。
 - 第八阶段：重新启动 Harness 的整机验收、稳定性与兼容性。
 - 等 ChatGPT 审查后再进入下一阶段；本阶段按约定暂停。
+
+## 9. 第四阶段：数学可视化引擎
+
+### 9.1 范围与结果
+
+第四阶段没有引入 Mermaid/Canvas/Java 等通用图库，而是先交付用户优先级最高的数学图。LaTeX 继续由 DSH 自带 Markdown 渲染；新增一个有严格输入协议的本地 SVG/React 可视化层。真实测试与缺陷复盘见 [`FOURTH_STAGE_VERIFICATION.md`](FOURTH_STAGE_VERIFICATION.md)。
+
+本阶段新增文件与改动：
+
+- `client.js`：`VIZ_LIMITS`、`parseMathViz`、矩阵编辑草稿、8 种图组件、`MathVizFenceLayer`、fence 注册、按需样式与 i18n 文案。
+- `prompt.js`：`VISUAL_GUIDANCE` 与 `VISUAL_OFF_GUIDANCE`；`buildTeachingPrompt` 在可视化开启/关闭时选择不同段落。
+- `teaching-companion/SKILL.md` 与 `references/visualization-guidelines.md`：从第三阶段的“暂无图形组件”更新为第四阶段真实边界。
+- `scripts/mathviz.test.mjs`：28 个纯函数/协议/注册测试；`scripts/prompt.test.mjs` 扩到 10 个；`scripts/skill.test.mjs` 仍为 5 个。
+- `package.json` 版本 `0.4.0`；其它包文件清单没有新增依赖。
+
+### 9.2 官方接口：UI Slot `conversation.chat.markdown.fence`
+
+安装版 `dsh-ui-slots` 与既有 chat bundle 表明，`conversation.chat.markdown.fence` 是 **keyed、transformed、list**：渲染器通过 `key` 对应围栏语言，并可以包装 `props.children`。本插件使用：
+
+```js
+ctx.slots.inject('conversation.chat.markdown.fence', () =>
+  ctx.slots.register(
+    {
+      name: 'conversation.chat.markdown.fence',
+      key: 'mathviz',
+      id: '@local/learning-companion/fence/mathviz',
+      locale: 'learningCompanion',
+    },
+    MathVizFenceLayer,
+  ),
+)
+```
+
+- 不为 `diff` / `math` / `patch` 等已有 key 建层，也不去重写 `conversation.chat.node`。只处理 `mathviz` 围栏，未知/其他围栏仍走 DSH 原渲染。
+- 注册位于原有 `ctx.slots.inject(...)` 中，由 Cordis 作用域拥有；禁用/卸载时自动清理。没有直接查找/替换聊天 DOM，没有注入全局 CSS 以外的副作用。
+- 样式统一定界在 `.lc-viz*` 与 `.lc-vizScope` 内，适配现有主题 token；不覆盖 DSH 的通用元素。
+- `streaming === true` 时组件返回 `props.children`（保留原代码块渲染），等回答完成后再显示图卡，避免半截 JSON 被误报为错误。
+
+### 9.3 提示词与开关
+
+`prompt.js` 的可视化段落只在 `teachingEnabled === true` 时参与构建：
+
+- `visualizationEnabled === true`：加入 `VISUAL_GUIDANCE`。它说明何时值得配图、8 种 kind 的合法 JSON 字段与上限、题未作答前不泄露答案、不编造不存在的组件、不要把 JSON 源码给学生看。
+- `visualizationEnabled === false`：加入 `VISUAL_OFF_GUIDANCE`，明确不允许本轮输出 `mathviz`，改用文字/LaTeX；仅“移除开启指导”不够（真实测试中模型沿用了上文习惯）。
+- `visualizationEnabled` 缺省（老存储记录）：不追加可视化段落，保持第三阶段行为；这是为了兼容升级前的记录。`reset` 会写入 `true`。
+- 三个风格段落拼接在共享人格与可视化段落之后，变化不会互相覆盖；`prompt.test.mjs` 验证了三种风格在可视化开启时仍两两不同。
+
+**边界（重要）**：关闭可视化是**提示词层控制**，不是硬性拦截。若模型无视提示或用户手写 `mathviz` 围栏，fence 仍会渲染。第四阶段未加客户端设置读取/硬拦截，以免把设置状态再跨进程同步进渲染层。该限制已经写入实测报告和 TODO。
+
+### 9.4 输入协议与安全边界
+
+`MathVizFenceLayer` 对 `code` 调用 `parseMathViz(code)`，只有返回 `{ ok: true, value }` 才交给图组件：
+
+- JSON 只接受普通对象；`kind` ∈ {matrix, gaussian, determinant, vector, transform, function, derivation}；未知键会被拒绝（不静默忽略拼写错误）。
+- 数值必须为有限数且绝对值 ≤ `VIZ_LIMITS.maxNumber`（100000）；拒绝字符串数字、`null`、NaN、Infinity 与超限值。
+- 矩阵统一校验非空、每行等长、行/列数上限：matrix 6×8、gaussian 8×10、determinant 4×4、transform 2×2；拒绝空数组、非方阵行列式、越界 `augmentedColumn`。
+- `matrix.show` 仅可含 `rank` / `det`；`det` 只对 2–6 阶方阵显示，非方阵忽略；`transform` 只能是 2×2。
+- `vector` 只接受 2 个分量、1–6 个向量、非空名字（≤32 字）；`derivation` 1–20 步；`title` ≤80 字、`note` ≤240 字。
+- `gaussian.target` 只接受 `echelon` / `rref`；`augmentedColumn` 省略时无竖线，否则 1…列数−1。
+- `function.expression` 长度 ≤160；只接受 `x`、数字、`pi`、`e`、`+ - * / ^`、括号、空白，以及 `sin cos tan exp ln sqrt abs`。隐式乘法（如 `2x`、`2(x+1)`、`x sin(x)`）由解析器支持。未知标识符（如 `y`、`import`）被拒绝。
+- 函数解析器是词法 + 递归下降（表达式/项/一元/幂/主表达式/调用）生成 AST，再递归求值。它没有 `eval`、`Function`、正则 `replace` 执行或宿主对象访问。
+- 图只使用 SVG 元素、有限坐标、有限的点/刻度；每个输入/函数编译结果缓存；不存在 `setInterval`，步进播放只用清理过的 `setTimeout`。
+- 卡片不接收 HTML/SVG 源；标题、note、标签、公式都是 React 文本节点。异常会被 `VizErrorBoundary` 兜住，显示与解析失败相同的安全错误卡和源码；不把错误堆栈或 HTML 交给浏览器渲染。
+- 测试与审计：`mathviz.test.mjs` 覆盖畸形 JSON、越界、非法 kind/字段、函数恶意标识符、解析拒绝等；源码审计未发现 `eval`、`new Function`、`innerHTML`、`dangerouslySetInnerHTML`。
+
+### 9.5 数值与步骤算法
+
+- **数格式**：`vizFormatNumber` 对 -0、接近整数、很小的值、±0 与有限范围做稳定四舍五入；步骤里的分数不强制保留分母（与用户看到的数值一致，避免假精确）。
+- **秩**：高斯消元得到阶梯形后统计非零行（容许 1e-9 浮点误差）；`rank` 结果用于卡片摘要。
+- **行列式**：2×2 直接 `ad−bc`；一般小方阵递归按第一行展开/余子式。`buildDeterminantSteps` 每步给 `termIndex`、`sign`、`element`、`minor`、`minorDet`、`partial`、`total`；最多显示前 4 步（阶数 ≤4）。空项/零元素有对应说明。纯函数测试覆盖 1×1、2×2、3×3、含零元素与非法非方阵。
+- **高斯消元**：`buildGaussianSteps` 先复制矩阵，再对每列找主元（优先当前行，最大绝对值可用），交换、归一、消去；保存每一步的 `phase`（原始/交换/归一/消元/完成）、`pivotRow`、`pivotColumn`、`description`、`matrix`、`activeRows`。`target='rref'` 会额外向上消去；`echelon` 停止在阶梯形。结束分析 `rankA`、`rankAugmented`、`pivotColumns`、`inconsistent`；无解判定为增广列出现主元。步骤最多受矩阵 8×10 约束；1×1、已阶梯形、全零矩阵、无解、无穷多解、需要换行等都有单测。
+- **变换**：对单位正方形四角与 e₁/e₂ 应用 2×2 矩阵；显示变换后的多边形、基向量像、det 与面积缩放（|det|）。输入编辑修改副本，不修改原 spec；非法草稿不收。  
+- **函数图**：采样 241 个点（与宽度无关的固定上限）；跳过非有限/超出 y 范围的 segment 防竖直连线；y 范围可由 `yRange` 指定，否则围绕可见值取 nice 范围；坐标刻度由 `vizTicks` 生成。定义域由 spec 的 `domain` 给定，界面只编辑表达式。
+- **矩阵编辑**：`vizDraftMatrix` 保留草稿字符串；`vizParseDraftMatrix` 接受整数/小数（包含负号与常见空白），拒绝空、非数字、超限；只有全部合法时才提交，避免边打字触发 NaN。`恢复原值` 回到当前 spec。  
+- **推导**：顺序展示 `steps[i]`；只有公式与 note，无 LaTeX 之外的可执行内容；支持原样显示不支持 LaTeX 的文本（降级为纯文本）。
+
+### 9.6 交互与渲染验收
+
+`FOURTH_STAGE_VERIFICATION.md` 的 2.3 表逐条记录了真实会话：高斯 2/2、下一步/上一步/重播/暂停；矩阵编辑与恢复；3×3 行列式步骤；向量箭头；变换初始/编辑；函数图与表达式编辑；推导步骤；畸形 JSON 回退；开关关闭；恢复默认再打开。真实会话 ID 为 `session-57223714-e7d2-4b2a-b336-8bed85b06d15`，转录与截图索引见该报告第 6 节。
+
+### 9.7 已知限制
+
+1. 关闭可视化仅为提示词约束，fence 渲染器始终注册；未做硬拦截。
+2. 函数定义域不可在卡内编辑；只可改表达式。
+3. 行列式 3×3 测试中模型在 1/4 步正文提前写了最终值 4，图/文的去重仍可改进。
+4. 模型有一次将定义域口述为“`[0,5]` 之外的 `[-5,5]`”；卡片数据实际正确。
+5. 没有集成 Mermaid、思维导图、知识关系图、Java 执行等；没有做第五至第八阶段。
+6. 未验证真正重启 Harness、跨模型/预设、长对话、多窗口并发、移动端与完整无障碍审计。

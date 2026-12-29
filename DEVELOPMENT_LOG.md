@@ -78,3 +78,62 @@
 - 测试 2 的提示梯度可以更轻一点再让学生试；测试 4 额外加载 `my-study-playbook` 可进一步收紧。
 - 实际退出再重启 Harness（第八阶段）、跨模型、长对话稳定性、多窗口并发、自动恢复（不重载）未验证。
 - 第四至第八阶段所有功能均未开始或未完成，见 `TODO.md`。
+
+## 2026-12-29 · 第四阶段：数学可视化引擎
+
+> 本次只做第四阶段：数学可视化；没有提前开发互动练习、Java 可视化或学习记录。第三阶段的教学人格、风格、Skill 与第二阶段设置/存储全部保留。
+
+### 1. 先读现状与接口
+
+- 阅读当前 `client.js`、`prompt.js`、`skill.js`、`scripts/*.test.mjs`、`PROJECT_STATUS.md`、第三阶段实测报告及 `teaching-companion/` 边界。
+- 核实安装版 `conversation.chat.markdown.fence`：keyed、transformed、list，按语言 key 包装围栏；既有 `diff` / `math` / `patch` 不覆盖。实际在 `client.js` 用 `ctx.slots.inject('conversation.chat.markdown.fence', ...)` 注册 `key: 'mathviz'`、id `@local/learning-companion/fence/mathviz`、带 `locale`。
+- 读取 `skill.js` 的注册形状时发现第三阶段真实会话遗留的 `source` 要求：给 `ctx.skills.register` 的对象必须含字符串 `source`（现为 `'runtime'`）。在最终真实会话中 `teaching-companion` Skill 加载成功（此前失败会话留作证据）。
+
+### 2. 实现范围
+
+- **提示词**：`prompt.js` 新增 `VISUAL_GUIDANCE`（开启）与 `VISUAL_OFF_GUIDANCE`（关闭）；`buildTeachingPrompt` 按 `teachingEnabled` 与 `visualizationEnabled` 拼接。可视化开时三风格段落仍不同；关时显式禁止输出 mathviz。
+- **客户端纯函数引擎**：`VIZ_LIMITS`；严格 allow-list `parseMathViz`；矩阵草稿校验 `vizDraftMatrix` / `vizParseDraftMatrix`；`buildGaussianSteps`；`buildDeterminantSteps` / `vizDeterminant`；`compileFunctionExpression` / `buildFunctionPlot`；`vizFormatNumber`、`vizAxisInfo`、`vizTicks`。
+- **图组件**：矩阵（可编辑、秩/行列式、恢复原值）、高斯消元（逐步、上一步/重播/下一步/暂停、结果分析）、行列式（第一行展开的符号/元素/余子式/部分和）、二维向量、2×2 变换（单位正方形、基向量像、面积缩放、可编辑）、函数图（表达式可编辑、自动 y 范围、刻度）、分步推导。
+- **交互**：`useVizStepper`（1.5s 自动播放、按钮切换暂停、按步停止）；矩阵编辑只在全部数字合法时提交；无效 spec 与运行时异常都落到错误卡 + 可展开原文。
+- **安全**：不把模型输出当 HTML/SVG/JS；无 `eval` / `new Function` / `innerHTML` / `dangerouslySetInnerHTML`；函数用 AST 解析器并限制标识符与长度；所有尺寸、数字、步数有上限。
+- **Skill 更新**：`teaching-companion/SKILL.md` 与 `references/visualization-guidelines.md` 从第三阶段“没有插件图形组件”更新为第四阶段真实协议、何时配图、开关边界与安全提示；旧的“不要声称有组件”的演示性描述改为与当前实现一致。
+
+### 3. 测试编写与修复
+
+- 新增 `scripts/mathviz.test.mjs` 28 项（解析、秩、高斯、行列式、函数 AST/绘图、格式化/草稿/注册回归）。
+- 修复测试/实现中的问题：
+  1. 跨 realm 的数组结构比较用 `deepStrictEqual` 不稳定 → 测试改为比较 JSON 序列化；调整对 3×3 行列式步骤数、增广列非法值、1×1 余子式的期望。
+  2. 实际图形中矩阵括号被全局 `margin: 0 auto` 撑开 → `.lc-vizMatrix` 改 `margin: 0`；重载后紧凑。
+  3. DSH 的全局大写样式使函数输入 `sin(x)` 显示成 `SIN(X)` → 对 `.lc-vizExprInput` / `.lc-vizCellInput` 强制 `text-transform: none !important`。
+  4. 关闭可视化后仍输出 mathviz（只有移除开启指导不够） → 新增 `VISUAL_OFF_GUIDANCE` 并在真实会话复测；关闭后只用文字/LaTeX。
+  5. 证据抽取脚本 `session-report.mjs` 只取一个 assistant text part，漏掉 mathviz 围栏 → 改为拼接全部 text parts，重新导出。
+  6. 用 CUA 截图坐标点击上一步/重播没命中按钮 → 改用 DSH 窗口可访问性树调用对应按钮，验证步进、回退、重播。
+- 最终：`node --check` 四个文件通过；`prompt 10/10`、`skill 5/5`、`host 17/17`、`mathviz 28/28`，合计 **60/60**。
+
+### 4. 真实对话测试
+
+- 新会话 `session-57223714-e7d2-4b2a-b336-8bed85b06d15`（标准模式，`DeepSeek-V4.1-Flash` Low），8 轮：
+  1. 高斯消元 `x+y=2, 2x+2y=5`：真实输出 `gaussian`，初始矩阵、`R2←R2−2R1`、阶梯形 `[1 1|2;0 0|1]`、秩与无解判断；
+  2. 可编辑矩阵 `[[1,2],[3,4]]`：rank 2、det −2；把左上角改为 2 后 det 2，恢复原值回到 −2；
+  3. 一次请求的 determinant / vector / transform 三图均渲染；3×3 行列式 1/4→2/4；变换初始旋转 90°，改左上角为 1 后图形与 e₁ 像/行列式同步更新；
+  4. 函数 `x^2*sin(x)` 图与表达式编辑、`(a+b)^2` 推导 1/5→2/5；
+  5. 原样输出畸形 mathviz JSON → 错误卡与具体原因，无崩溃/执行；
+  6. 关闭可视化后请求行列式：首测仍输出图（Bug），补上显式关闭说明并重载后仅 LaTeX，行列式 10；
+  7. 恢复默认设置后再请求 `[[5,6],[7,8]]` → mathviz 矩阵卡重现，rank 2、det −2；
+  8. 通过可访问性树验证高斯 `下一步`、`上一步`、`重播`、`暂停`（重播约 1.5s 后自动到 2/2）。
+- 实际证据：`docs/evidence/fourth-stage/mathviz-session.md`、原始 `.zstd`、20 张截图、`SHA256SUMS.txt`。详细通过/修复/限制分类见 `FOURTH_STAGE_VERIFICATION.md`。
+- 失败与口误保留：关闭开关首测仍输出 mathviz 的截图（`14-off-bug-before-fix.webp`）；模型口误 `[0,5]`；行列式正文提前给最终值；一次额外 `dsh-doc` 调用。
+
+### 5. 收尾与状态
+
+- 版本升为 `0.4.0`；更新 `FOURTH_STAGE_VERIFICATION.md`（新）、`PROJECT_STATUS.md`、`TECHNICAL_REPORT.md`、`TODO.md`、`README.md`、`docs/DETAIL.md`、本日志。
+- 设置恢复默认：教学开、自然引导、可视化开、互动练习开；DSH 外观恢复「跟随系统」。
+- 本阶段没有改动 DSH 核心，没有读/导出 Cookie、密码或聊天内容到外部；插件没有新增外部网络请求。
+- **暂停，等待 ChatGPT 审查；不进入第五阶段。**
+
+### 尚未完成 / 留给后续
+
+- 关闭可视化目前是提示词层控制，不是硬拦截；fence 始终注册。
+- 函数定义域不可在卡片内编辑；导数组 / Mermaid / Java 等通用可视化未做。
+- 真实退出重启 Harness、跨模型、长对话、多窗口并发、移动端与无障碍专项未验证（计划第八阶段）。
+- 互动练习、Java 可视化、学习记录等后续阶段仍未开始。

@@ -52,17 +52,65 @@ window.__ModuleLoader__.load({
       styleStrict: '严格循序',
       styleStrictDesc: '一次只推进一个知识点，确认后再继续。',
       toolsTitle: '课堂工具',
-      toolsHint: '这两项将在后续阶段接入',
+      toolsHint: '可视化已接入；互动练习待后续阶段',
       vizTitle: '可视化讲解',
       vizDesc: '在需要时用矩阵、图像和关系图把抽象知识展开。',
       practiceTitle: '互动练习',
       practiceDesc: '把知识点变成能作答、能订正的小练习。',
-      laterNote: '教学模式与讲解方式已接入对话，更改从下一次请求起生效；可视化与互动练习将在后续阶段接入。',
+      laterNote: '教学模式、讲解方式与数学可视化已接入对话，更改从下一次请求起生效；互动练习将在后续阶段接入。',
       localOnly: '仅保存在本机',
       saving: '正在保存…',
       saveFailed: '保存失败，请再试一次',
       reset: '恢复默认',
       done: '完成',
+      vizInvalidTitle: '这个图示暂时无法显示',
+      vizInvalidDesc: '图示数据格式不正确。可以查看源代码，或让 AI 按图示规范重新生成。',
+      vizSource: '查看图示源代码',
+      vizPrev: '上一步',
+      vizNext: '下一步',
+      vizReplay: '重播',
+      vizPause: '暂停',
+      vizStep: '步骤',
+      vizReset: '恢复原值',
+      vizOriginalMatrix: '原矩阵',
+      vizRowOp: '行变换',
+      vizKindMatrix: '矩阵',
+      vizKindGaussian: '高斯消元',
+      vizKindDeterminant: '行列式',
+      vizKindVector: '向量与坐标系',
+      vizKindTransform: '线性变换',
+      vizKindFunction: '函数图像',
+      vizKindDerivation: '推导过程',
+      vizRank: '秩',
+      vizDet: '行列式',
+      vizAnalysis: '结果分析',
+      vizPivotCols: '主元列',
+      vizFreeVars: '自由变量个数',
+      vizNoSolution: '方程组无解。',
+      vizUniqueSolution: '方程组有唯一解。',
+      vizInfiniteSolutions: '方程组有无穷多解。',
+      vizMatrixRankLine: '矩阵的秩为',
+      vizNoPivot: '没有主元列。',
+      vizEditable: '可以直接修改数字；下方信息会随之更新。',
+      vizCell: '矩阵元素',
+      vizInvalidNumber: '请输入 1000000 以内的有效数字。',
+      vizTerm: '项',
+      vizMinor: '余子式',
+      vizPartialSum: '部分和',
+      vizTotal: '总和',
+      vizDetHint: '按第一行展开：每一步给出正负号、元素、余子式与部分和。',
+      vizVectorAria: '向量坐标图',
+      vizTransformArea: '面积缩放',
+      vizOriginalSquare: '原单位正方形',
+      vizImageSquare: '变换后的图形',
+      vizBasisE1: 'e₁ 的像',
+      vizBasisE2: 'e₂ 的像',
+      vizFunctionExpr: 'f(x) =',
+      vizFunctionHint: '可直接修改表达式，图像会随之更新。',
+      vizFunctionDomain: '定义域',
+      vizFunctionError: '这个表达式暂时画不出来：',
+      vizFunctionEmpty: '这个定义域内没有可绘制的点。',
+      vizDerivationHint: '一次只展开一步；也可以重播整个过程。',
     }
 
     const en = {
@@ -91,17 +139,65 @@ window.__ModuleLoader__.load({
       styleStrict: 'Step by step',
       styleStrictDesc: 'One idea at a time, moving on after a check.',
       toolsTitle: 'Classroom tools',
-      toolsHint: 'These two arrive in later stages',
+      toolsHint: 'Visual explanations are live; practice comes later',
       vizTitle: 'Visual explanations',
       vizDesc: 'Open up abstract ideas with matrices, graphs, and diagrams when they help.',
       practiceTitle: 'Interactive practice',
       practiceDesc: 'Turn ideas into exercises you can answer and correct.',
-      laterNote: 'Teaching mode and style now shape replies, starting with your next request. Visuals and interactive practice arrive in later stages.',
+      laterNote: 'Teaching mode, style, and math visuals now shape replies, starting with your next request. Interactive practice arrives in a later stage.',
       localOnly: 'Stored only on this computer',
       saving: 'Saving…',
       saveFailed: 'Couldn’t save. Please try again.',
       reset: 'Reset to defaults',
       done: 'Done',
+      vizInvalidTitle: 'This visual cannot be shown yet',
+      vizInvalidDesc: 'The visual data is not valid. You can inspect the source or ask the AI to regenerate it using the mathviz format.',
+      vizSource: 'Show visual source',
+      vizPrev: 'Previous',
+      vizNext: 'Next',
+      vizReplay: 'Replay',
+      vizPause: 'Pause',
+      vizStep: 'Step',
+      vizReset: 'Reset values',
+      vizOriginalMatrix: 'Original matrix',
+      vizRowOp: 'Row operation',
+      vizKindMatrix: 'Matrix',
+      vizKindGaussian: 'Gaussian elimination',
+      vizKindDeterminant: 'Determinant',
+      vizKindVector: 'Vectors and coordinates',
+      vizKindTransform: 'Linear transformation',
+      vizKindFunction: 'Function graph',
+      vizKindDerivation: 'Derivation',
+      vizRank: 'Rank',
+      vizDet: 'Determinant',
+      vizAnalysis: 'Result',
+      vizPivotCols: 'Pivot columns',
+      vizFreeVars: 'Free variables',
+      vizNoSolution: 'The system has no solution.',
+      vizUniqueSolution: 'The system has a unique solution.',
+      vizInfiniteSolutions: 'The system has infinitely many solutions.',
+      vizMatrixRankLine: 'The matrix rank is',
+      vizNoPivot: 'No pivot columns.',
+      vizEditable: 'Edit the numbers; the information below updates with them.',
+      vizCell: 'Matrix entry',
+      vizInvalidNumber: 'Enter a valid number between -1000000 and 1000000.',
+      vizTerm: 'Term',
+      vizMinor: 'Minor',
+      vizPartialSum: 'Partial sum',
+      vizTotal: 'Total',
+      vizDetHint: 'Expand along the first row: each step shows the sign, entry, minor, and partial sum.',
+      vizVectorAria: 'Vector coordinate plot',
+      vizTransformArea: 'Area scale',
+      vizOriginalSquare: 'Original unit square',
+      vizImageSquare: 'Transformed shape',
+      vizBasisE1: 'Image of e₁',
+      vizBasisE2: 'Image of e₂',
+      vizFunctionExpr: 'f(x) =',
+      vizFunctionHint: 'Edit the expression; the graph updates as you type.',
+      vizFunctionDomain: 'Domain',
+      vizFunctionError: 'This expression cannot be plotted yet:',
+      vizFunctionEmpty: 'There are no plottable points in this domain.',
+      vizDerivationHint: 'Reveal one step at a time, or replay the whole derivation.',
     }
 
     const CSS = `
@@ -192,6 +288,105 @@ window.__ModuleLoader__.load({
 @media (prefers-reduced-motion: reduce) {
   .lc-scrim, .lc-dialog, .lc-dot, .lc-spinner { animation: none; }
   .lc-dockButton, .lc-switch, .lc-switchThumb, .lc-radio, .lc-btn, .lc-styleCard { transition: none; }
+}
+`
+
+    const VIZ_CSS = `
+.lc-viz { box-sizing: border-box; margin: 0; padding: 14px 16px 13px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 14px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 13.5px; line-height: 1.6; overflow: hidden; }
+.lc-viz, .lc-viz * { box-sizing: border-box; }
+.lc-vizHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; }
+.lc-vizBadge { flex: none; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 11%, transparent); color: var(--dsw-alias-state-business-primary); font-size: 11px; line-height: 18px; font-weight: 600; }
+.lc-vizTitle { margin: 0; font-size: 13.5px; line-height: 1.45; font-weight: 650; color: var(--dsw-alias-label-primary); }
+.lc-vizNote { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--dsw-alias-label-secondary); }
+.lc-vizBody { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lc-vizDesc { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--dsw-alias-label-secondary); }
+.lc-vizHint { margin: 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); }
+.lc-vizInlineError { margin: 0; padding: 7px 9px; border-radius: 8px; background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent); color: var(--dsw-alias-state-error-primary); font-size: 12px; line-height: 1.5; }
+
+.lc-vizMatrixWrap { display: flex; align-items: stretch; justify-content: center; gap: 3px; max-width: 100%; overflow-x: auto; padding: 4px 2px; color: var(--dsw-alias-label-primary); }
+.lc-vizBracket { flex: none; width: 8px; min-height: 26px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: 0.8; }
+.lc-vizBracketL { border-left: 2px solid currentColor; border-radius: 4px 0 0 4px; }
+.lc-vizBracketR { border-right: 2px solid currentColor; border-radius: 0 4px 4px 0; }
+  .lc-vizMatrix { border-collapse: separate; border-spacing: 3px 2px; margin: 0; font-variant-numeric: tabular-nums; font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 13px; line-height: 1.5; }
+.lc-vizMatrix td { padding: 1px 4px; text-align: center; vertical-align: middle; border-radius: 5px; }
+.lc-vizMatrix td[data-active="true"] { background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 11%, transparent); }
+.lc-vizMatrix td[data-pivot="true"] { color: var(--dsw-alias-state-business-primary); font-weight: 700; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-state-business-primary) 50%, transparent); }
+.lc-vizMatrixSep { padding: 0 1px !important; color: var(--dsw-alias-label-tertiary) !important; font-weight: 400 !important; box-shadow: none !important; }
+.lc-vizMinorRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; }
+.lc-vizCellInput { width: 4.2em; min-width: 38px; padding: 2px 4px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: inherit; font: inherit; text-align: center; text-transform: none !important; outline: none; }
+.lc-vizCellInput:hover { border-color: var(--dsw-alias-border-l2); }
+.lc-vizCellInput:focus { border-color: var(--dsw-alias-state-business-primary); background: var(--dsw-alias-bg-layer-1); outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
+
+.lc-vizControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding-top: 2px; }
+.lc-vizBtn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 28px; padding: 0 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; line-height: 18px; cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+.lc-vizBtn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); border-color: var(--dsw-alias-border-l3); }
+.lc-vizBtn:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 2px; }
+.lc-vizBtn:disabled { cursor: default; opacity: 0.42; }
+.lc-vizBtn.lc-vizBtnPrimary { background: var(--dsw-alias-button-primary-fill); color: var(--dsw-alias-label-primary-foreground); }
+.lc-vizBtn.lc-vizBtnPrimary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); color: var(--dsw-alias-label-primary-foreground); border-color: transparent; }
+.lc-vizStepLabel { min-width: 76px; text-align: center; font-size: 12px; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums; }
+.lc-vizResetRow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+.lc-vizOpRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 28px; padding: 6px 9px; border-radius: 9px; background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 7%, transparent); }
+.lc-vizOpTag { flex: none; font-size: 11px; font-weight: 600; color: var(--dsw-alias-label-secondary); }
+.lc-vizOp { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12.5px; line-height: 1.5; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.lc-vizAnalysis { padding-top: 9px; border-top: 1px solid var(--dsw-alias-border-l1); display: flex; flex-direction: column; gap: 5px; }
+.lc-vizSubhead { margin: 0; font-size: 12px; line-height: 1.5; font-weight: 650; color: var(--dsw-alias-label-secondary); }
+.lc-vizList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.lc-vizList li { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--dsw-alias-label-primary); }
+.lc-vizMetrics { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 12.5px; line-height: 1.55; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums; }
+.lc-vizMetric b { color: var(--dsw-alias-label-primary); font-weight: 650; }
+.lc-vizEquation { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12.5px; line-height: 1.55; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.lc-vizTag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 5px; background: color-mix(in srgb, var(--dsw-alias-label-secondary) 10%, transparent); color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 18px; }
+
+.lc-vizLegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums; }
+.lc-vizLegendItem { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.lc-vizSwatch { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: currentColor; }
+.lc-vizSwatchLine { height: 0; width: 15px; border-top: 2px dashed currentColor; background: transparent; border-radius: 0; }
+.lc-vizSwatchFill { opacity: 0.5; }
+.lc-vizSeries1 { color: var(--dsw-alias-state-business-primary); }
+.lc-vizSeries2 { color: var(--dsw-alias-state-success-primary); }
+.lc-vizSeries3 { color: var(--dsw-alias-state-warn-primary); }
+.lc-vizSeries4 { color: var(--dsw-alias-state-error-primary); }
+
+.lc-vizSvg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
+.lc-vizSvg text { font-family: inherit; }
+.lc-vizGridLine { stroke: var(--dsw-alias-border-l1); stroke-width: 1; }
+.lc-vizAxisLine { stroke: var(--dsw-alias-label-tertiary); stroke-width: 1.4; opacity: 0.8; }
+.lc-vizAxisText { fill: var(--dsw-alias-label-tertiary); font-size: 10px; font-variant-numeric: tabular-nums; }
+.lc-vizPlotFrame { fill: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 72%, transparent); stroke: var(--dsw-alias-border-l1); stroke-width: 1; }
+.lc-vizPlotPath { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lc-vizDash { stroke-dasharray: 5 4; }
+.lc-vizSquare { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.lc-vizSquareImage { fill: currentColor; fill-opacity: 0.16; stroke-width: 2.2; }
+.lc-vizVectorLine { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.lc-vizVectorHead { fill: currentColor; }
+.lc-vizVectorLabel { fill: currentColor; font-size: 12px; font-weight: 600; }
+.lc-vizOriginDot { fill: var(--dsw-alias-label-secondary); }
+
+.lc-vizExprRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lc-vizExprLabel { flex: none; font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12.5px; color: var(--dsw-alias-label-secondary); }
+.lc-vizExprInput { flex: 1; min-width: 150px; padding: 5px 8px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 7px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12.5px; line-height: 1.5; text-transform: none !important; outline: none; }
+.lc-vizExprInput:focus { border-color: var(--dsw-alias-state-business-primary); outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
+.lc-vizExprInfo { font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+
+.lc-vizSteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.lc-vizStepItem { margin: 0; padding: 8px 10px; border-left: 2px solid var(--dsw-alias-border-l3); background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 70%, transparent); border-radius: 0 8px 8px 0; }
+.lc-vizStepNo { float: left; min-width: 20px; margin-right: 4px; font-size: 11px; line-height: 22px; color: var(--dsw-alias-label-tertiary); font-variant-numeric: tabular-nums; }
+.lc-vizStepFormula { margin: 0; font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12.5px; line-height: 1.65; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.lc-vizStepNote { margin: 3px 0 0 24px; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); }
+
+.lc-vizBad { padding: 12px 14px; }
+.lc-vizBadHead { display: flex; align-items: baseline; gap: 8px; }
+.lc-vizBadTitle { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 650; color: var(--dsw-alias-label-primary); }
+.lc-vizBadDesc { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); }
+.lc-vizBadDetail { margin: 5px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
+.lc-vizSource { margin: 8px 0 0; font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+.lc-vizSource summary { cursor: pointer; }
+.lc-vizSource pre { margin: 6px 0 0; padding: 8px; max-height: 180px; overflow: auto; border-radius: 7px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-vizBtn { transition: none; }
 }
 `
 
@@ -407,7 +602,7 @@ window.__ModuleLoader__.load({
     }
 
     function Styles() {
-      return h('style', { 'data-learning-companion': 'styles' }, CSS)
+      return h('style', { 'data-learning-companion': 'styles' }, CSS + VIZ_CSS)
     }
 
     function Dock({ t, controller }) {
@@ -791,8 +986,1446 @@ window.__ModuleLoader__.load({
       )
     }
 
+    // ---------- mathviz: validated, dependency-free math visualization core ----------
+    const VIZ_LIMITS = Object.freeze({
+      rows: 8,
+      cols: 10,
+      matrixRows: 6,
+      matrixCols: 8,
+      detOrder: 4,
+      vectors: 6,
+      derivationSteps: 20,
+      maxNumber: 1000000,
+    })
+    const VIZ_EPS = 1e-9
+    const VIZ_FUNCTIONS = ['sin', 'cos', 'tan', 'exp', 'ln', 'sqrt', 'abs']
+
+    function vizFail(message) {
+      const error = new Error(message)
+      error.name = 'VizDataError'
+      throw error
+    }
+
+    function vizCloneMatrix(matrix) {
+      return matrix.map((row) => row.slice())
+    }
+
+    function vizSnap(value) {
+      if (Math.abs(value) < 1e-10) return 0
+      const rounded = Math.round(value * 1e10) / 1e10
+      return Object.is(rounded, -0) ? 0 : rounded
+    }
+
+    function vizFiniteNumber(value, label) {
+      if (typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > VIZ_LIMITS.maxNumber) {
+        vizFail(`${label} 必须是绝对值不超过 1000000 的有限数字`)
+      }
+      return value === 0 ? 0 : value
+    }
+
+    function vizOptionalText(value, label, maxLength) {
+      if (value === undefined || value === null || value === '') return ''
+      if (typeof value !== 'string') vizFail(`${label} 必须是文本`)
+      const text = value.trim()
+      if (text.length > maxLength) vizFail(`${label} 不能超过 ${maxLength} 个字符`)
+      return text
+    }
+
+    function vizOptionalBoolean(value, label, fallback) {
+      if (value === undefined) return fallback
+      if (typeof value !== 'boolean') vizFail(`${label} 必须是 true 或 false`)
+      return value
+    }
+
+    function vizMatrix(raw, maxRows, maxCols, label) {
+      if (!Array.isArray(raw) || raw.length < 1 || raw.length > maxRows) {
+        vizFail(`${label} 必须包含 1 到 ${maxRows} 行`)
+      }
+      const width = Array.isArray(raw[0]) ? raw[0].length : -1
+      if (width < 1 || width > maxCols) vizFail(`${label} 每行必须包含 1 到 ${maxCols} 个数字`)
+      return raw.map((row, r) => {
+        if (!Array.isArray(row) || row.length !== width) vizFail(`${label} 的每一行必须一样长`)
+        return row.map((value, c) => vizFiniteNumber(value, `${label}[${r + 1}][${c + 1}]`))
+      })
+    }
+
+    function vizFormatNumber(value) {
+      if (typeof value !== 'number' || !Number.isFinite(value)) return '—'
+      if (Math.abs(value) < 1e-10) return '0'
+      const negative = value < 0
+      const magnitude = Math.abs(value)
+      if (Math.abs(magnitude - Math.round(magnitude)) < 1e-10) {
+        return `${negative ? '-' : ''}${Math.round(magnitude)}`
+      }
+      let current = magnitude
+      let h0 = 0
+      let h1 = 1
+      let k0 = 1
+      let k1 = 0
+      for (let i = 0; i < 24; i += 1) {
+        const whole = Math.floor(current)
+        const h2 = whole * h1 + h0
+        const k2 = whole * k1 + k0
+        h0 = h1
+        h1 = h2
+        k0 = k1
+        k1 = k2
+        if (k1 > 100) break
+        if (Math.abs(magnitude - h1 / k1) < 1e-8) return `${negative ? '-' : ''}${h1}/${k1}`
+        const rest = current - whole
+        if (rest < 1e-12) break
+        current = 1 / rest
+      }
+      const rounded = Number(magnitude.toPrecision(5))
+      return `${negative ? '-' : ''}${rounded}`
+    }
+
+    function vizCoefficientText(value) {
+      const text = vizFormatNumber(Math.abs(value))
+      return text.includes('/') ? `(${text})` : text
+    }
+
+    function vizNormalize(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        vizFail('图示数据必须是一个 JSON 对象')
+      }
+      const kind = typeof raw.kind === 'string' ? raw.kind.trim().toLowerCase() : ''
+      const base = {
+        kind,
+        title: vizOptionalText(raw.title, 'title', 80),
+        note: vizOptionalText(raw.note, 'note', 240),
+      }
+
+      if (kind === 'matrix') {
+        const matrix = vizMatrix(raw.matrix, VIZ_LIMITS.matrixRows, VIZ_LIMITS.matrixCols, 'matrix')
+        const editable = vizOptionalBoolean(raw.editable, 'editable', true)
+        const show = []
+        if (raw.show !== undefined) {
+          if (!Array.isArray(raw.show)) vizFail('show 必须是数组')
+          for (const item of raw.show) {
+            if (item === 'rank') {
+              if (!show.includes('rank')) show.push('rank')
+            } else if (item === 'det') {
+              if (matrix.length !== matrix[0].length) vizFail('只有方阵可以显示 det')
+              if (!show.includes('det')) show.push('det')
+            } else {
+              vizFail('show 只支持 rank 和 det')
+            }
+          }
+        }
+        return { ...base, matrix, editable, show }
+      }
+
+      if (kind === 'gaussian') {
+        const matrix = vizMatrix(raw.matrix, VIZ_LIMITS.rows, VIZ_LIMITS.cols, 'matrix')
+        let augmentedColumn = null
+        if (raw.augmentedColumn !== undefined && raw.augmentedColumn !== null) {
+          if (!Number.isInteger(raw.augmentedColumn) || raw.augmentedColumn < 1 || raw.augmentedColumn >= matrix[0].length) {
+            vizFail('augmentedColumn 必须是 1 到列数−1 的整数（增广列之前的系数列数）')
+          }
+          augmentedColumn = raw.augmentedColumn
+        }
+        const target = raw.target === undefined ? 'echelon' : raw.target
+        if (target !== 'echelon' && target !== 'rref') vizFail('target 只能是 echelon 或 rref')
+        return { ...base, matrix, augmentedColumn, target }
+      }
+
+      if (kind === 'determinant') {
+        const matrix = vizMatrix(raw.matrix, VIZ_LIMITS.detOrder, VIZ_LIMITS.detOrder, 'matrix')
+        if (matrix.length !== matrix[0].length) vizFail('det 只能用于方阵')
+        return { ...base, matrix }
+      }
+
+      if (kind === 'vector') {
+        if (!Array.isArray(raw.vectors) || raw.vectors.length < 1 || raw.vectors.length > VIZ_LIMITS.vectors) {
+          vizFail(`vectors 必须包含 1 到 ${VIZ_LIMITS.vectors} 个向量`)
+        }
+        const vectors = raw.vectors.map((item, index) => {
+          if (!item || typeof item !== 'object' || Array.isArray(item)) vizFail(`vectors[${index}] 必须是对象`)
+          const name = vizOptionalText(item.name, `vectors[${index}].name`, 16) || `v${index + 1}`
+          if (!Array.isArray(item.components) || item.components.length !== 2) {
+            vizFail(`vectors[${index}].components 必须是 [x, y]`)
+          }
+          return {
+            name,
+            components: [
+              vizFiniteNumber(item.components[0], `vectors[${index}].components[0]`),
+              vizFiniteNumber(item.components[1], `vectors[${index}].components[1]`),
+            ],
+          }
+        })
+        return { ...base, vectors }
+      }
+
+      if (kind === 'transform') {
+        const matrix = vizMatrix(raw.matrix, 2, 2, 'matrix')
+        if (matrix.length !== 2) vizFail('transform 需要一个 2×2 矩阵')
+        const editable = vizOptionalBoolean(raw.editable, 'editable', true)
+        return { ...base, matrix, editable }
+      }
+
+      if (kind === 'function') {
+        const expression = vizOptionalText(raw.expression, 'expression', 160)
+        if (!expression) vizFail('expression 不能为空')
+        const compiled = compileFunctionExpression(expression)
+        if (!compiled.ok) vizFail(`expression 无效：${compiled.error}`)
+        let domain = [-6, 6]
+        if (raw.domain !== undefined) {
+          if (!Array.isArray(raw.domain) || raw.domain.length !== 2) vizFail('domain 必须是 [xmin, xmax]')
+          const xmin = vizFiniteNumber(raw.domain[0], 'domain[0]')
+          const xmax = vizFiniteNumber(raw.domain[1], 'domain[1]')
+          if (!(xmin < xmax)) vizFail('domain 必须满足 xmin < xmax')
+          domain = [xmin, xmax]
+        }
+        let yRange = null
+        if (raw.yRange !== undefined && raw.yRange !== null) {
+          if (!Array.isArray(raw.yRange) || raw.yRange.length !== 2) vizFail('yRange 必须是 [ymin, ymax]')
+          const ymin = vizFiniteNumber(raw.yRange[0], 'yRange[0]')
+          const ymax = vizFiniteNumber(raw.yRange[1], 'yRange[1]')
+          if (!(ymin < ymax)) vizFail('yRange 必须满足 ymin < ymax')
+          yRange = [ymin, ymax]
+        }
+        return { ...base, expression, domain, yRange }
+      }
+
+      if (kind === 'derivation') {
+        if (!Array.isArray(raw.steps) || raw.steps.length < 1 || raw.steps.length > VIZ_LIMITS.derivationSteps) {
+          vizFail(`steps 必须包含 1 到 ${VIZ_LIMITS.derivationSteps} 步`)
+        }
+        const steps = raw.steps.map((item, index) => {
+          if (!item || typeof item !== 'object' || Array.isArray(item)) vizFail(`steps[${index}] 必须是对象`)
+          const formula = vizOptionalText(item.formula, `steps[${index}].formula`, 360)
+          if (!formula) vizFail(`steps[${index}].formula 不能为空`)
+          return { formula, note: vizOptionalText(item.note, `steps[${index}].note`, 240) }
+        })
+        return { ...base, steps }
+      }
+
+      vizFail('kind 必须是 matrix、gaussian、determinant、vector、transform、function 或 derivation')
+    }
+
+    function parseMathViz(code) {
+      try {
+        if (typeof code !== 'string') return { ok: false, error: '代码块内容不是文本' }
+        if (code.length > 30000) return { ok: false, error: '图示数据太大了（最多 30000 个字符）' }
+        let raw
+        try {
+          raw = JSON.parse(code)
+        } catch (error) {
+          return { ok: false, error: `JSON 解析失败：${error && error.message ? error.message : String(error)}` }
+        }
+        return { ok: true, value: vizNormalize(raw) }
+      } catch (error) {
+        return { ok: false, error: error && error.message ? error.message : String(error) }
+      }
+    }
+
+    function vizDeterminant(matrix) {
+      const n = matrix.length
+      if (n === 0) return 1
+      if (n === 1) return matrix[0][0]
+      if (n === 2) return vizSnap(matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0])
+      let total = 0
+      for (let col = 0; col < n; col += 1) {
+        const minor = matrix.slice(1).map((row) => row.filter((_, index) => index !== col))
+        total += (col % 2 === 0 ? 1 : -1) * matrix[0][col] * vizDeterminant(minor)
+      }
+      return vizSnap(total)
+    }
+
+    function buildGaussianSteps(input, options) {
+      const matrix = vizCloneMatrix(vizMatrix(input, VIZ_LIMITS.rows, VIZ_LIMITS.cols, 'matrix'))
+      const rows = matrix.length
+      const cols = matrix[0].length
+      const opts = options && typeof options === 'object' ? options : {}
+      const aug = opts.augmentedColumn === undefined || opts.augmentedColumn === null ? null : opts.augmentedColumn
+      if (aug !== null && (!Number.isInteger(aug) || aug < 1 || aug >= cols)) {
+        vizFail('augmentedColumn 必须是 1 到列数−1 的整数')
+      }
+      const target = opts.target === undefined ? 'echelon' : opts.target
+      if (target !== 'echelon' && target !== 'rref') vizFail('target 只能是 echelon 或 rref')
+
+      const steps = [{ matrix: vizCloneMatrix(matrix), operation: '', description: '', changedRows: [], pivot: null }]
+      const pivots = []
+      let pivotRow = 0
+
+      const pushStep = (entry) => {
+        steps.push({
+          matrix: vizCloneMatrix(matrix),
+          operation: entry.operation,
+          description: entry.description || '',
+          changedRows: entry.changedRows || [],
+          pivot: entry.pivot || null,
+        })
+      }
+
+      for (let col = 0; col < cols && pivotRow < rows; col += 1) {
+        let swapRow = -1
+        for (let r = pivotRow; r < rows; r += 1) {
+          if (Math.abs(matrix[r][col]) > VIZ_EPS) {
+            swapRow = r
+            break
+          }
+        }
+        if (swapRow === -1) continue
+        if (swapRow !== pivotRow) {
+          const temp = matrix[pivotRow]
+          matrix[pivotRow] = matrix[swapRow]
+          matrix[swapRow] = temp
+          pushStep({
+            operation: `R${pivotRow + 1} ↔ R${swapRow + 1}`,
+            description: `交换第 ${pivotRow + 1} 行和第 ${swapRow + 1} 行，让主元移到第 ${pivotRow + 1} 行。`,
+            changedRows: [pivotRow, swapRow],
+            pivot: [pivotRow, col],
+          })
+        }
+
+        let pivotValue = matrix[pivotRow][col]
+        if (target === 'rref' && Math.abs(pivotValue - 1) > VIZ_EPS) {
+          const factor = 1 / pivotValue
+          for (let c = 0; c < cols; c += 1) matrix[pivotRow][c] = vizSnap(matrix[pivotRow][c] * factor)
+          pushStep({
+            operation: `R${pivotRow + 1} ← ${vizCoefficientText(factor)}R${pivotRow + 1}`,
+            description: `把第 ${pivotRow + 1} 行除以主元 ${vizFormatNumber(pivotValue)}，让主元变成 1。`,
+            changedRows: [pivotRow],
+            pivot: [pivotRow, col],
+          })
+          pivotValue = matrix[pivotRow][col]
+        }
+
+        const firstTargetRow = target === 'rref' ? 0 : pivotRow + 1
+        for (let r = firstTargetRow; r < rows; r += 1) {
+          if (r === pivotRow) continue
+          const value = matrix[r][col]
+          if (Math.abs(value) <= VIZ_EPS) continue
+          const factor = value / pivotValue
+          for (let c = col; c < cols; c += 1) matrix[r][c] = vizSnap(matrix[r][c] - factor * matrix[pivotRow][c])
+          matrix[r][col] = 0
+          const subtract = factor > 0
+          const coefficient = Math.abs(Math.abs(factor) - 1) < VIZ_EPS ? '' : vizCoefficientText(factor)
+          pushStep({
+            operation: `R${r + 1} ← R${r + 1} ${subtract ? '−' : '+'} ${coefficient}R${pivotRow + 1}`,
+            description: `用第 ${pivotRow + 1} 行消去第 ${r + 1} 行中的第 ${col + 1} 列元素。`,
+            changedRows: [r],
+            pivot: [pivotRow, col],
+          })
+        }
+
+        pivots.push([pivotRow, col])
+        pivotRow += 1
+      }
+
+      const coefficientColumns = aug === null ? cols : aug
+      const rankA = matrix.filter((row) => row.slice(0, coefficientColumns).some((value) => Math.abs(value) > VIZ_EPS)).length
+      const rankAll = matrix.filter((row) => row.some((value) => Math.abs(value) > VIZ_EPS)).length
+      const pivotColumns = pivots.filter(([, col]) => col < coefficientColumns).map(([, col]) => col + 1)
+      const inconsistent = aug !== null && rankAll > rankA
+      return {
+        steps,
+        result: {
+          target,
+          rowCount: rows,
+          columnCount: cols,
+          augmentedColumn: aug,
+          rankA,
+          rankAug: aug === null ? rankA : rankAll,
+          pivotColumns,
+          numVariables: coefficientColumns,
+          freeVariables: Math.max(0, coefficientColumns - rankA),
+          inconsistent,
+          stepCount: steps.length,
+        },
+      }
+    }
+
+    function buildDeterminantSteps(input) {
+      const matrix = vizMatrix(input, VIZ_LIMITS.detOrder, VIZ_LIMITS.detOrder, 'matrix')
+      if (matrix.length !== matrix[0].length) vizFail('det 只能用于方阵')
+      const n = matrix.length
+      const steps = [{ kind: 'initial', matrix: vizCloneMatrix(matrix) }]
+      let partial = 0
+      for (let col = 0; col < n; col += 1) {
+        const minor = n === 1 ? null : matrix.slice(1).map((row) => row.filter((_, index) => index !== col))
+        const minorDeterminant = n === 1 ? 1 : vizDeterminant(minor)
+        const sign = col % 2 === 0 ? 1 : -1
+        const term = vizSnap(sign * matrix[0][col] * minorDeterminant)
+        partial = vizSnap(partial + term)
+        steps.push({
+          kind: 'term',
+          column: col,
+          sign,
+          entry: matrix[0][col],
+          minor: minor ? vizCloneMatrix(minor) : null,
+          minorDeterminant,
+          term,
+          partial,
+        })
+      }
+      return { matrix, n, steps, value: partial }
+    }
+
+    function vizParseFunctionAst(source) {
+      let cursor = 0
+      const length = source.length
+      const skip = () => {
+        while (cursor < length && /\s/.test(source[cursor])) cursor += 1
+      }
+      const peek = () => {
+        skip()
+        return cursor < length ? source[cursor] : ''
+      }
+
+      const parsePrimary = () => {
+        skip()
+        if (cursor >= length) throw new Error('表达式不完整')
+        const char = source[cursor]
+        if (char === '(') {
+          cursor += 1
+          const node = parseExpression()
+          if (peek() !== ')') throw new Error('缺少右括号')
+          cursor += 1
+          return node
+        }
+        if (/[0-9.]/.test(char)) {
+          const match = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(source.slice(cursor))
+          if (!match) throw new Error(`无法识别数字“${char}”`)
+          cursor += match[0].length
+          const value = Number(match[0])
+          if (!Number.isFinite(value)) throw new Error('数字太大')
+          return { type: 'num', value }
+        }
+        if (/[A-Za-z]/.test(char)) {
+          let end = cursor + 1
+          while (end < length && /[A-Za-z]/.test(source[end])) end += 1
+          const word = source.slice(cursor, end).toLowerCase()
+          cursor = end
+          if (word === 'x') return { type: 'var' }
+          if (word === 'pi') return { type: 'num', value: Math.PI }
+          if (word === 'e') return { type: 'num', value: Math.E }
+          if (VIZ_FUNCTIONS.includes(word)) {
+            if (peek() !== '(') throw new Error(`函数 ${word} 后面需要括号，例如 ${word}(x)`)
+            cursor += 1
+            const arg = parseExpression()
+            if (peek() !== ')') throw new Error(`函数 ${word} 缺少右括号`)
+            cursor += 1
+            return { type: 'call', name: word, arg }
+          }
+          throw new Error(`不认识的名称“${word}”`)
+        }
+        throw new Error(`无法识别“${char}”`)
+      }
+
+      const parsePower = () => {
+        const base = parsePrimary()
+        if (peek() === '^') {
+          cursor += 1
+          return { type: 'binary', op: '^', left: base, right: parseUnary() }
+        }
+        return base
+      }
+
+      const parseUnary = () => {
+        const char = peek()
+        if (char === '+' || char === '-') {
+          cursor += 1
+          return { type: 'unary', op: char, arg: parseUnary() }
+        }
+        return parsePower()
+      }
+
+      const parseTerm = () => {
+        let node = parseUnary()
+        for (;;) {
+          const char = peek()
+          if (char === '*' || char === '/') {
+            cursor += 1
+            node = { type: 'binary', op: char, left: node, right: parseUnary() }
+            continue
+          }
+          if (char && (char === '(' || /[0-9.]/.test(char) || /[A-Za-z]/.test(char))) {
+            node = { type: 'binary', op: '*', left: node, right: parseUnary() }
+            continue
+          }
+          break
+        }
+        return node
+      }
+
+      const parseExpression = () => {
+        let node = parseTerm()
+        for (;;) {
+          const char = peek()
+          if (char === '+' || char === '-') {
+            cursor += 1
+            node = { type: 'binary', op: char, left: node, right: parseTerm() }
+            continue
+          }
+          break
+        }
+        return node
+      }
+
+      const ast = parseExpression()
+      if (peek() !== '') throw new Error(`无法识别“${source[cursor]}”`)
+      return ast
+    }
+
+    function vizEvaluateAst(node, x) {
+      if (node.type === 'num') return node.value
+      if (node.type === 'var') return x
+      if (node.type === 'unary') {
+        const value = vizEvaluateAst(node.arg, x)
+        return node.op === '-' ? -value : value
+      }
+      if (node.type === 'binary') {
+        const left = vizEvaluateAst(node.left, x)
+        const right = vizEvaluateAst(node.right, x)
+        if (node.op === '+') return left + right
+        if (node.op === '-') return left - right
+        if (node.op === '*') return left * right
+        if (node.op === '/') return left / right
+        if (node.op === '^') return Math.pow(left, right)
+        return NaN
+      }
+      if (node.type === 'call') {
+        const value = vizEvaluateAst(node.arg, x)
+        if (node.name === 'sin') return Math.sin(value)
+        if (node.name === 'cos') return Math.cos(value)
+        if (node.name === 'tan') return Math.tan(value)
+        if (node.name === 'exp') return Math.exp(value)
+        if (node.name === 'ln') return Math.log(value)
+        if (node.name === 'sqrt') return Math.sqrt(value)
+        if (node.name === 'abs') return Math.abs(value)
+        return NaN
+      }
+      return NaN
+    }
+
+    function compileFunctionExpression(expression) {
+      try {
+        if (typeof expression !== 'string' || !expression.trim()) return { ok: false, error: '表达式不能为空' }
+        const trimmed = expression.trim()
+        if (trimmed.length > 160) return { ok: false, error: '表达式不能超过 160 个字符' }
+        const ast = vizParseFunctionAst(trimmed)
+        return {
+          ok: true,
+          expression: trimmed,
+          evaluate: (x) => (Number.isFinite(x) ? vizEvaluateAst(ast, x) : NaN),
+        }
+      } catch (error) {
+        return { ok: false, error: error && error.message ? error.message : String(error) }
+      }
+    }
+
+    function vizNiceStep(span, target = 5) {
+      const raw = Math.abs(span) / Math.max(1, target)
+      if (!(raw > 0) || !Number.isFinite(raw)) return 1
+      const power = Math.pow(10, Math.floor(Math.log10(raw)))
+      const unit = raw / power
+      let multiple = 10
+      if (unit <= 1) multiple = 1
+      else if (unit <= 2) multiple = 2
+      else if (unit <= 5) multiple = 5
+      return multiple * power
+    }
+
+    function vizTicks(min, max, target = 5) {
+      const step = vizNiceStep(max - min, target)
+      const out = []
+      let start = Math.ceil(min / step - 1e-9) * step
+      if (start < min - 1e-9) start += step
+      for (let i = 0; i < 200; i += 1) {
+        const value = start + i * step
+        if (value > max + 1e-9) break
+        const rounded = Math.abs(value) < step * 1e-9 ? 0 : Number(value.toPrecision(12))
+        out.push(rounded)
+      }
+      return out
+    }
+
+    function vizAxisInfo(maxAbs) {
+      const desired = Math.max(2, maxAbs * 1.15)
+      const step = vizNiceStep(desired * 2, 6)
+      const limit = Math.ceil(desired / step - 1e-9) * step
+      const ticks = []
+      for (let value = -limit; value <= limit + step * 1e-9; value += step) {
+        ticks.push(Number(value.toPrecision(12)))
+      }
+      return { limit, step, ticks }
+    }
+
+    function buildFunctionPlot(compiled, domain, yRange) {
+      const xMin = domain[0]
+      const xMax = domain[1]
+      const totalSamples = 241
+      const xs = []
+      const ys = []
+      for (let i = 0; i < totalSamples; i += 1) {
+        const x = xMin + ((xMax - xMin) * i) / (totalSamples - 1)
+        xs.push(x)
+        let y = NaN
+        try {
+          y = compiled.evaluate(x)
+        } catch {
+          y = NaN
+        }
+        ys.push(y)
+      }
+      const finiteYs = ys.filter((value) => Number.isFinite(value)).sort((a, b) => a - b)
+      if (finiteYs.length === 0) return { ok: false, error: '这个定义域内没有可绘制的点。' }
+
+      let yMin
+      let yMax
+      if (Array.isArray(yRange) && yRange.length === 2) {
+        ;[yMin, yMax] = yRange
+      } else {
+        const quantile = (p) => finiteYs[Math.min(finiteYs.length - 1, Math.max(0, Math.floor(p * (finiteYs.length - 1))))]
+        yMin = quantile(0.02)
+        yMax = quantile(0.98)
+        if (yMax - yMin < 1e-9) {
+          yMin -= 1
+          yMax += 1
+        }
+        const padding = (yMax - yMin) * 0.12
+        yMin -= padding
+        yMax += padding
+      }
+
+      const segments = []
+      let segment = []
+      const jumpLimit = (yMax - yMin) * 0.75
+      for (let i = 0; i < totalSamples; i += 1) {
+        const y = ys[i]
+        if (!Number.isFinite(y) || y < yMin || y > yMax) {
+          if (segment.length) {
+            segments.push(segment)
+            segment = []
+          }
+          continue
+        }
+        if (segment.length && Math.abs(y - segment[segment.length - 1].y) > jumpLimit) {
+          segments.push(segment)
+          segment = []
+        }
+        segment.push({ x: xs[i], y })
+      }
+      if (segment.length) segments.push(segment)
+      return { ok: true, xMin, xMax, yMin, yMax, segments, totalSamples }
+    }
+
+    function vizDraftMatrix(matrix) {
+      return matrix.map((row) => row.map((value) => String(value === 0 ? 0 : value)))
+    }
+
+    function vizParseDraftMatrix(draft, rows, cols) {
+      try {
+        if (!Array.isArray(draft) || draft.length !== rows) vizFail('矩阵行数不正确')
+        const matrix = draft.map((row, r) => {
+          if (!Array.isArray(row) || row.length !== cols) vizFail('矩阵列数不正确')
+          return row.map((text, c) => {
+            const trimmed = String(text).trim()
+            if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(trimmed)) {
+              vizFail(`第 ${r + 1} 行第 ${c + 1} 列：${'请输入有效数字'}`)
+            }
+            const value = Number(trimmed)
+            if (!Number.isFinite(value) || Math.abs(value) > VIZ_LIMITS.maxNumber) {
+              vizFail(`第 ${r + 1} 行第 ${c + 1} 列：${'请输入 1000000 以内的数字'}`)
+            }
+            return value === 0 ? 0 : value
+          })
+        })
+        return { ok: true, value: matrix }
+      } catch (error) {
+        return { ok: false, error: error && error.message ? error.message : String(error) }
+      }
+    }
+
+    function vizTranslator(t) {
+      if (typeof t === 'function') return t
+      return (key) => zh[key] || key
+    }
+
+    function vizSeriesClass(index) {
+      return `lc-vizSeries${(index % 4) + 1}`
+    }
+
+    function vizArrowHead(x1, y1, x2, y2, size) {
+      const angle = Math.atan2(y2 - y1, x2 - x1)
+      const points = [
+        [x2, y2],
+        [x2 - size * Math.cos(angle - Math.PI / 6), y2 - size * Math.sin(angle - Math.PI / 6)],
+        [x2 - size * Math.cos(angle + Math.PI / 6), y2 - size * Math.sin(angle + Math.PI / 6)],
+      ]
+      return points.map((point) => `${point[0].toFixed(2)},${point[1].toFixed(2)}`).join(' ')
+    }
+
+    function vizSquareFrame(axis) {
+      const cx = 180
+      const cy = 180
+      const radius = 128
+      const children = []
+      const mapX = (value) => cx + (value / axis.limit) * radius
+      const mapY = (value) => cy - (value / axis.limit) * radius
+
+      for (const tick of axis.ticks) {
+        children.push(h('line', { key: `gx-${tick}`, className: 'lc-vizGridLine', x1: mapX(tick), y1: cy - radius, x2: mapX(tick), y2: cy + radius }))
+        children.push(h('line', { key: `gy-${tick}`, className: 'lc-vizGridLine', x1: cx - radius, y1: mapY(tick), x2: cx + radius, y2: mapY(tick) }))
+      }
+      children.push(h('line', { key: 'x-axis', className: 'lc-vizAxisLine', x1: cx - radius, y1: cy, x2: cx + radius, y2: cy }))
+      children.push(h('line', { key: 'y-axis', className: 'lc-vizAxisLine', x1: cx, y1: cy - radius, x2: cx, y2: cy + radius }))
+      for (const tick of axis.ticks) {
+        if (tick === 0) continue
+        children.push(h('text', { key: `tx-${tick}`, className: 'lc-vizAxisText', x: mapX(tick), y: cy + 15, textAnchor: 'middle' }, vizFormatNumber(tick)))
+        children.push(h('text', { key: `ty-${tick}`, className: 'lc-vizAxisText', x: cx - 5, y: mapY(tick) + 3, textAnchor: 'end' }, vizFormatNumber(tick)))
+      }
+      return { children, cx, cy, radius, mapX, mapY, limit: axis.limit }
+    }
+
+    function VizErrorBoundary(props) {
+      return h(VizErrorBoundaryInner, props)
+    }
+
+    class VizErrorBoundaryInner extends React.Component {
+      constructor(props) {
+        super(props)
+        this.state = { failed: null }
+      }
+
+      static getDerivedStateFromError(error) {
+        return { failed: error }
+      }
+
+      render() {
+        if (this.state.failed) {
+          return h(VizBadgeError, { t: this.props.t, code: this.props.code, error: this.state.failed })
+        }
+        return this.props.children
+      }
+    }
+
+    function VizBadgeError({ t, code, error }) {
+      const detail = error && error.message ? error.message : error ? String(error) : ''
+      return h(
+        'section',
+        { className: 'lc-viz lc-vizBad', role: 'group', 'aria-label': t('vizInvalidTitle') },
+        h('div', { className: 'lc-vizBadHead' }, h('h4', { className: 'lc-vizBadTitle' }, t('vizInvalidTitle'))),
+        h('p', { className: 'lc-vizBadDesc' }, t('vizInvalidDesc')),
+        detail ? h('p', { className: 'lc-vizBadDetail' }, detail) : null,
+        h(
+          'details',
+          { className: 'lc-vizSource' },
+          h('summary', null, t('vizSource')),
+          h('pre', null, typeof code === 'string' ? code : ''),
+        ),
+      )
+    }
+
+    function useVizStepper(total) {
+      const safeTotal = Math.max(1, total)
+      const [index, setIndex] = React.useState(0)
+      const [playing, setPlaying] = React.useState(false)
+
+      React.useEffect(() => {
+        if (!playing || safeTotal <= 1 || index >= safeTotal - 1) return undefined
+        const timer = setTimeout(() => {
+          setIndex((current) => Math.min(safeTotal - 1, current + 1))
+        }, 1500)
+        return () => clearTimeout(timer)
+      }, [playing, index, safeTotal])
+
+      React.useEffect(() => {
+        if (playing && (safeTotal <= 1 || index >= safeTotal - 1)) setPlaying(false)
+      }, [playing, index, safeTotal])
+
+      const goTo = (next) => {
+        setPlaying(false)
+        setIndex(Math.max(0, Math.min(safeTotal - 1, next)))
+      }
+
+      const replay = () => {
+        if (playing) {
+          setPlaying(false)
+          return
+        }
+        if (safeTotal <= 1) return
+        setIndex(0)
+        setPlaying(true)
+      }
+
+      return {
+        index,
+        playing,
+        previous: () => goTo(index - 1),
+        next: () => goTo(index + 1),
+        replay,
+      }
+    }
+
+    function VizStepControls({ t, index, total, playing, previous, next, replay }) {
+      const multi = total > 1
+      return h(
+        'div',
+        { className: 'lc-vizControls' },
+        h('button', { type: 'button', className: 'lc-vizBtn', onClick: previous, disabled: !multi || index <= 0 }, t('vizPrev')),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'lc-vizBtn lc-vizBtnPrimary',
+            onClick: replay,
+            disabled: !multi,
+            'aria-pressed': playing ? 'true' : 'false',
+          },
+          playing ? t('vizPause') : t('vizReplay'),
+        ),
+        h('button', { type: 'button', className: 'lc-vizBtn', onClick: next, disabled: !multi || index >= total - 1 }, t('vizNext')),
+        h('span', { className: 'lc-vizStepLabel', role: 'status', 'aria-live': 'polite' }, `${t('vizStep')} ${Math.min(index + 1, total)} / ${total}`),
+      )
+    }
+
+    function VizMatrix({ values, onChange, activeRows, highlight, augmentedColumn, editable, t }) {
+      if (!Array.isArray(values) || values.length === 0) return null
+      const active = Array.isArray(activeRows) ? activeRows : []
+      const pivot = Array.isArray(highlight) ? highlight : null
+      const rows = values.length
+      const cols = values[0].length
+      const tableRows = values.map((row, r) => {
+        const cells = []
+        for (let c = 0; c < cols; c += 1) {
+          if (augmentedColumn !== null && augmentedColumn !== undefined && c === augmentedColumn) {
+            cells.push(h('td', { key: `sep-${r}`, className: 'lc-vizMatrixSep', 'aria-hidden': 'true' }, '|'))
+          }
+          const isPivot = !!pivot && pivot[0] === r && pivot[1] === c
+          const cellProps = {
+            key: `cell-${r}-${c}`,
+            'data-active': active.includes(r) ? 'true' : 'false',
+            'data-pivot': isPivot ? 'true' : 'false',
+          }
+          if (editable) {
+            cells.push(
+              h(
+                'td',
+                cellProps,
+                h('input', {
+                  className: 'lc-vizCellInput',
+                  type: 'text',
+                  inputMode: 'decimal',
+                  value: String(row[c]),
+                  'aria-label': `${t('vizCell')} ${r + 1}, ${c + 1}`,
+                  onChange: (event) => {
+                    if (onChange) onChange(r, c, event.target.value)
+                  },
+                }),
+              ),
+            )
+          } else {
+            cells.push(h('td', cellProps, String(row[c])))
+          }
+        }
+        return h('tr', { key: `row-${r}` }, ...cells)
+      })
+
+      return h(
+        'div',
+        { className: 'lc-vizMatrixWrap' },
+        h('span', { className: 'lc-vizBracket lc-vizBracketL', 'aria-hidden': 'true' }),
+        h('table', { className: 'lc-vizMatrix', 'aria-label': t('vizKindMatrix') }, h('tbody', null, ...tableRows)),
+        h('span', { className: 'lc-vizBracket lc-vizBracketR', 'aria-hidden': 'true' }),
+      )
+    }
+
+    function VizMatrixCard({ spec, t }) {
+      const [draft, setDraft] = React.useState(() => vizDraftMatrix(spec.matrix))
+      const parsed = React.useMemo(
+        () => vizParseDraftMatrix(draft, spec.matrix.length, spec.matrix[0].length),
+        [draft, spec],
+      )
+      const stats = React.useMemo(() => {
+        if (!parsed.ok) return []
+        const items = []
+        if (spec.show.includes('rank')) {
+          items.push({ label: t('vizRank'), value: String(buildGaussianSteps(parsed.value, { target: 'echelon' }).result.rankA) })
+        }
+        if (spec.show.includes('det')) items.push({ label: t('vizDet'), value: vizFormatNumber(vizDeterminant(parsed.value)) })
+        return items
+      }, [parsed, spec, t])
+
+      const children = [
+        h(VizMatrix, {
+          key: 'matrix',
+          values: draft,
+          editable: spec.editable,
+          onChange: (r, c, value) => {
+            setDraft((previous) => previous.map((row, ri) => (ri === r ? row.map((cell, ci) => (ci === c ? value : cell)) : row)))
+          },
+          t,
+        }),
+      ]
+      if (!parsed.ok) children.push(h('p', { key: 'error', className: 'lc-vizInlineError', role: 'alert' }, parsed.error))
+      if (stats.length > 0) {
+        children.push(
+          h(
+            'div',
+            { key: 'stats', className: 'lc-vizMetrics' },
+            ...stats.map((item) => h('span', { key: item.label, className: 'lc-vizMetric' }, `${item.label}: `, h('b', null, item.value))),
+          ),
+        )
+      }
+      if (spec.editable) {
+        children.push(
+          h(
+            'div',
+            { key: 'reset', className: 'lc-vizResetRow' },
+            h('p', { className: 'lc-vizHint' }, t('vizEditable')),
+            h('button', { type: 'button', className: 'lc-vizBtn', onClick: () => setDraft(vizDraftMatrix(spec.matrix)) }, t('vizReset')),
+          ),
+        )
+      }
+      return h(React.Fragment, null, ...children)
+    }
+
+    function VizGaussianCard({ spec, t }) {
+      const built = React.useMemo(
+        () => buildGaussianSteps(spec.matrix, { augmentedColumn: spec.augmentedColumn, target: spec.target }),
+        [spec],
+      )
+      const total = built.steps.length
+      const player = useVizStepper(total)
+      const step = built.steps[player.index]
+      const result = built.result
+      const isLast = player.index === total - 1
+      const children = []
+
+      children.push(
+        h(
+          'div',
+          { key: 'op', className: 'lc-vizOpRow', role: 'status', 'aria-live': 'polite' },
+          h('span', { className: 'lc-vizOpTag' }, t('vizRowOp')),
+          h('code', { className: 'lc-vizOp' }, step.operation || t('vizOriginalMatrix')),
+        ),
+      )
+      children.push(
+        h(VizMatrix, {
+          key: 'matrix',
+          values: step.matrix,
+          editable: false,
+          activeRows: step.changedRows,
+          highlight: step.pivot,
+          augmentedColumn: spec.augmentedColumn,
+          t,
+        }),
+      )
+      if (step.description) children.push(h('p', { key: 'desc', className: 'lc-vizDesc' }, step.description))
+      children.push(
+        h(VizStepControls, {
+          key: 'controls',
+          t,
+          index: player.index,
+          total,
+          playing: player.playing,
+          previous: player.previous,
+          next: player.next,
+          replay: player.replay,
+        }),
+      )
+
+      if (isLast) {
+        const metrics = []
+        if (spec.augmentedColumn === null) {
+          metrics.push(h('span', { key: 'rank', className: 'lc-vizMetric' }, `${t('vizMatrixRankLine')} `, h('b', null, String(result.rankA))))
+        } else {
+          metrics.push(h('span', { key: 'rank-a', className: 'lc-vizMetric' }, 'rank(A) = ', h('b', null, String(result.rankA))))
+          metrics.push(h('span', { key: 'rank-aug', className: 'lc-vizMetric' }, 'rank([A|b]) = ', h('b', null, String(result.rankAug))))
+        }
+        metrics.push(
+          h(
+            'span',
+            { key: 'pivots', className: 'lc-vizMetric' },
+            `${t('vizPivotCols')}: `,
+            h('b', null, result.pivotColumns.length ? result.pivotColumns.join(', ') : t('vizNoPivot')),
+          ),
+        )
+        if (spec.augmentedColumn !== null && !result.inconsistent) {
+          metrics.push(
+            h('span', { key: 'free', className: 'lc-vizMetric' }, `${t('vizFreeVars')}: `, h('b', null, String(result.freeVariables))),
+          )
+        }
+        const analysisChildren = [
+          h('h5', { key: 'head', className: 'lc-vizSubhead' }, t('vizAnalysis')),
+          h('div', { key: 'metrics', className: 'lc-vizMetrics' }, ...metrics),
+        ]
+        if (spec.augmentedColumn !== null) {
+          const conclusion = result.inconsistent
+            ? t('vizNoSolution')
+            : result.freeVariables === 0
+              ? t('vizUniqueSolution')
+              : t('vizInfiniteSolutions')
+          analysisChildren.push(h('p', { key: 'conclusion', className: 'lc-vizEquation' }, conclusion))
+        } else {
+          analysisChildren.push(h('p', { key: 'conclusion', className: 'lc-vizEquation' }, `${t('vizMatrixRankLine')} ${result.rankA}`))
+        }
+        children.push(h('div', { key: 'analysis', className: 'lc-vizAnalysis' }, ...analysisChildren))
+      }
+
+      return h(React.Fragment, null, ...children)
+    }
+
+    function VizDeterminantCard({ spec, t }) {
+      const built = React.useMemo(() => buildDeterminantSteps(spec.matrix), [spec])
+      const total = built.steps.length
+      const player = useVizStepper(total)
+      const step = built.steps[player.index]
+      const isLast = player.index === total - 1
+      const children = []
+
+      children.push(h('p', { key: 'hint', className: 'lc-vizHint' }, t('vizDetHint')))
+      children.push(h(VizMatrix, { key: 'matrix', values: built.matrix, editable: false, t }))
+
+      if (step.kind === 'term') {
+        const entryText = step.entry < 0 ? `(${vizFormatNumber(step.entry)})` : vizFormatNumber(step.entry)
+        const termExpr = `${step.sign > 0 ? '+' : '−'} ${entryText}${step.minor ? ` · det(M${step.column + 1})` : ''} = ${vizFormatNumber(step.term)}`
+        children.push(
+          h(
+            'div',
+            { key: 'term', className: 'lc-vizOpRow', role: 'status', 'aria-live': 'polite' },
+            h('span', { className: 'lc-vizOpTag' }, t('vizTerm')),
+            h('code', { className: 'lc-vizOp' }, termExpr),
+          ),
+        )
+        if (step.minor) {
+          children.push(
+            h(
+              'div',
+              { key: 'minor', className: 'lc-vizMinorRow' },
+              h('span', { className: 'lc-vizDesc' }, `${t('vizMinor')} M${step.column + 1} · det = ${vizFormatNumber(step.minorDeterminant)}`),
+              h(VizMatrix, { values: step.minor, editable: false, t }),
+            ),
+          )
+        }
+        children.push(
+          h(
+            'div',
+            { key: 'partial', className: 'lc-vizMetrics' },
+            h('span', { className: 'lc-vizMetric' }, `${t('vizPartialSum')}: `, h('b', null, vizFormatNumber(step.partial))),
+          ),
+        )
+      }
+
+      children.push(
+        h(VizStepControls, {
+          key: 'controls',
+          t,
+          index: player.index,
+          total,
+          playing: player.playing,
+          previous: player.previous,
+          next: player.next,
+          replay: player.replay,
+        }),
+      )
+
+      if (isLast) {
+        children.push(
+          h(
+            'div',
+            { key: 'total', className: 'lc-vizAnalysis' },
+            h('h5', { className: 'lc-vizSubhead' }, t('vizAnalysis')),
+            h('p', { className: 'lc-vizEquation' }, `${t('vizTotal')}: det = ${vizFormatNumber(built.value)}`),
+          ),
+        )
+      }
+
+      return h(React.Fragment, null, ...children)
+    }
+
+    function VizVectorCard({ spec, t }) {
+      const maxAbs = React.useMemo(() => {
+        let max = 1
+        for (const vector of spec.vectors) {
+          max = Math.max(max, Math.abs(vector.components[0]), Math.abs(vector.components[1]))
+        }
+        return max
+      }, [spec])
+      const axis = React.useMemo(() => vizAxisInfo(maxAbs), [maxAbs])
+      const frame = React.useMemo(() => vizSquareFrame(axis), [axis])
+      const children = [ ...frame.children ]
+      for (let index = 0; index < spec.vectors.length; index += 1) {
+        const vector = spec.vectors[index]
+        const x = vector.components[0]
+        const y = vector.components[1]
+        const x2 = frame.mapX(x)
+        const y2 = frame.mapY(y)
+        const dx = x2 - frame.cx
+        const dy = y2 - frame.cy
+        const length = Math.hypot(dx, dy)
+        const series = vizSeriesClass(index)
+        let labelX = frame.cx + 8
+        let labelY = frame.cy - 8 - (spec.vectors.length - 1 - index) * 0
+        if (length > 0.5) {
+          children.push(h('line', { key: `vector-line-${index}`, className: `lc-vizVectorLine ${series}`, x1: frame.cx, y1: frame.cy, x2, y2 }))
+          children.push(h('polygon', { key: `vector-head-${index}`, className: `lc-vizVectorHead ${series}`, points: vizArrowHead(frame.cx, frame.cy, x2, y2, 8) }))
+          labelX = x2 + (dx / length) * 12
+          labelY = y2 + (dy / length) * 12 + 4
+        } else {
+          children.push(h('circle', { key: `vector-dot-${index}`, className: 'lc-vizOriginDot', cx: frame.cx, cy: frame.cy, r: 3 }))
+        }
+        const anchor = labelX < 70 ? 'start' : labelX > 290 ? 'end' : 'middle'
+        children.push(
+          h(
+            'text',
+            { key: `vector-label-${index}`, className: `lc-vizVectorLabel ${series}`, x: labelX, y: labelY, textAnchor: anchor },
+            vector.name,
+          ),
+        )
+      }
+
+      return h(
+        React.Fragment,
+        null,
+        h(
+          'svg',
+          {
+            className: 'lc-vizSvg',
+            viewBox: '0 0 360 360',
+            role: 'img',
+            'aria-label': `${t('vizVectorAria')}: ${spec.vectors.map((vector) => `${vector.name} = (${vizFormatNumber(vector.components[0])}, ${vizFormatNumber(vector.components[1])})`).join(', ')}`,
+          },
+          ...children,
+        ),
+        h(
+          'div',
+          { className: 'lc-vizLegend' },
+          ...spec.vectors.map((vector, index) =>
+            h(
+              'span',
+              { key: `legend-${index}`, className: `lc-vizLegendItem ${vizSeriesClass(index)}` },
+              h('span', { className: 'lc-vizSwatch' }),
+              `${vector.name} = (${vizFormatNumber(vector.components[0])}, ${vizFormatNumber(vector.components[1])})`,
+            ),
+          ),
+        ),
+      )
+    }
+
+    function VizTransformCard({ spec, t }) {
+      const [draft, setDraft] = React.useState(() => vizDraftMatrix(spec.matrix))
+      const parsed = React.useMemo(() => vizParseDraftMatrix(draft, 2, 2), [draft])
+      const scene = React.useMemo(() => {
+        if (!parsed.ok) return null
+        const matrix = parsed.value
+        const a = matrix[0][0]
+        const b = matrix[0][1]
+        const c = matrix[1][0]
+        const d = matrix[1][1]
+        const det = a * d - b * c
+        const maxAbs = Math.max(1, Math.abs(a), Math.abs(b), Math.abs(c), Math.abs(d))
+        const axis = vizAxisInfo(maxAbs)
+        const frame = vizSquareFrame(axis)
+        const children = [...frame.children]
+        const pointString = (points) => points.map(([x, y]) => `${frame.mapX(x).toFixed(2)},${frame.mapY(y).toFixed(2)}`).join(' ')
+        children.push(
+          h('polygon', {
+            key: 'original-square',
+            className: 'lc-vizSquare lc-vizDash lc-vizSeries3',
+            points: pointString([[0, 0], [1, 0], [1, 1], [0, 1]]),
+          }),
+        )
+        children.push(
+          h('polygon', {
+            key: 'image-square',
+            className: 'lc-vizSquare lc-vizSquareImage lc-vizSeries1',
+            points: pointString([[0, 0], [a, c], [a + b, c + d], [b, d]]),
+          }),
+        )
+        for (const [index, name, image] of [[0, 'e₁', [a, c]], [1, 'e₂', [b, d]]]) {
+          const x2 = frame.mapX(image[0])
+          const y2 = frame.mapY(image[1])
+          const dx = x2 - frame.cx
+          const dy = y2 - frame.cy
+          const length = Math.hypot(dx, dy)
+          const series = index === 0 ? 'lc-vizSeries1' : 'lc-vizSeries2'
+          if (length > 0.5) {
+            children.push(h('line', { key: `basis-line-${index}`, className: `lc-vizVectorLine ${series}`, x1: frame.cx, y1: frame.cy, x2, y2 }))
+            children.push(h('polygon', { key: `basis-head-${index}`, className: `lc-vizVectorHead ${series}`, points: vizArrowHead(frame.cx, frame.cy, x2, y2, 8) }))
+          }
+          children.push(
+            h(
+              'text',
+              {
+                key: `basis-label-${index}`,
+                className: `lc-vizVectorLabel ${series}`,
+                x: x2 + (length > 0.5 ? (dx / length) * 12 : index * 10 + 6),
+                y: y2 + (length > 0.5 ? (dy / length) * 12 + 4 : -8),
+                textAnchor: drawTextAnchor(x2, frame.cx),
+              },
+              name,
+            ),
+          )
+        }
+        return { matrix, a, b, c, d, det, children }
+      }, [parsed])
+
+      const children = [
+        h(VizMatrix, {
+          key: 'matrix',
+          values: draft,
+          editable: spec.editable,
+          onChange: (r, c, value) => {
+            setDraft((previous) => previous.map((row, ri) => (ri === r ? row.map((cell, ci) => (ci === c ? value : cell)) : row)))
+          },
+          t,
+        }),
+      ]
+      if (!parsed.ok) {
+        children.push(h('p', { key: 'error', className: 'lc-vizInlineError', role: 'alert' }, parsed.error))
+      } else {
+        children.push(
+          h(
+            'svg',
+            {
+              key: 'plot',
+              className: 'lc-vizSvg',
+              viewBox: '0 0 360 360',
+              role: 'img',
+              'aria-label': `${t('vizKindTransform')}: e₁ → (${vizFormatNumber(scene.a)}, ${vizFormatNumber(scene.c)}), e₂ → (${vizFormatNumber(scene.b)}, ${vizFormatNumber(scene.d)})`,
+            },
+            ...scene.children,
+          ),
+        )
+        children.push(
+          h(
+            'div',
+            { key: 'legend', className: 'lc-vizLegend' },
+            h('span', { className: 'lc-vizLegendItem lc-vizSeries3' }, h('span', { className: 'lc-vizSwatch lc-vizSwatchLine' }), t('vizOriginalSquare')),
+            h('span', { className: 'lc-vizLegendItem lc-vizSeries1' }, h('span', { className: 'lc-vizSwatch lc-vizSwatchFill' }), t('vizImageSquare')),
+            h('span', { className: 'lc-vizLegendItem lc-vizSeries1' }, `${t('vizBasisE1')}: (${vizFormatNumber(scene.a)}, ${vizFormatNumber(scene.c)})`),
+            h('span', { className: 'lc-vizLegendItem lc-vizSeries2' }, `${t('vizBasisE2')}: (${vizFormatNumber(scene.b)}, ${vizFormatNumber(scene.d)})`),
+          ),
+        )
+        children.push(
+          h(
+            'div',
+            { key: 'metrics', className: 'lc-vizMetrics' },
+            h('span', { className: 'lc-vizMetric' }, `${t('vizDet')}: `, h('b', null, vizFormatNumber(scene.det))),
+            h('span', { className: 'lc-vizMetric' }, `${t('vizTransformArea')}: `, h('b', null, `× ${vizFormatNumber(Math.abs(scene.det))}`)),
+          ),
+        )
+      }
+      if (spec.editable) {
+        children.push(
+          h(
+            'div',
+            { key: 'reset', className: 'lc-vizResetRow' },
+            h('p', { className: 'lc-vizHint' }, t('vizEditable')),
+            h('button', { type: 'button', className: 'lc-vizBtn', onClick: () => setDraft(vizDraftMatrix(spec.matrix)) }, t('vizReset')),
+          ),
+        )
+      }
+      return h(React.Fragment, null, ...children)
+    }
+
+    function drawTextAnchor(x, cx) {
+      if (x < cx - 90) return 'start'
+      if (x > cx + 90) return 'end'
+      return 'middle'
+    }
+
+    function VizFunctionCard({ spec, t }) {
+      const [input, setInput] = React.useState(spec.expression)
+      const compiled = React.useMemo(() => compileFunctionExpression(input), [input])
+      const plot = React.useMemo(
+        () => (compiled.ok ? buildFunctionPlot(compiled, spec.domain, spec.yRange) : null),
+        [compiled, spec],
+      )
+      const rawId = React.useId()
+      const clipId = `lc-vizclip-${String(rawId).replace(/[^a-zA-Z0-9_-]/g, '')}`
+      const hasCurve = !!plot && plot.ok && plot.segments.length > 0
+      const plotChildren = React.useMemo(() => {
+        if (!plot || !plot.ok) return []
+        const width = 480
+        const height = 320
+        const padLeft = 48
+        const padRight = 16
+        const padTop = 16
+        const padBottom = 34
+        const plotWidth = width - padLeft - padRight
+        const plotHeight = height - padTop - padBottom
+        const mapX = (value) => padLeft + ((value - plot.xMin) / (plot.xMax - plot.xMin)) * plotWidth
+        const mapY = (value) => padTop + ((plot.yMax - value) / (plot.yMax - plot.yMin)) * plotHeight
+        const children = [
+          h('defs', { key: 'defs' }, h('clipPath', { id: clipId }, h('rect', { x: padLeft, y: padTop, width: plotWidth, height: plotHeight }))),
+          h('rect', { key: 'frame', x: padLeft, y: padTop, width: plotWidth, height: plotHeight, className: 'lc-vizPlotFrame' }),
+        ]
+        const xTicks = vizTicks(plot.xMin, plot.xMax, 6)
+        const yTicks = vizTicks(plot.yMin, plot.yMax, 5)
+        for (const tick of xTicks) {
+          const x = mapX(tick)
+          children.push(h('line', { key: `gx-${tick}`, className: 'lc-vizGridLine', x1: x, y1: padTop, x2: x, y2: padTop + plotHeight }))
+          children.push(h('text', { key: `tx-${tick}`, className: 'lc-vizAxisText', x, y: height - 11, textAnchor: 'middle' }, vizFormatNumber(tick)))
+        }
+        for (const tick of yTicks) {
+          const y = mapY(tick)
+          children.push(h('line', { key: `gy-${tick}`, className: 'lc-vizGridLine', x1: padLeft, y1: y, x2: padLeft + plotWidth, y2: y }))
+          children.push(h('text', { key: `ty-${tick}`, className: 'lc-vizAxisText', x: padLeft - 7, y: y + 3, textAnchor: 'end' }, vizFormatNumber(tick)))
+        }
+        if (plot.yMin <= 0 && plot.yMax >= 0) {
+          const y = mapY(0)
+          children.push(h('line', { key: 'x-axis', className: 'lc-vizAxisLine', x1: padLeft, y1: y, x2: padLeft + plotWidth, y2: y }))
+        }
+        if (plot.xMin <= 0 && plot.xMax >= 0) {
+          const x = mapX(0)
+          children.push(h('line', { key: 'y-axis', className: 'lc-vizAxisLine', x1: x, y1: padTop, x2: x, y2: padTop + plotHeight }))
+        }
+        if (plot.segments.length > 0) {
+          const d = plot.segments
+            .map((segment) => segment.map((point, index) => `${index === 0 ? 'M' : 'L'}${mapX(point.x).toFixed(2)} ${mapY(point.y).toFixed(2)}`).join(' '))
+            .join(' ')
+          children.push(h('g', { key: 'curve', clipPath: `url(#${clipId})` }, h('path', { className: 'lc-vizPlotPath lc-vizSeries1', d })))
+        }
+        return children
+      }, [plot, clipId])
+
+      const helpers = []
+      if (!compiled.ok) {
+        helpers.push(h('p', { key: 'error', className: 'lc-vizInlineError', role: 'alert' }, `${t('vizFunctionError')} ${compiled.error}`))
+      } else if (plot && !plot.ok) {
+        helpers.push(h('p', { key: 'error', className: 'lc-vizInlineError', role: 'alert' }, `${t('vizFunctionError')} ${plot.error}`))
+      } else if (!hasCurve) {
+        helpers.push(h('p', { key: 'empty', className: 'lc-vizInlineError', role: 'alert' }, t('vizFunctionEmpty')))
+      }
+      if (hasCurve) {
+        helpers.push(
+          h(
+            'div',
+            { key: 'info', className: 'lc-vizExprInfo' },
+            `${t('vizFunctionDomain')}: [${vizFormatNumber(plot.xMin)}, ${vizFormatNumber(plot.xMax)}]`,
+          ),
+        )
+      }
+
+      return h(
+        React.Fragment,
+        null,
+        h(
+          'div',
+          { className: 'lc-vizExprRow' },
+          h('label', { className: 'lc-vizExprLabel', htmlFor: clipId }, t('vizFunctionExpr')),
+          h('input', {
+            id: clipId,
+            className: 'lc-vizExprInput',
+            type: 'text',
+            value: input,
+            spellCheck: false,
+            autoComplete: 'off',
+            'aria-label': `${t('vizFunctionExpr')} ${t('vizFunctionHint')}`,
+            onChange: (event) => setInput(event.target.value),
+          }),
+        ),
+        h('p', { className: 'lc-vizHint' }, t('vizFunctionHint')),
+        ...helpers,
+        hasCurve
+          ? h(
+              'svg',
+              { className: 'lc-vizSvg', viewBox: '0 0 480 320', role: 'img', 'aria-label': `${t('vizKindFunction')}: f(x) = ${input}` },
+              ...plotChildren,
+            )
+          : null,
+      )
+    }
+
+    function VizDerivationCard({ spec, t }) {
+      const total = spec.steps.length
+      const player = useVizStepper(total)
+      const visible = spec.steps.slice(0, player.index + 1)
+      return h(
+        React.Fragment,
+        null,
+        h('p', { className: 'lc-vizHint' }, t('vizDerivationHint')),
+        h(
+          'ol',
+          { className: 'lc-vizSteps', 'aria-live': 'polite' },
+          ...visible.map((step, index) =>
+            h(
+              'li',
+              { key: `step-${index}`, className: 'lc-vizStepItem' },
+              h('span', { className: 'lc-vizStepNo' }, String(index + 1)),
+              h('p', { className: 'lc-vizStepFormula' }, step.formula),
+              step.note ? h('p', { className: 'lc-vizStepNote' }, step.note) : null,
+            ),
+          ),
+        ),
+        h(VizStepControls, {
+          t,
+          index: player.index,
+          total,
+          playing: player.playing,
+          previous: player.previous,
+          next: player.next,
+          replay: player.replay,
+        }),
+      )
+    }
+
+    function MathVizCard({ spec, t, code }) {
+      const labels = {
+        matrix: t('vizKindMatrix'),
+        gaussian: t('vizKindGaussian'),
+        determinant: t('vizKindDeterminant'),
+        vector: t('vizKindVector'),
+        transform: t('vizKindTransform'),
+        function: t('vizKindFunction'),
+        derivation: t('vizKindDerivation'),
+      }
+      const label = labels[spec.kind] || 'mathviz'
+      const title = spec.title || label
+      let Body = VizMatrixCard
+      if (spec.kind === 'gaussian') Body = VizGaussianCard
+      else if (spec.kind === 'determinant') Body = VizDeterminantCard
+      else if (spec.kind === 'vector') Body = VizVectorCard
+      else if (spec.kind === 'transform') Body = VizTransformCard
+      else if (spec.kind === 'function') Body = VizFunctionCard
+      else if (spec.kind === 'derivation') Body = VizDerivationCard
+
+      return h(
+        'section',
+        { className: 'lc-viz', 'data-kind': spec.kind, 'aria-label': title },
+        h(
+          'header',
+          { className: 'lc-vizHead' },
+          spec.title ? h('span', { className: 'lc-vizBadge' }, label) : null,
+          h('h4', { className: 'lc-vizTitle' }, title),
+        ),
+        spec.note ? h('p', { className: 'lc-vizNote' }, spec.note) : null,
+        h('div', { className: 'lc-vizBody' }, h(Body, { key: code, spec, t })),
+      )
+    }
+
+    function MathVizFenceLayer(props) {
+      const code = typeof props.code === 'string' ? props.code : ''
+      const t = vizTranslator(props.t)
+      const parsed = React.useMemo(() => parseMathViz(code), [code])
+      if (props.streaming) return props.children
+      if (!parsed.ok) return h(VizBadgeError, { t, code, error: parsed.error })
+      return h(VizErrorBoundary, { t, code }, h(MathVizCard, { spec: parsed.value, t, code }))
+    }
+
+    const learningCompanionTestApi = {
+      parseMathViz,
+      buildGaussianSteps,
+      buildDeterminantSteps,
+      vizDeterminant,
+      compileFunctionExpression,
+      buildFunctionPlot,
+      vizFormatNumber,
+      vizTicks,
+      vizAxisInfo,
+      vizDraftMatrix,
+      vizParseDraftMatrix,
+    }
+
     return {
       inject: ['slots', 'locale'],
+      __test: learningCompanionTestApi,
       apply(ctx) {
         const NS = 'learningCompanion'
         ctx.effect(
@@ -814,6 +2447,17 @@ window.__ModuleLoader__.load({
               inject: () => ({ controller }),
             },
             Dock,
+          ),
+        )
+        ctx.slots.inject('conversation.chat.markdown.fence', () =>
+          ctx.slots.register(
+            {
+              name: 'conversation.chat.markdown.fence',
+              key: 'mathviz',
+              id: '@local/learning-companion/fence/mathviz',
+              locale: NS,
+            },
+            MathVizFenceLayer,
           ),
         )
         ctx.slots.inject('shell.overlay', () =>

@@ -100,9 +100,14 @@ test('a missing Skill folder fails clearly, while the core prompt still works', 
   assert.match(prompt, /在纸上做完/)
 })
 
-test('SKILL.md does not claim missing widgets or external actions', () => {
+test('SKILL.md describes the real mathviz surface and does not claim missing widgets', () => {
   const skill = loadTeachingSkill()
-  assert.match(skill.content, /当前阶段没有插件提供的矩阵动画、互动练习卡或 Java 执行可视化组件/)
+  assert.match(skill.content, /```mathviz/)
+  for (const kind of ['matrix', 'gaussian', 'determinant', 'vector', 'transform', 'function', 'derivation']) {
+    assert.match(skill.content, new RegExp(kind))
+  }
+  assert.match(skill.content, /没有互动练习卡、Java 执行动画或 Mermaid 图形渲染/)
+  assert.match(skill.content, /不提前泄露|不要提前|不要先放出/)
   assert.doesNotMatch(skill.content, /我刚刚为你生成了一个可交互的高斯消元动画/)
 })
 
