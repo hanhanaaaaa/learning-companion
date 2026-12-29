@@ -244,7 +244,7 @@ DSH skill catalog → 从已注册 Skill 生成（无需本插件拼装）
 
 本阶段新增文件与改动：
 
-- `client.js`：`VIZ_LIMITS`、`parseMathViz`、矩阵编辑草稿、8 种图组件、`MathVizFenceLayer`、fence 注册、按需样式与 i18n 文案。
+- `client.js`：`VIZ_LIMITS`、`parseMathViz`、矩阵编辑草稿、7 种图组件、`MathVizFenceLayer`、fence 注册、按需样式与 i18n 文案。
 - `prompt.js`：`VISUAL_GUIDANCE` 与 `VISUAL_OFF_GUIDANCE`；`buildTeachingPrompt` 在可视化开启/关闭时选择不同段落。
 - `teaching-companion/SKILL.md` 与 `references/visualization-guidelines.md`：从第三阶段的“暂无图形组件”更新为第四阶段真实边界。
 - `scripts/mathviz.test.mjs`：28 个纯函数/协议/注册测试；`scripts/prompt.test.mjs` 扩到 10 个；`scripts/skill.test.mjs` 仍为 5 个。
@@ -277,7 +277,7 @@ ctx.slots.inject('conversation.chat.markdown.fence', () =>
 
 `prompt.js` 的可视化段落只在 `teachingEnabled === true` 时参与构建：
 
-- `visualizationEnabled === true`：加入 `VISUAL_GUIDANCE`。它说明何时值得配图、8 种 kind 的合法 JSON 字段与上限、题未作答前不泄露答案、不编造不存在的组件、不要把 JSON 源码给学生看。
+- `visualizationEnabled === true`：加入 `VISUAL_GUIDANCE`。它说明何时值得配图、7 种 kind 的合法 JSON 字段与上限、题未作答前不泄露答案、不编造不存在的组件、不要把 JSON 源码给学生看。
 - `visualizationEnabled === false`：加入 `VISUAL_OFF_GUIDANCE`，明确不允许本轮输出 `mathviz`，改用文字/LaTeX；仅“移除开启指导”不够（真实测试中模型沿用了上文习惯）。
 - `visualizationEnabled` 缺省（老存储记录）：不追加可视化段落，保持第三阶段行为；这是为了兼容升级前的记录。`reset` 会写入 `true`。
 - 三个风格段落拼接在共享人格与可视化段落之后，变化不会互相覆盖；`prompt.test.mjs` 验证了三种风格在可视化开启时仍两两不同。

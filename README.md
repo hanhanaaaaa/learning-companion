@@ -1,6 +1,6 @@
 # Learning Companion
 
-面向 DeepSeek Harness 的原生教学增强插件。当前完成 **第四阶段：数学可视化引擎**，按约定暂停，等待 ChatGPT 审查；互动练习、Java 可视化与学习记录尚未开始。
+面向 DeepSeek Harness 的原生教学增强插件。**第四阶段：数学可视化引擎已通过 ChatGPT 审查验收**；当前正在开发 **第五阶段：互动教学**；Java 可视化与学习记录尚未开始。
 
 - 插件 ID：`@local/learning-companion`
 - 当前版本：`0.4.0`（第三阶段 `0.3.0`，第二阶段 `0.2.0`）
@@ -24,7 +24,7 @@
   - 2×2 线性变换（单位正方形、基向量的像、行列式与面积缩放、可编辑）；
   - 函数图像（可改表达式、自动 y 范围、刻度）；
   - 分步数学推导；
-  - 8 种图共享严格 JSON allow-list 与尺寸/数字上限；畸形数据只显示错误卡和原文，不执行。
+  - 7 种图（matrix、gaussian、determinant、vector、transform、function、derivation）共享严格 JSON allow-list 与尺寸/数字上限；畸形数据只显示错误卡和原文，不执行。
 - 关闭「可视化讲解」时，本轮提示词明确禁止 `mathviz`，回到文字 + LaTeX；但这目前是提示词层控制，fence 始终注册（详见限制）。
 - 普通闲聊、翻译、润色、生文件、要求简短答案等不强行进入教学。
 - 本机 `storageDomain` 保存偏好；设置界面适配深浅色主题。

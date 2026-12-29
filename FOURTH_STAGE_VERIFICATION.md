@@ -16,7 +16,7 @@
 - 模型得到的输出协议由 `prompt.js` 的可视化段落说明；该段落只在 `teachingEnabled === true` 且 `visualizationEnabled === true` 时注入。
 - `visualizationEnabled === false` 时注入单独的关闭说明 `VISUAL_OFF_GUIDANCE`；教学关闭时整段教学提示都不注入。
 - 所有图示数据是**严格校验后的 JSON**（allow-list、有限数字、长度/行列/步数上限），不是 HTML、SVG 源、JSX、JavaScript 或待执行代码。函数图表达式由客户端内的词法/语法分析器解析为 AST，再求值；代码中不存在 `eval`、`new Function`、`innerHTML`、`dangerouslySetInnerHTML` 或定时器注入。
-- 8 种 `mathviz` 图都由本地 React/SVG 组件绘制。没有引入外部 CDN、网络库或第三方运行时。
+- 7 种 `mathviz` 图（matrix、gaussian、determinant、vector、transform、function、derivation）都由本地 React/SVG 组件绘制。没有引入外部 CDN、网络库或第三方运行时。
 
 ### 1.2 支持的 kind
 
@@ -105,7 +105,7 @@
 - 没有验证多窗口同时打开并修改可视化开关时的界面一致性与并发刷新。
 - 没有做无障碍专项审计（虽然控件是可聚焦的按钮/输入框，并带 `aria-label`/`aria-live`）；没有做移动端/窄屏布局专项测试。
 - 没有实现第五阶段互动答题卡、第六阶段 Java 可视化、第七阶段学习进度，也没有把“互动练习”开关接入任何模型行为（它仍只保存偏好）。
-- 本阶段没有实现模型可自由提供的 SVG / Canvas / Mermaid 通用图形通道；只实现了上表的 8 种受约束数学图。LaTeX 由 DSH 自带 Markdown 渲染器提供，本插件没有另造 LaTeX 引擎。
+- 本阶段没有实现模型可自由提供的 SVG / Canvas / Mermaid 通用图形通道；只实现了上表的 7 种受约束数学图。LaTeX 由 DSH 自带 Markdown 渲染器提供，本插件没有另造 LaTeX 引擎。
 
 ## 6. 证据索引
 
