@@ -58,7 +58,7 @@
 
 - 第四阶段实测报告：[`FOURTH_STAGE_VERIFICATION.md`](FOURTH_STAGE_VERIFICATION.md)
 - 真实会话转录：[`docs/evidence/fourth-stage/mathviz-session.md`](docs/evidence/fourth-stage/mathviz-session.md)
-- 原始日志、21 张截图与 SHA-256：[`docs/evidence/fourth-stage/`](docs/evidence/fourth-stage/)
+- 原始日志、20 张截图与 SHA-256：[`docs/evidence/fourth-stage/`](docs/evidence/fourth-stage/)
 - 第三阶段实测（保留）：[`THIRD_STAGE_VERIFICATION.md`](THIRD_STAGE_VERIFICATION.md)、[`docs/evidence/third-stage/`](docs/evidence/third-stage/)
 - 技术报告：[`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) · 开发日志：[`DEVELOPMENT_LOG.md`](DEVELOPMENT_LOG.md) · 待办：[`TODO.md`](TODO.md)
 - 第二阶段记录（保留）：[`docs/VERIFICATION.md`](docs/VERIFICATION.md)
