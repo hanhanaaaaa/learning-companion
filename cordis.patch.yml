@@ -1,0 +1,4 @@
+- insert:
+    - id: learning-companion
+      name: '@local/learning-companion'
+      config: {}

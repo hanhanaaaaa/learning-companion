@@ -1,0 +1,9 @@
+# Local runtime and scratch files — not part of the project source
+.tools/
+.research/
+node_modules/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log

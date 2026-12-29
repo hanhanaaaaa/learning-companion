@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Learning Companion",
+    "description": "Adds a local learning settings entry beside the composer: switch teaching mode, choose a guidance style, and save visualization and practice preferences. Data stays on this computer.",
+    "detail": "docs/DETAIL.md"
+  }
+}
