@@ -148,6 +148,67 @@ test('visualization guidance stays static even when unrelated data is present', 
   assert.equal(withExtra.includes('{{'), false)
 })
 
+test('interactive guidance follows the saved toggle and explicit off forbids quiz output', () => {
+  const plain = buildTeachingPrompt({ teachingEnabled: true, style: 'natural' })
+  const interactive = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', interactiveEnabled: true })
+  const explicitOff = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', interactiveEnabled: false })
+  assert.equal(plain.includes('`quiz`'), false)
+  assert.equal(plain.includes('tolerance'), false)
+  assert.match(interactive, /互动练习已经开启/)
+  assert.match(interactive, /`quiz`/)
+  assert.match(interactive, /"kind":"single"/)
+  assert.match(interactive, /"kind":"boolean"/)
+  assert.match(interactive, /"kind":"blank"/)
+  assert.match(interactive, /"kind":"calc"/)
+  assert.match(interactive, /停下来等学生作答/)
+  assert.match(interactive, /不要紧接着把答案和解析又说一遍/)
+  assert.match(interactive, /泄露答案/)
+  assert.match(explicitOff, /互动练习已关闭/)
+  assert.match(explicitOff, /不要输出 `quiz`/)
+  assert.equal(explicitOff.includes('tolerance'), false)
+  assert.notEqual(explicitOff, plain)
+  assert.equal(buildTeachingPrompt({ teachingEnabled: false, style: 'natural', interactiveEnabled: true }), '')
+  assert.equal(buildTeachingPrompt({ teachingEnabled: true, style: 'natural', interactiveEnabled: 'true' }), plain)
+  assert.equal(buildTeachingPrompt({ teachingEnabled: true, style: 'natural', interactiveEnabled: undefined }), plain)
+})
+
+test('interactive and visualization guidance are independent and stackable', () => {
+  const base = buildTeachingPrompt({ teachingEnabled: true, style: 'natural' })
+  const visOnly = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: true, interactiveEnabled: false })
+  const quizOnly = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: false, interactiveEnabled: true })
+  const both = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', visualizationEnabled: true, interactiveEnabled: true })
+  assert.match(visOnly, /`mathviz`/)
+  assert.match(visOnly, /不要输出 `quiz`/)
+  assert.equal(visOnly.includes('互动练习已经开启'), false)
+  assert.match(quizOnly, /`quiz`/)
+  assert.match(quizOnly, /不要输出 `mathviz`/)
+  assert.equal(quizOnly.includes('augmentedColumn'), false)
+  assert.match(both, /`mathviz`/)
+  assert.match(both, /`quiz`/)
+  assert.notEqual(both, base)
+  // visualization section must precede the interactive one (stable assembly order)
+  assert.ok(both.indexOf('可视化讲解已经开启') < both.indexOf('互动练习已经开启'))
+})
+
+test('interactive guidance stays static and styles stay distinct with it on', () => {
+  const expected = buildTeachingPrompt({ teachingEnabled: true, style: 'natural', interactiveEnabled: true })
+  const withExtra = buildTeachingPrompt({
+    teachingEnabled: true,
+    style: 'natural',
+    interactiveEnabled: true,
+    chatLog: 'SECRET_CHAT_MARKER',
+    cookie: 'SECRET_COOKIE_MARKER',
+    updatedAt: 123,
+  })
+  assert.equal(withExtra, expected)
+  assert.equal(withExtra.includes('SECRET_'), false)
+  assert.equal(withExtra.includes('{{'), false)
+  const built = Object.fromEntries(
+    SUPPORTED_STYLES.map((style) => [style, buildTeachingPrompt({ teachingEnabled: true, style, interactiveEnabled: true })]),
+  )
+  assert.equal(new Set(Object.values(built)).size, 3)
+})
+
 let failed = 0
 for (const [name, fn] of tests) {
   try {

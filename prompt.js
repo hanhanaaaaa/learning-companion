@@ -64,11 +64,30 @@ export const VISUAL_GUIDANCE = `可视化讲解已经开启。当图形确实能
 
 export const VISUAL_OFF_GUIDANCE = `可视化讲解已关闭。这一轮不要输出 \`mathviz\` 围栏代码块，也不要说“请点开上面的图”；用文字、LaTeX 公式和必要的普通代码把过程讲清楚。即使这个对话前面出现过 mathviz 图，这一轮也按本段执行。`
 
+export const INTERACTIVE_GUIDANCE = `互动练习已经开启。到了该检查学生是否掌握的时刻（讲完一个知识点、学生说做完了、或需要小练习时），用 Harness 的 \`quiz\` 围栏代码块出一道真正的可作答小题，界面会渲染成交互卡片并自动批改；不要只用“想一想：……”这种学生没法作答的文字题。
+
+在 \`quiz\` 围栏里只放一个 JSON 对象；必须是合法 JSON（双引号、无注释、无尾逗号），不要放 Markdown、HTML 或注释。一次围栏只出一题。支持的 kind 与字段如下（question 不超过 600 字，explanation 不超过 800 字，hint 不超过 200 字，explanation 必填）：
+- single 单选题：{"kind":"single","question":"……","options":["选项A","选项B","选项C"],"answer":0,"explanation":"……"}。options 为 2 到 6 项，answer 是正确选项的下标（从 0 数）。
+- boolean 判断题：{"kind":"boolean","question":"……","answer":true,"explanation":"……"}。
+- blank 填空题：{"kind":"blank","question":"……","answers":["无解","不存在"],"explanation":"……"}。answers 是 1 到 5 个可接受的标准答案；把常见等价写法都列上，判分时会忽略首尾空格和字母大小写。
+- calc 计算题：{"kind":"calc","question":"……","answer":"3/4","explanation":"……"}。answer 是数值或一个只含数字和 + − * / ^ 括号 的算式（如 -2、3/4、1/3）；学生也能输入这类算式，界面按数值比较，默认允许极小误差，可用 tolerance（0 到 1 之间的数）放宽。
+可选字段还有 title（不超过 80 字，显示在卡片上）和 note（不超过 240 字，题干下方说明）。
+
+使用规则：
+- 题干、选项、解析用自然中文写清楚；解析里说明为什么对、常见错因是什么，学生要能在卡片里读到。
+- 给出 \`quiz\` 块之前用一两句话引入（“来做一道小题”），之后停下来等学生作答，不要紧接着把答案和解析又说一遍。
+- 学生在卡片里作答后，界面会自动判对错并展示解析；学生随后可能会在聊天里说他选了什么、错在哪、或请你细讲。这时针对那一题的具体错误步骤讲解，不要重新出题代替讲解。
+- 学生答对后，可以追问一个变式问题（用文字即可）确认是真会而不是碰巧。
+- 不要在题目以外的正文里提前泄露答案或能直接反推出答案的提示；学生明确要求直接给答案时除外（此时不必出卡片题）。
+- 一次别连发太多卡片题；随讲解节奏一题一题来。`
+
+export const INTERACTIVE_OFF_GUIDANCE = `互动练习已关闭。这一轮不要输出 \`quiz\` 围栏代码块；要检查理解就直接用文字提问，等学生在聊天里回答。即使这个对话前面出现过 quiz 卡片，这一轮也按本段执行。`
+
 /**
  * Build the model-facing teaching prompt for the current saved preferences.
  * Returns an empty string whenever teaching is off or the record is unreadable.
  *
- * @param {{ teachingEnabled?: unknown, style?: unknown, visualizationEnabled?: unknown } | null | undefined} settings
+ * @param {{ teachingEnabled?: unknown, style?: unknown, visualizationEnabled?: unknown, interactiveEnabled?: unknown } | null | undefined} settings
  * @returns {string}
  */
 export function buildTeachingPrompt(settings) {
@@ -79,5 +98,10 @@ export function buildTeachingPrompt(settings) {
     : settings.visualizationEnabled === false
       ? `\n\n${VISUAL_OFF_GUIDANCE}`
       : ''
-  return `${COMMON_GUIDANCE}\n\n${STYLE_GUIDANCE[style]}${visual}`
+  const interactive = settings.interactiveEnabled === true
+    ? `\n\n${INTERACTIVE_GUIDANCE}`
+    : settings.interactiveEnabled === false
+      ? `\n\n${INTERACTIVE_OFF_GUIDANCE}`
+      : ''
+  return `${COMMON_GUIDANCE}\n\n${STYLE_GUIDANCE[style]}${visual}${interactive}`
 }

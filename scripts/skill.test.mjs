@@ -42,7 +42,7 @@ test('every reference and example named in SKILL.md exists, is readable and non-
   const skill = loadTeachingSkill()
   const links = [...skill.content.matchAll(/`((?:references|examples)\/[\w-]+\.md)`/g)].map((m) => m[1])
   const unique = [...new Set(links)].sort()
-  assert.equal(unique.length, 8, `expected 5 references + 3 examples, got ${unique.join(', ')}`)
+  assert.equal(unique.length, 9, `expected 6 references + 3 examples, got ${unique.join(', ')}`)
   for (const relative of unique) {
     const absolute = path.join(SKILL_DIRECTORY, relative)
     assert.ok(absolute.startsWith(SKILL_DIRECTORY + path.sep), `${relative} escapes the skill folder`)
@@ -59,6 +59,7 @@ test('every reference and example named in SKILL.md exists, is readable and non-
     'references/interaction-rules.md',
     'references/error-correction.md',
     'references/visualization-guidelines.md',
+    'references/quiz-guidelines.md',
     'examples/mathematics-example.md',
     'examples/programming-example.md',
     'examples/bad-vs-good-teaching.md',
@@ -106,9 +107,21 @@ test('SKILL.md describes the real mathviz surface and does not claim missing wid
   for (const kind of ['matrix', 'gaussian', 'determinant', 'vector', 'transform', 'function', 'derivation']) {
     assert.match(skill.content, new RegExp(kind))
   }
-  assert.match(skill.content, /没有互动练习卡、Java 执行动画或 Mermaid 图形渲染/)
+  assert.match(skill.content, /没有 Java 执行动画或 Mermaid 图形渲染/)
   assert.match(skill.content, /不提前泄露|不要提前|不要先放出/)
   assert.doesNotMatch(skill.content, /我刚刚为你生成了一个可交互的高斯消元动画/)
+})
+
+test('SKILL.md describes the real quiz surface and stays honest about practice cards', () => {
+  const skill = loadTeachingSkill()
+  assert.match(skill.content, /```quiz/)
+  for (const kind of ['single', 'boolean', 'blank', 'calc']) {
+    assert.match(skill.content, new RegExp(kind))
+  }
+  assert.match(skill.content, /references\/quiz-guidelines\.md/)
+  // the card, not the prose, waits for the student: no answer echo outside the fence
+  assert.match(skill.content, /正文里绝不复述|不要再把题目文字复述/)
+  assert.doesNotMatch(skill.content, /没有互动练习卡/)
 })
 
 let failed = 0

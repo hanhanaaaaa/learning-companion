@@ -137,3 +137,47 @@
 - 函数定义域不可在卡片内编辑；导数组 / Mermaid / Java 等通用可视化未做。
 - 真实退出重启 Harness、跨模型、长对话、多窗口并发、移动端与无障碍专项未验证（计划第八阶段）。
 - 互动练习、Java 可视化、学习记录等后续阶段仍未开始。
+
+## 2026-12-29 · 第五阶段：互动练习卡（quiz）
+
+> 本次只做第五阶段：可作答、可自动批改的练习卡片。可视化、教学人格与设置全部保留；未提前开发 Java 可视化或学习记录。
+
+### 1. 设计与接口
+
+- 复用第四阶段验证过的官方槽位 `conversation.chat.markdown.fence`，新注册 `key: 'quiz'`、id `@local/learning-companion/fence/quiz`；不注入 DOM、不改核心。
+- 四种题型：`single`（2–6 选项，answer 下标）、`boolean`、`blank`（1–5 个可接受答案）、`calc`（数字或算式，AST 求值，`tolerance` 0–1）。
+- 判分放在客户端纯函数：`parseQuiz`（严格 allow-list，未知字段直接拒绝并报错卡）、`gradeQuizAnswer`（返回 true/false/null，null=无法识别、不计次）、`normalizeBlankText`（NFKC、大小写、空白、句末标点）、`quizParseConstant`（复用 mathviz 无 eval AST 求值器，拒绝含变量的"常数"）。
+- 提示词：`prompt.js` 新增 `INTERACTIVE_GUIDANCE` / `INTERACTIVE_OFF_GUIDANCE`，按 `interactiveEnabled` 拼接；契约含长度上限（question 600 / explanation 800 / hint 200 / title 80 / note 240）、"出卡后停下等作答、不复述答案、不提前泄露答案"等规则。
+- 卡片交互：作答→自动判分；答错给"再试一次 / 看提示 / 看参考答案与解析"，答对只给解析；流式中显示生成占位；畸形 JSON 错误卡 + 可展开原文；`title` / `note`；深浅色与 reduced-motion 适配；中英文词典。
+
+### 2. 实现与测试
+
+- `client.js`：新增 quiz 核心（约 150 行纯函数）与 `QuizCard` / `QuizChoiceBody` / `QuizFenceLayer` 组件、CSS（`.lc-quiz*`）、locale 键；`__test` 导出 6 个纯函数。
+- 新增 `scripts/quiz.test.mjs`：解析（每种合法形态 + 20 余种拒绝）、常量求值、归一化、四种判分（含容差边界、零附近、null 路径）、参考文本与显示文本。
+- `prompt.test.mjs` 扩到 13/13（开启契约、关闭禁止、独立性）；`skill.test.mjs` 扩到 6/6（SKILL.md 描述真实 quiz 界面）；`teaching-companion/SKILL.md` 同步更新 quiz 协议与边界。
+- 最终：`quiz 94/94`、`mathviz 28/28`、`prompt 13/13`、`host 17/17`、`skill 6/6`，合计 **158/158**。
+
+### 3. 真实对话验收（新会话"验收互动练习卡出题功能"）
+
+- 一次性要求四道题、一题一停：模型正确出 single 卡并停下；随后按聊天推进逐个出 boolean / blank / calc。
+- single 完整闭环：故意选错 C → "回答错误 · 第 1 次作答" → 看提示（提示块）→ 再试一次（解锁重置）→ 选 A 提交 → "回答正确 · 第 2 次作答" → 看解析（答对不显示参考答案，只给解析）。
+- boolean：错答后参考答案 ✓ 高亮正确按钮；blank：先交带全角空格的"Ｈ２Ｏ"判错（归一化后仍不同，符合设计）→ 重试 `H2O` 判对；calc：`abc` 仅提示"无法识别"不计次 → `0.33` 对 `1/3`（tolerance 0.01）判对。
+- 畸形卡：模型原样输出含未知字段 `泄露` 的 JSON → 错误卡显示"不支持的字段: 泄露"与可展开原文，无崩溃。
+- 开关：关闭互动练习后本轮提示词携带"互动练习已关闭"，教师改用文字出题（矩阵的秩）；重新开启后契约恢复。测试后设置恢复默认（互动练习开）。
+
+### 4. 过程中发现并修复
+
+1. `QuizCard` 里 `inputNotice` 误用裸 `useState`（模块只有 `React.useState`）→ 真实渲染抛错被错误边界兜住；修复并全文 grep 确认无其它裸钩子。单测不渲染组件所以未覆盖——真实 UI 验收不可省。
+2. single/boolean 初版没有提交按钮（只有文本题型有表单）→ 选项下补"提交答案"行，未选择时禁用。
+
+### 5. 收尾与状态
+
+- 版本升为 `0.5.0`；更新 `PROJECT_STATUS.md`、本日志；`TECHNICAL_REPORT.md` / `TODO.md` / `README.md` 待审查后随第六阶段一并核对。
+- 本阶段没有改动 DSH 核心，没有新增外部网络请求；卡片判分全部在本地。
+- **暂停，等待审查；不进入第六阶段。**
+
+### 尚未完成 / 留给后续
+
+- 关闭互动练习是提示词层控制，fence 始终注册（与可视化一致）。
+- 卡片作答状态不持久化；blank 对内部空格敏感；英文 UI 词典未实测。
+- Java 可视化、学习记录、真实重启/跨模型/并发验证仍未开始（第六至第八阶段）。

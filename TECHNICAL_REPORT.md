@@ -1,8 +1,8 @@
-# Learning Companion 技术报告（第三、四阶段）
+# Learning Companion 技术报告（第三、四、五阶段）
 
 - 更新时间：2026-12-29
 - 对应宿主：DeepSeek Harness `0.3.0-rc.5`
-- 对应插件：`@local/learning-companion` `0.4.0`
+- 对应插件：`@local/learning-companion` `0.5.0`
 - 本阶段范围：自然教学人格、三种讲解风格、动态系统提示词注入、原生教学 Skill，以及第四阶段的数学可视化；不包含互动练习卡、Java 可视化或学习进度。
 - 第 1–8 节为第三阶段主体；第 9 节记录第四阶段的增量实现与接口。
 
@@ -229,12 +229,12 @@ DSH skill catalog → 从已注册 Skill 生成（无需本插件拼装）
 
 ## 8. 暂未做 / 下一步
 
-- 第四阶段已在第 9 节完成并实测；等待审查。
-- 第五阶段：互动题卡、判题、错题重练。
+- 第四阶段已在第 9 节、第五阶段已在第 10 节完成并实测。
+- 错题重练 / 学习记录依赖第六阶段之后的学习进度模块，本阶段未做。
 - 第六阶段：Java 可视化。
 - 第七阶段：学习记录与掌握状态。
 - 第八阶段：重新启动 Harness 的整机验收、稳定性与兼容性。
-- 等 ChatGPT 审查后再进入下一阶段；本阶段按约定暂停。
+- 等审查后再进入下一阶段；本阶段按约定暂停。
 
 ## 9. 第四阶段：数学可视化引擎
 
@@ -323,3 +323,49 @@ ctx.slots.inject('conversation.chat.markdown.fence', () =>
 4. 模型有一次将定义域口述为“`[0,5]` 之外的 `[-5,5]`”；卡片数据实际正确。
 5. 没有集成 Mermaid、思维导图、知识关系图、Java 执行等；没有做第五至第八阶段。
 6. 未验证真正重启 Harness、跨模型/预设、长对话、多窗口并发、移动端与完整无障碍审计。
+
+## 10. 第五阶段：互动练习卡（quiz）
+
+### 10.1 范围与结果
+
+在不引入答题系统、账号系统或任何网络服务的前提下，把模型输出的题目围栏变成本地可作答、即时判分的卡片。真实测试与缺陷复盘见 [`FIFTH_STAGE_VERIFICATION.md`](FIFTH_STAGE_VERIFICATION.md)。
+
+本阶段新增文件与改动：
+
+- `client.js`：quiz 纯函数核心（`parseQuiz` / `quizNormalize` / `quizParseConstant` / `normalizeBlankText` / `gradeQuizAnswer` / `quizReferenceText` / `quizInputDisplay`）、`QuizCard` / `QuizChoiceBody` / `QuizFenceLayer` 组件、`.lc-quiz*` 样式、`quiz` fence 注册、`quiz*` locale 键；`VizBadgeError` / `VizErrorBoundaryInner` 增加可选 `fallbackTitle` / `fallbackDesc` 复用给 quiz。
+- `prompt.js`：`INTERACTIVE_GUIDANCE`（` ```quiz ` 协议 + 出题节奏 + 不泄答案）与 `INTERACTIVE_OFF_GUIDANCE`（显式禁用，改用文字提问）；`buildTeachingPrompt` 按 `teachingEnabled && interactiveEnabled` 拼接，风格段仍在最后。
+- `teaching-companion/SKILL.md`：真实 quiz 协议、何时出卡、边界。
+- `scripts/quiz.test.mjs`：94 项断言（引擎全量）；`prompt.test.mjs` 扩到 13；`skill.test.mjs` 扩到 6；`mathviz.test.mjs` 的 fence 注册断言改为同时匹配 `key:'mathviz'` 与 `key:'quiz'`。
+- `package.json` 版本 `0.5.0`；无新增依赖。
+
+### 10.2 官方接口
+
+与第 9.2 节同一 slot、同一形状，只是 `key: 'quiz'`、`id: '@local/learning-companion/fence/quiz'`。流式期间显示占位说明，完成后再解析；错误经由共享的 `VizErrorBoundary` 兜底。仍不注入 DOM、不改 `conversation.chat.node`、不引入网络。
+
+### 10.3 输入协议与安全边界
+
+`parseQuiz(code)`（代码 ≤12000 字符）→ JSON 必须是普通对象 → `quizNormalize` 严格 allow-list：`kind/title/note/question/explanation/hint/options/answer/answers/tolerance/unit`，出现任何未知字段直接拒绝并在错误卡显示字段名（同时兜住"把答案误写进 options/未知键"这类泄漏与拼写错误）。上限：`question` ≤600、`explanation` ≤800、`hint` ≤200、`title` ≤80、`note` ≤240、选项 2–6 个且每项 ≤160、`answers` 1–5 个且每个 ≤80、`tolerance` ∈ [1e-9, 1]（默认 1e-6）、`unit` ≤24。
+
+- `single`：`answer` 必须是 options 范围内的整数下标；`boolean`：必须是真正的布尔值；`blank`：`answers` 数组归一后去重非空；`calc`：`answer` 接受有限数字或**常量算式**（`quizParseConstant` 复用第四阶段 AST 解析器求值，并拒绝求值树中出现任何 `var` 节点——即 `x`、`pi`、`sin` 之类全部不可作为答案），结果必须有限。
+- 渲染全部是 React 文本节点与受控表单；没有 `eval` / `new Function` / `innerHTML` / `dangerouslySetInnerHTML` / 动态执行；判分不发网络请求。
+- `QuizFenceLayer` 被 `VizErrorBoundary` 包裹：任何组件异常降级为错误卡（实测捕获过 `useState is not defined`，见验收报告 2.3）。
+
+### 10.4 判分实现
+
+`gradeQuizAnswer(spec, input)` 是三值函数：`true` / `false` / `null`（`null` = 输入不可解释，UI 提示但不计次）：
+
+- `single`：`Number.isInteger` 严格比较下标；`boolean`：`typeof` 布尔严格比较。
+- `blank`：`normalizeBlankText`（NFKC → trim → 小写 → 折叠空白 → 剥离句末/结尾标点集 `。．.；;，,！!？?`）后与可接受答案集合精确比对；全角、大小写、多余空格、句号自动兼容，内部空格仍是语义。
+- `calc`：候选先 `parseFloat`，失败则走 AST 常量求值（允许 `3/4`、`2^10` 直接输入）；判定 `|candidate − answer| ≤ max(tolerance, |answer| × 1e-9)`，对 `answer = 0` 退化为绝对容差。
+- 参考答案展示文本（`quizReferenceText`）与作答回显（`quizInputDisplay`）都由 spec 派生，与判分逻辑无共享状态。
+
+### 10.5 交互与状态
+
+`QuizCard` 持有 `selected / text / attempts / lastResult / showHint / showReveal / inputNotice`（全部 `React.useState`）。提交即判分并锁定；`再试一次` 重置全部作答状态；`看提示` 只在有 `hint` 时出现；`看参考答案与解析` 在答错或存在 `explanation` 时出现，参考答案块仅在答错后渲染（答对只看解析）。样式复用 `.lc-viz` 卡片框架，主题 token、`prefers-reduced-motion` 与中英文 locale 齐备。作答状态不持久化，刷新即重置；判分结果不回传模型（学生通过聊天转述）。
+
+### 10.6 已知限制
+
+1. 关闭互动练习是提示词层控制，fence 始终注册（与可视化一致）。
+2. 提示词要求 `explanation` 必填、客户端按可选处理——宽容不对称（缺解析时只是少一个按钮，不出错误卡）。
+3. 填空对内部空格敏感，依赖模型列全常见写法。
+4. 无多选题、无代码练习、无错题重练（属后续阶段）；英文 UI 未实测。

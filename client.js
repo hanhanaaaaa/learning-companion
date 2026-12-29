@@ -52,12 +52,12 @@ window.__ModuleLoader__.load({
       styleStrict: '严格循序',
       styleStrictDesc: '一次只推进一个知识点，确认后再继续。',
       toolsTitle: '课堂工具',
-      toolsHint: '可视化已接入；互动练习待后续阶段',
+      toolsHint: '可视化与互动练习均已接入对话',
       vizTitle: '可视化讲解',
       vizDesc: '在需要时用矩阵、图像和关系图把抽象知识展开。',
       practiceTitle: '互动练习',
       practiceDesc: '把知识点变成能作答、能订正的小练习。',
-      laterNote: '教学模式、讲解方式与数学可视化已接入对话，更改从下一次请求起生效；互动练习将在后续阶段接入。',
+      laterNote: '教学模式、讲解方式、数学可视化与互动练习已接入对话，更改从下一次请求起生效。',
       localOnly: '仅保存在本机',
       saving: '正在保存…',
       saveFailed: '保存失败，请再试一次',
@@ -111,6 +111,31 @@ window.__ModuleLoader__.load({
       vizFunctionError: '这个表达式暂时画不出来：',
       vizFunctionEmpty: '这个定义域内没有可绘制的点。',
       vizDerivationHint: '一次只展开一步；也可以重播整个过程。',
+      quizKindSingle: '单选题',
+      quizKindBoolean: '判断题',
+      quizKindBlank: '填空题',
+      quizKindCalc: '计算题',
+      quizSubmit: '提交答案',
+      quizRetry: '再试一次',
+      quizShowHint: '看提示',
+      quizShowReveal: '看参考答案与解析',
+      quizCorrect: '回答正确',
+      quizIncorrect: '回答错误',
+      quizAttemptPrefix: '第',
+      quizAttemptSuffix: '次作答',
+      quizYourAnswer: '你的作答',
+      quizReferenceAnswer: '参考答案',
+      quizExplanation: '解析',
+      quizHintLabel: '提示',
+      quizBooleanTrue: '对',
+      quizBooleanFalse: '错',
+      quizInputPlaceholder: '输入答案',
+      quizCalcHint: '可输入数字或算式，如 3/4、0.75、2^0.5。',
+      quizMalformedInput: '无法识别这个作答，请再检查一下。',
+      quizFooterNote: '把作答过程或疑问直接回复给老师，可获得针对错误步骤的讲解。',
+      quizInvalidTitle: '这道题暂时无法显示',
+      quizInvalidDesc: '题目数据格式不正确。可以查看源代码，或让 AI 按 quiz 规范重新出题。',
+      quizSource: '查看题目源代码',
     }
 
     const en = {
@@ -139,12 +164,12 @@ window.__ModuleLoader__.load({
       styleStrict: 'Step by step',
       styleStrictDesc: 'One idea at a time, moving on after a check.',
       toolsTitle: 'Classroom tools',
-      toolsHint: 'Visual explanations are live; practice comes later',
+      toolsHint: 'Visual explanations and interactive practice are live',
       vizTitle: 'Visual explanations',
       vizDesc: 'Open up abstract ideas with matrices, graphs, and diagrams when they help.',
       practiceTitle: 'Interactive practice',
       practiceDesc: 'Turn ideas into exercises you can answer and correct.',
-      laterNote: 'Teaching mode, style, and math visuals now shape replies, starting with your next request. Interactive practice arrives in a later stage.',
+      laterNote: 'Teaching mode, style, math visuals, and interactive practice now shape replies, starting with your next request.',
       localOnly: 'Stored only on this computer',
       saving: 'Saving…',
       saveFailed: 'Couldn’t save. Please try again.',
@@ -198,6 +223,31 @@ window.__ModuleLoader__.load({
       vizFunctionError: 'This expression cannot be plotted yet:',
       vizFunctionEmpty: 'There are no plottable points in this domain.',
       vizDerivationHint: 'Reveal one step at a time, or replay the whole derivation.',
+      quizKindSingle: 'Single choice',
+      quizKindBoolean: 'True or false',
+      quizKindBlank: 'Fill in the blank',
+      quizKindCalc: 'Calculation',
+      quizSubmit: 'Submit answer',
+      quizRetry: 'Try again',
+      quizShowHint: 'Show hint',
+      quizShowReveal: 'Show answer & explanation',
+      quizCorrect: 'Correct',
+      quizIncorrect: 'Not quite',
+      quizAttemptPrefix: 'Attempt ',
+      quizAttemptSuffix: '',
+      quizYourAnswer: 'Your answer',
+      quizReferenceAnswer: 'Reference answer',
+      quizExplanation: 'Explanation',
+      quizHintLabel: 'Hint',
+      quizBooleanTrue: 'True',
+      quizBooleanFalse: 'False',
+      quizInputPlaceholder: 'Type your answer',
+      quizCalcHint: 'Numbers and expressions like 3/4, 0.75, 2^0.5 are accepted.',
+      quizMalformedInput: 'That answer could not be read—please check it.',
+      quizFooterNote: 'Reply in the chat about your steps and the teacher will address the exact mistake.',
+      quizInvalidTitle: 'This exercise cannot be shown yet',
+      quizInvalidDesc: 'The exercise data is not valid. You can inspect the source or ask the AI to regenerate it using the quiz format.',
+      quizSource: 'Show exercise source',
     }
 
     const CSS = `
@@ -385,8 +435,41 @@ window.__ModuleLoader__.load({
 .lc-vizSource summary { cursor: pointer; }
 .lc-vizSource pre { margin: 6px 0 0; padding: 8px; max-height: 180px; overflow: auto; border-radius: 7px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 
+.lc-quizQuestion { margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--dsw-alias-label-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-quizOptions { display: flex; flex-direction: column; gap: 6px; }
+.lc-quizOption { position: relative; display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; background: transparent; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+.lc-quizOption:hover { background: var(--dsw-alias-bg-layer-1); }
+.lc-quizOption:has(input:checked) { border-color: var(--dsw-alias-brand-primary); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent); }
+.lc-quizOption:has(input:focus-visible) { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 2px; }
+.lc-quizOption[data-locked="true"] { cursor: default; }
+.lc-quizOption[data-locked="true"]:hover { background: transparent; }
+.lc-quizOption[data-reveal="correct"] { border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 55%, transparent); background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 8%, transparent); }
+.lc-quizOption[data-reveal="wrong"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent); }
+.lc-quizLetter { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid var(--dsw-alias-border-l3); border-radius: 50%; font-size: 11.5px; font-weight: 650; color: var(--dsw-alias-label-secondary); transition: border-color 120ms ease, color 120ms ease; }
+.lc-quizOption:has(input:checked) .lc-quizLetter { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
+.lc-quizOptionText { min-width: 0; font-size: 13px; line-height: 1.6; color: var(--dsw-alias-label-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-quizTFRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-quizInputRow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.lc-quizInput { flex: 1; min-width: 180px; padding: 6px 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 13px; line-height: 1.55; text-transform: none !important; outline: none; }
+.lc-quizInput:focus { border-color: var(--dsw-alias-state-business-primary); outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
+.lc-quizInput:disabled { opacity: 0.7; }
+.lc-quizEcho { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12.5px; line-height: 1.6; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.lc-quizResult { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 650; line-height: 1.6; }
+.lc-quizResult[data-correct="true"] { background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 10%, transparent); color: var(--dsw-alias-state-success-primary); }
+.lc-quizResult[data-correct="false"] { background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent); color: var(--dsw-alias-state-error-primary); }
+.lc-quizResultMark { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: currentColor; color: var(--dsw-alias-label-primary-foreground); font-size: 11.5px; }
+.lc-quizResultMeta { margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums; }
+.lc-quizReveal { display: flex; flex-direction: column; gap: 4px; padding: 9px 11px; border-left: 2px solid var(--dsw-alias-border-l3); border-radius: 0 9px 9px 0; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 70%, transparent); }
+.lc-quizReveal[data-tone="hint"] { border-left-color: var(--dsw-alias-state-warn-primary); }
+.lc-quizReveal[data-tone="answer"] { border-left-color: var(--dsw-alias-state-success-primary); }
+.lc-quizRevealLabel { font-size: 11.5px; font-weight: 650; color: var(--dsw-alias-label-secondary); }
+.lc-quizRevealBody { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--dsw-alias-label-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-quizActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lc-quizFooter { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--dsw-alias-label-tertiary); }
+
 @media (prefers-reduced-motion: reduce) {
   .lc-vizBtn { transition: none; }
+  .lc-quizOption, .lc-quizLetter { transition: none; }
 }
 `
 
@@ -1517,6 +1600,204 @@ window.__ModuleLoader__.load({
       }
     }
 
+    // ---------- quiz: validated, locally-graded interactive exercises ----------
+    const QUIZ_LIMITS = Object.freeze({
+      codeLength: 12000,
+      question: 600,
+      options: 6,
+      optionLength: 160,
+      explanation: 800,
+      hint: 200,
+      answers: 5,
+      answerLength: 80,
+      answerExpression: 80,
+      toleranceMax: 1,
+    })
+    const QUIZ_DEFAULT_TOLERANCE = 1e-6
+    const QUIZ_KIND_LABELS = { single: 'quizKindSingle', boolean: 'quizKindBoolean', blank: 'quizKindBlank', calc: 'quizKindCalc' }
+
+    function quizFail(message) {
+      const error = new Error(message)
+      error.name = 'QuizDataError'
+      throw error
+    }
+
+    function quizRequiredText(value, label, maxLength) {
+      if (typeof value !== 'string') quizFail(`${label} 必须是文本`)
+      const text = value.trim()
+      if (!text) quizFail(`${label} 不能为空`)
+      if (text.length > maxLength) quizFail(`${label} 不能超过 ${maxLength} 个字符`)
+      return text
+    }
+
+    // A constant expression ("3/4", "-2", "2^0.5") evaluates without variables.
+    function quizParseConstant(expression) {
+      const ast = vizParseFunctionAst(expression)
+      const stack = [ast]
+      while (stack.length) {
+        const node = stack.pop()
+        if (!node || typeof node !== 'object') continue
+        if (node.type === 'var') quizFail('答案算式里不能含未知数')
+        if (node.arg) stack.push(node.arg)
+        if (node.left) stack.push(node.left)
+        if (node.right) stack.push(node.right)
+      }
+      const value = vizEvaluateAst(ast, 0)
+      if (typeof value !== 'number' || !Number.isFinite(value)) quizFail('算式的结果不是有限数字')
+      return value
+    }
+
+    function quizAnswerValue(raw, label) {
+      if (typeof raw === 'number') {
+        if (!Number.isFinite(raw)) quizFail(`${label} 必须是有限数字`)
+        return raw
+      }
+      if (typeof raw === 'string') {
+        const text = raw.trim()
+        if (!text) quizFail(`${label} 不能为空`)
+        if (text.length > QUIZ_LIMITS.answerExpression) quizFail(`${label} 的算式不能超过 ${QUIZ_LIMITS.answerExpression} 个字符`)
+        try {
+          return quizParseConstant(text)
+        } catch (error) {
+          quizFail(`${label} 必须是数值或不含未知数的算式：${error && error.message ? error.message : error}`)
+        }
+      }
+      quizFail(`${label} 必须是数字或算式文本`)
+    }
+
+    function normalizeBlankText(value) {
+      let text = String(value).normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
+      text = text.replace(/^[。．.；;，,！!？?]+/, '').replace(/[。．.；;，,！!？?]+$/, '')
+      return text
+    }
+
+    function quizNormalize(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        quizFail('题目数据必须是一个 JSON 对象')
+      }
+      const kind = typeof raw.kind === 'string' ? raw.kind.trim().toLowerCase() : ''
+      const base = {
+        kind,
+        title: raw.title === undefined || raw.title === null ? '' : quizRequiredText(raw.title, 'title', 80),
+        note: raw.note === undefined || raw.note === null || raw.note === ''
+          ? ''
+          : quizRequiredText(raw.note, 'note', 240),
+        question: quizRequiredText(raw.question, 'question', QUIZ_LIMITS.question),
+        explanation: raw.explanation === undefined || raw.explanation === null || raw.explanation === ''
+          ? ''
+          : quizRequiredText(raw.explanation, 'explanation', QUIZ_LIMITS.explanation),
+        hint: raw.hint === undefined || raw.hint === null || raw.hint === ''
+          ? ''
+          : quizRequiredText(raw.hint, 'hint', QUIZ_LIMITS.hint),
+      }
+      const unknown = Object.keys(raw).filter(
+        (key) => !['kind', 'title', 'note', 'question', 'explanation', 'hint', 'options', 'answer', 'answers', 'tolerance', 'unit'].includes(key),
+      )
+      if (unknown.length) quizFail(`不支持的字段：${unknown.slice(0, 3).join('、')}`)
+
+      if (kind === 'single') {
+        if (!Array.isArray(raw.options) || raw.options.length < 2 || raw.options.length > QUIZ_LIMITS.options) {
+          quizFail(`options 必须包含 2 到 ${QUIZ_LIMITS.options} 个选项`)
+        }
+        const options = raw.options.map((option, index) => quizRequiredText(option, `options[${index}]`, QUIZ_LIMITS.optionLength))
+        if (typeof raw.answer !== 'number' || !Number.isInteger(raw.answer) || raw.answer < 0 || raw.answer >= options.length) {
+          quizFail(`answer 必须是 0 到 ${options.length - 1} 之间的整数下标`)
+        }
+        return { ...base, options, answer: raw.answer }
+      }
+
+      if (kind === 'boolean') {
+        if (typeof raw.answer !== 'boolean') quizFail('answer 必须是 true 或 false')
+        return { ...base, answer: raw.answer }
+      }
+
+      if (kind === 'blank') {
+        const rawAnswers = Array.isArray(raw.answers) ? raw.answers : raw.answers === undefined ? null : [raw.answers]
+        if (!rawAnswers || rawAnswers.length < 1 || rawAnswers.length > QUIZ_LIMITS.answers) {
+          quizFail(`answers 必须包含 1 到 ${QUIZ_LIMITS.answers} 个可接受答案`)
+        }
+        const answers = rawAnswers.map((item, index) => quizRequiredText(item, `answers[${index}]`, QUIZ_LIMITS.answerLength))
+        const accepted = [...new Set(answers.map(normalizeBlankText))]
+        if (!accepted.length) quizFail('answers 不能全是空白')
+        return { ...base, answers, accepted }
+      }
+
+      if (kind === 'calc') {
+        if (raw.answer === undefined || raw.answer === null) quizFail('缺少 answer')
+        const value = quizAnswerValue(raw.answer, 'answer')
+        let tolerance = QUIZ_DEFAULT_TOLERANCE
+        if (raw.tolerance !== undefined && raw.tolerance !== null) {
+          if (typeof raw.tolerance !== 'number' || !Number.isFinite(raw.tolerance) || raw.tolerance < 0 || raw.tolerance > QUIZ_LIMITS.toleranceMax) {
+            quizFail(`tolerance 必须是 0 到 ${QUIZ_LIMITS.toleranceMax} 之间的有限数字`)
+          }
+          tolerance = Math.max(raw.tolerance, 1e-9)
+        }
+        const unit = raw.unit === undefined || raw.unit === null || raw.unit === ''
+          ? ''
+          : quizRequiredText(raw.unit, 'unit', 24)
+        return { ...base, answerValue: value, answerText: typeof raw.answer === 'string' ? raw.answer.trim() : vizFormatNumber(value), tolerance, unit }
+      }
+
+      quizFail('kind 必须是 single、boolean、blank 或 calc')
+    }
+
+    function parseQuiz(code) {
+      try {
+        if (typeof code !== 'string') return { ok: false, error: '代码块内容不是文本' }
+        if (code.length > QUIZ_LIMITS.codeLength) return { ok: false, error: `题目数据太大了（最多 ${QUIZ_LIMITS.codeLength} 个字符）` }
+        let raw
+        try {
+          raw = JSON.parse(code)
+        } catch (error) {
+          return { ok: false, error: `JSON 解析失败：${error && error.message ? error.message : String(error)}` }
+        }
+        return { ok: true, value: quizNormalize(raw) }
+      } catch (error) {
+        return { ok: false, error: error && error.message ? error.message : String(error) }
+      }
+    }
+
+    // Grading is synchronous and local. Returns null when the input cannot be
+    // interpreted (the UI keeps the attempt open instead of calling it wrong).
+    function gradeQuizAnswer(spec, input) {
+      if (spec.kind === 'single') {
+        if (typeof input !== 'number' || !Number.isInteger(input) || input < 0 || input >= spec.options.length) return null
+        return input === spec.answer
+      }
+      if (spec.kind === 'boolean') {
+        if (typeof input !== 'boolean') return null
+        return input === spec.answer
+      }
+      if (spec.kind === 'blank') {
+        if (typeof input !== 'string' || !input.trim()) return null
+        return spec.accepted.includes(normalizeBlankText(input))
+      }
+      if (spec.kind === 'calc') {
+        if (typeof input !== 'string' || !input.trim()) return null
+        let candidate
+        try {
+          candidate = quizParseConstant(input.trim())
+        } catch {
+          return null
+        }
+        return Math.abs(candidate - spec.answerValue) <= Math.max(spec.tolerance, Math.abs(spec.answerValue) * 1e-9)
+      }
+      return null
+    }
+
+    function quizInputDisplay(spec, input) {
+      if (spec.kind === 'single') return String.fromCharCode(65 + input)
+      if (spec.kind === 'boolean') return input ? '✓' : '✗'
+      return String(input).trim()
+    }
+
+    function quizReferenceText(spec) {
+      if (spec.kind === 'single') return `${String.fromCharCode(65 + spec.answer)} · ${spec.options[spec.answer]}`
+      if (spec.kind === 'boolean') return spec.answer ? '✓' : '✗'
+      if (spec.kind === 'blank') return spec.answers.join(' / ')
+      return spec.unit ? `${spec.answerText} ${spec.unit}` : spec.answerText
+    }
+
     function vizNiceStep(span, target = 5) {
       const raw = Math.abs(span) / Math.max(1, target)
       if (!(raw > 0) || !Number.isFinite(raw)) return 1
@@ -1697,19 +1978,25 @@ window.__ModuleLoader__.load({
 
       render() {
         if (this.state.failed) {
-          return h(VizBadgeError, { t: this.props.t, code: this.props.code, error: this.state.failed })
+          return h(VizBadgeError, {
+            t: this.props.t,
+            code: this.props.code,
+            error: this.state.failed,
+            title: this.props.fallbackTitle,
+            desc: this.props.fallbackDesc,
+          })
         }
         return this.props.children
       }
     }
 
-    function VizBadgeError({ t, code, error }) {
+    function VizBadgeError({ t, code, error, title, desc }) {
       const detail = error && error.message ? error.message : error ? String(error) : ''
       return h(
         'section',
-        { className: 'lc-viz lc-vizBad', role: 'group', 'aria-label': t('vizInvalidTitle') },
-        h('div', { className: 'lc-vizBadHead' }, h('h4', { className: 'lc-vizBadTitle' }, t('vizInvalidTitle'))),
-        h('p', { className: 'lc-vizBadDesc' }, t('vizInvalidDesc')),
+        { className: 'lc-viz lc-vizBad', role: 'group', 'aria-label': title || t('vizInvalidTitle') },
+        h('div', { className: 'lc-vizBadHead' }, h('h4', { className: 'lc-vizBadTitle' }, title || t('vizInvalidTitle'))),
+        h('p', { className: 'lc-vizBadDesc' }, desc || t('vizInvalidDesc')),
         detail ? h('p', { className: 'lc-vizBadDetail' }, detail) : null,
         h(
           'details',
@@ -2400,6 +2687,259 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function QuizBadgeError({ t, code, error }) {
+      const detail = error && error.message ? error.message : error ? String(error) : ''
+      return h(
+        'section',
+        { className: 'lc-viz lc-vizBad', role: 'group', 'aria-label': t('quizInvalidTitle') },
+        h('div', { className: 'lc-vizBadHead' }, h('h4', { className: 'lc-vizBadTitle' }, t('quizInvalidTitle'))),
+        h('p', { className: 'lc-vizBadDesc' }, t('quizInvalidDesc')),
+        detail ? h('p', { className: 'lc-vizBadDetail' }, detail) : null,
+        h(
+          'details',
+          { className: 'lc-vizSource' },
+          h('summary', null, t('quizSource')),
+          h('pre', null, typeof code === 'string' ? code : ''),
+        ),
+      )
+    }
+
+    const QUIZ_OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+
+    function QuizChoiceBody({ spec, t, uid, locked, selected, reveal, onSelect }) {
+      const choices = spec.kind === 'single'
+        ? spec.options.map((option, index) => ({ index, letter: QUIZ_OPTION_LETTERS[index], label: option }))
+        : [
+          { index: true, letter: '✓', label: t('quizBooleanTrue') },
+          { index: false, letter: '✗', label: t('quizBooleanFalse') },
+        ]
+      return h(
+        'div',
+        { className: spec.kind === 'single' ? 'lc-quizOptions' : 'lc-quizTFRow', role: 'radiogroup', 'aria-label': spec.question },
+        ...choices.map((choice) => {
+          const isChosen = selected === choice.index
+          let revealMark = null
+          if (reveal && locked) {
+            if (choice.index === spec.answer) revealMark = 'correct'
+            else if (isChosen) revealMark = 'wrong'
+          }
+          return h(
+            'label',
+            {
+              key: String(choice.index),
+              className: 'lc-quizOption',
+              'data-locked': locked ? 'true' : 'false',
+              'data-reveal': revealMark || undefined,
+            },
+            h('input', {
+              className: 'lc-sr',
+              type: 'radio',
+              name: `${uid}-q`,
+              value: String(choice.index),
+              checked: isChosen,
+              disabled: locked,
+              onChange: () => onSelect(choice.index),
+            }),
+            h('span', { className: 'lc-quizLetter', 'aria-hidden': 'true' }, choice.letter),
+            h('span', { className: 'lc-quizOptionText' }, choice.label),
+          )
+        }),
+      )
+    }
+
+    function QuizCard({ spec, t }) {
+      const uid = React.useId()
+      const choiceKind = spec.kind === 'single' || spec.kind === 'boolean'
+      const [selected, setSelected] = React.useState(null)
+      const [text, setText] = React.useState('')
+      const [attempts, setAttempts] = React.useState(0)
+      const [lastResult, setLastResult] = React.useState(null)
+      const [showHint, setShowHint] = React.useState(false)
+      const [showReveal, setShowReveal] = React.useState(false)
+      const [inputNotice, setInputNotice] = React.useState('')
+
+      const submitted = lastResult !== null
+      const currentInput = choiceKind ? selected : text
+
+      const reset = () => {
+        setSelected(null)
+        setText('')
+        setLastResult(null)
+        setShowHint(false)
+        setShowReveal(false)
+        setInputNotice('')
+      }
+
+      const submit = () => {
+        const graded = gradeQuizAnswer(spec, currentInput)
+        if (graded === null) {
+          setInputNotice(t('quizMalformedInput'))
+          return
+        }
+        setInputNotice('')
+        setAttempts((count) => count + 1)
+        setLastResult(graded)
+      }
+
+      const children = []
+      children.push(h('p', { key: 'question', className: 'lc-quizQuestion' }, spec.question))
+      if (spec.note) children.push(h('p', { key: 'note', className: 'lc-vizNote' }, spec.note))
+
+      if (choiceKind) {
+        children.push(
+          h(QuizChoiceBody, {
+            key: 'choices',
+            spec,
+            t,
+            uid,
+            locked: submitted,
+            selected,
+            reveal: showReveal,
+            onSelect: (index) => {
+              if (!submitted) setSelected(index)
+            },
+          }),
+        )
+        if (!submitted) {
+          children.push(
+            h(
+              'div',
+              { key: 'submitRow', className: 'lc-quizActions' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'lc-vizBtn lc-vizBtnPrimary',
+                  disabled: selected === null,
+                  onClick: submit,
+                },
+                t('quizSubmit'),
+              ),
+            ),
+          )
+        }
+      } else {
+        children.push(
+          h(
+            'form',
+            {
+              key: 'input',
+              className: 'lc-quizInputRow',
+              onSubmit: (event) => {
+                event.preventDefault()
+                if (!submitted) submit()
+              },
+            },
+            h('input', {
+              className: 'lc-quizInput',
+              type: 'text',
+              value: submitted ? quizInputDisplay(spec, currentInput) : text,
+              placeholder: t('quizInputPlaceholder'),
+              spellCheck: false,
+              autoComplete: 'off',
+              disabled: submitted,
+              'aria-label': `${t(spec.kind === 'calc' ? 'quizKindCalc' : 'quizKindBlank')}: ${spec.question}`,
+              onChange: (event) => {
+                setText(event.target.value)
+                if (inputNotice) setInputNotice('')
+              },
+            }),
+            h(
+              'button',
+              { type: 'submit', className: 'lc-vizBtn lc-vizBtnPrimary', disabled: submitted || !text.trim() },
+              t('quizSubmit'),
+            ),
+          ),
+        )
+        if (spec.kind === 'calc') children.push(h('p', { key: 'calchint', className: 'lc-vizHint' }, t('quizCalcHint')))
+      }
+
+      if (inputNotice) children.push(h('p', { key: 'notice', className: 'lc-vizInlineError', role: 'alert' }, inputNotice))
+
+      if (submitted) {
+        children.push(
+          h(
+            'div',
+            { key: 'result', className: 'lc-quizResult', 'data-correct': lastResult ? 'true' : 'false', role: 'status' },
+            h('span', { className: 'lc-quizResultMark', 'aria-hidden': 'true' }, lastResult ? '✓' : '✗'),
+            h('span', null, lastResult ? t('quizCorrect') : t('quizIncorrect')),
+            h('span', { className: 'lc-quizResultMeta' }, `${t('quizAttemptPrefix')}${attempts}${t('quizAttemptSuffix')}`),
+          ),
+        )
+        const actionButtons = []
+        actionButtons.push(
+          h('button', { key: 'retry', type: 'button', className: 'lc-vizBtn', onClick: reset }, t('quizRetry')),
+        )
+        if (spec.hint && !lastResult && !showHint) {
+          actionButtons.push(
+            h('button', { key: 'hint', type: 'button', className: 'lc-vizBtn', onClick: () => setShowHint(true) }, t('quizShowHint')),
+          )
+        }
+        if (!showReveal && (spec.explanation || !lastResult)) {
+          actionButtons.push(
+            h('button', { key: 'reveal', type: 'button', className: 'lc-vizBtn', onClick: () => setShowReveal(true) }, t('quizShowReveal')),
+          )
+        }
+        children.push(h('div', { key: 'actions', className: 'lc-quizActions' }, ...actionButtons))
+        if (showHint && spec.hint) {
+          children.push(
+            h(
+              'div',
+              { key: 'hint', className: 'lc-quizReveal', 'data-tone': 'hint' },
+              h('span', { className: 'lc-quizRevealLabel' }, t('quizHintLabel')),
+              h('p', { className: 'lc-quizRevealBody' }, spec.hint),
+            ),
+          )
+        }
+        if (showReveal) {
+          if (!lastResult) {
+            children.push(
+              h(
+                'div',
+                { key: 'ref', className: 'lc-quizReveal', 'data-tone': 'answer' },
+                h('span', { className: 'lc-quizRevealLabel' }, t('quizReferenceAnswer')),
+                h('p', { className: 'lc-quizRevealBody' }, quizReferenceText(spec)),
+              ),
+            )
+          }
+          if (spec.explanation) {
+            children.push(
+              h(
+                'div',
+                { key: 'explain', className: 'lc-quizReveal' },
+                h('span', { className: 'lc-quizRevealLabel' }, t('quizExplanation')),
+                h('p', { className: 'lc-quizRevealBody' }, spec.explanation),
+              ),
+            )
+          }
+        }
+      }
+
+      children.push(h('p', { key: 'footer', className: 'lc-quizFooter' }, t('quizFooterNote')))
+
+      const kindLabel = t(QUIZ_KIND_LABELS[spec.kind] || 'quizKindBlank')
+      return h(
+        'section',
+        { className: 'lc-viz lc-quiz', 'data-kind': spec.kind, 'aria-label': spec.title || kindLabel },
+        h(
+          'header',
+          { className: 'lc-vizHead' },
+          h('span', { className: 'lc-vizBadge' }, kindLabel),
+          spec.title ? h('h4', { className: 'lc-vizTitle' }, spec.title) : null,
+        ),
+        h('div', { className: 'lc-vizBody' }, ...children),
+      )
+    }
+
+    function QuizFenceLayer(props) {
+      const code = typeof props.code === 'string' ? props.code : ''
+      const t = vizTranslator(props.t)
+      const parsed = React.useMemo(() => parseQuiz(code), [code])
+      if (props.streaming) return props.children
+      if (!parsed.ok) return h(QuizBadgeError, { t, code, error: parsed.error })
+      return h(VizErrorBoundary, { t, code, fallbackTitle: t('quizInvalidTitle'), fallbackDesc: t('quizInvalidDesc') }, h(QuizCard, { key: code, spec: parsed.value, t }))
+    }
+
     function MathVizFenceLayer(props) {
       const code = typeof props.code === 'string' ? props.code : ''
       const t = vizTranslator(props.t)
@@ -2421,6 +2961,12 @@ window.__ModuleLoader__.load({
       vizAxisInfo,
       vizDraftMatrix,
       vizParseDraftMatrix,
+      parseQuiz,
+      gradeQuizAnswer,
+      normalizeBlankText,
+      quizParseConstant,
+      quizReferenceText,
+      quizInputDisplay,
     }
 
     return {
@@ -2458,6 +3004,17 @@ window.__ModuleLoader__.load({
               locale: NS,
             },
             MathVizFenceLayer,
+          ),
+        )
+        ctx.slots.inject('conversation.chat.markdown.fence', () =>
+          ctx.slots.register(
+            {
+              name: 'conversation.chat.markdown.fence',
+              key: 'quiz',
+              id: '@local/learning-companion/fence/quiz',
+              locale: NS,
+            },
+            QuizFenceLayer,
           ),
         )
         ctx.slots.inject('shell.overlay', () =>
