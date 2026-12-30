@@ -1,6 +1,6 @@
 # Learning Companion
 
-学习伴侣是 DeepSeek Harness 的原生教学增强插件。当前完成**第五阶段：互动练习卡（quiz）**；Java 可视化与学习记录尚未开始。
+学习伴侣是 DeepSeek Harness 的原生教学增强插件。当前完成**第六阶段：Java 编程教学可视化（javaviz）**；第五阶段互动练习卡已验收；学习记录尚未开始。
 
 ## 现在可以使用
 
@@ -13,14 +13,16 @@
 - 答错后可以**再试一次**、**看提示**（题目带 hint 时）、**看参考答案与解析**（参考答案只在答错后显示，避免泄漏）；揭示解析时正确选项会高亮。填空题自动兼容大小写、全角、多余空格和句末标点；计算题支持算式（如 `3/4`、`2^10`）与容差。
 - 无法解析的计算输入只会提示"无法识别"，不计入作答次数；练习卡不发起任何网络请求。
 - 关闭互动练习时，提示词明确要求本轮不使用 quiz 围栏、改用文字提问。
-- 图卡与题目数据都是严格 allow-list 的 JSON；无效或越界数据只显示错误卡与原文，不执行模型生成的 HTML、SVG 或 JavaScript。LaTeX 由 DSH 自带 Markdown 渲染。
+- **Java 可视化**开关已接入模型行为：开启后，模型可在 Java 讲解中使用 ` ```javaviz ` 围栏。插件把它渲染为五种本地演示卡：**逐行讲解**（代码行高亮 + 变量快照）、**执行轨迹**（变量逐步变化、调用栈、输入输出，可 上一步 / 下一步 / 重播）、**类与对象**（类框、继承、对象字段与引用）、**多态分派**（声明类型 / 运行时类型、自下而上查找链、实际执行哪个方法）、**错误诊断**（编译 / 运行时 / 逻辑错误定位到行、修复建议、原理）。Java 代码由本地词法分析器做语法高亮——**插件不编译、不运行 Java**，卡片内容标注为老师人工推演的演示数据。关闭时提示词明确要求本轮不使用 javaviz，改用普通代码块加文字讲解。
+- 图卡、题目与 Java 演示数据都是严格 allow-list 的 JSON；无效或越界数据只显示错误卡与原文，不执行模型生成的 HTML、SVG、Java 或 JavaScript。LaTeX 由 DSH 自带 Markdown 渲染。
 - 恢复默认设置。设置保存在 DSH 本机的 `storageDomain` 中，不上传第三方。深浅色主题可用；点击遮罩、关闭按钮、按 `Esc` 或「完成」都能关闭面板。
 
 ## 当前边界
 
-- 没有 Java 执行可视化、学习进度记录、错题重练、多选/代码练习题型，也没有 Mermaid / 思维导图等通用图库。
-- 关闭可视化 / 互动练习都是**提示词层控制**，不是硬性拦截：若模型不遵守或用户手写 `mathviz` / `quiz` 围栏，卡片仍会渲染。
+- 没有学习进度记录、错题重练、多选/代码练习题型，也没有 Mermaid / 思维导图等通用图库；Java 侧不做真实执行、不做 `super` 多级链与接口默认方法冲突演示。
+- 关闭可视化 / 互动练习 / Java 可视化都是**提示词层控制**，不是硬性拦截：若模型不遵守或用户手写围栏，卡片仍会渲染。
+- Java 演示卡的内容是模型人工推演，可能与真实 JVM 行为有出入；卡片脚注会标注这一点，代码正确性仍需老师/编译器把关。
 - 函数图的表达式可改，定义域由生成图时的 spec 指定，卡片内不能编辑定义域。
 - 练习卡的作答状态不持久化，刷新页面即重置；判分结果只留在卡片里，模型通过你的回复了解作答情况。
-- 禁用 / 卸载后，教学入口、提示词、Skill 与 mathviz / quiz 注册都会清理；已保存的偏好重新启用后仍有效（除非主动恢复默认）。
-- 提示词只是对模型的准则，不保证每次回答都完美。真实测试里记录了模型口误、图文部分重复、额外调用 `dsh-doc` 等保留意见。详见 [`FIFTH_STAGE_VERIFICATION.md`](../FIFTH_STAGE_VERIFICATION.md)、[`FOURTH_STAGE_VERIFICATION.md`](../FOURTH_STAGE_VERIFICATION.md) 与 [`THIRD_STAGE_VERIFICATION.md`](../THIRD_STAGE_VERIFICATION.md)。
+- 禁用 / 卸载后，教学入口、提示词、Skill 与 mathviz / quiz / javaviz 注册都会清理；已保存的偏好重新启用后仍有效（除非主动恢复默认）。
+- 提示词只是对模型的准则，不保证每次回答都完美。真实测试里记录了模型口误、图文部分重复、额外调用 `dsh-doc` 等保留意见。详见 [`SIXTH_STAGE_VERIFICATION.md`](../SIXTH_STAGE_VERIFICATION.md)、[`FIFTH_STAGE_VERIFICATION.md`](../FIFTH_STAGE_VERIFICATION.md)、[`FOURTH_STAGE_VERIFICATION.md`](../FOURTH_STAGE_VERIFICATION.md) 与 [`THIRD_STAGE_VERIFICATION.md`](../THIRD_STAGE_VERIFICATION.md)。

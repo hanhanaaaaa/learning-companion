@@ -209,6 +209,52 @@ test('interactive guidance stays static and styles stay distinct with it on', ()
   assert.equal(new Set(Object.values(built)).size, 3)
 })
 
+test('javaVizEnabled toggles the javaviz guidance like the other switches', () => {
+  const on = buildTeachingPrompt({
+    teachingEnabled: true,
+    style: 'natural',
+    visualizationEnabled: true,
+    interactiveEnabled: true,
+    javaVizEnabled: true,
+  })
+  assert.match(on, /Java 可视化已经开启/)
+  assert.match(on, /javaviz/)
+  assert.match(on, /演示数据/)
+  assert.match(on, /walkthrough|trace|oop|dispatch|errors/)
+  assert.match(on, /不能说“程序被运行了”/)
+  const off = buildTeachingPrompt({
+    teachingEnabled: true,
+    style: 'natural',
+    visualizationEnabled: false,
+    interactiveEnabled: false,
+    javaVizEnabled: false,
+  })
+  assert.match(off, /Java 可视化已关闭/)
+  assert.equal(off.includes('Java 可视化已经开启'), false)
+  assert.equal(off.includes('围栏代码块生成本地交互卡片'), false)
+  // undefined keeps the legacy assembly untouched (no javaViz section at all)
+  const legacy = buildTeachingPrompt({
+    teachingEnabled: true,
+    style: 'natural',
+    visualizationEnabled: true,
+    interactiveEnabled: true,
+  })
+  assert.equal(legacy.includes('Java 可视化'), false)
+  // the switch is independent of the quiz/mathviz switches
+  const onlyJava = buildTeachingPrompt({
+    teachingEnabled: true,
+    style: 'natural',
+    visualizationEnabled: false,
+    interactiveEnabled: false,
+    javaVizEnabled: true,
+  })
+  assert.match(onlyJava, /Java 可视化已经开启/)
+  assert.match(onlyJava, /可视化讲解已关闭/)
+  assert.match(onlyJava, /互动练习已关闭/)
+  // teaching off suppresses everything
+  assert.equal(buildTeachingPrompt({ teachingEnabled: false, javaVizEnabled: true }), '')
+})
+
 let failed = 0
 for (const [name, fn] of tests) {
   try {

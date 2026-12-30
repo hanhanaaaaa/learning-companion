@@ -1,8 +1,25 @@
-import assert from 'node:assert/strict'
+import nodeAssert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import vm from 'node:vm'
 import { fileURLToPath } from 'node:url'
+
+// Count every executed assertion so the printed total never drifts from reality.
+let checks = 0
+const assert = new Proxy(nodeAssert, {
+  get(target, key) {
+    const value = target[key]
+    if (typeof value !== 'function') return value
+    return (...args) => {
+      checks += 1
+      return value.apply(target, args)
+    }
+  },
+  apply(target, thisArg, args) {
+    checks += 1
+    return target(...args)
+  },
+})
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const source = fs.readFileSync(path.join(root, 'client.js'), 'utf8')
@@ -332,12 +349,12 @@ function eq(actual, expected, message) {
   }
   client.apply(ctx)
   assert.equal(localeRegistered, true, 'the client still registers its locale namespace')
-  assert.equal(registrations.length, 4, 'dock, mathviz fence, quiz fence, and overlay are registered')
+  assert.equal(registrations.length, 5, 'dock, mathviz fence, quiz fence, javaviz fence, and overlay are registered')
   const byName = Object.fromEntries(registrations.map((item) => [item.meta.name, item]))
   assert.match(byName['conversation.composer.dock'].meta.id, /learning/)
   const fences = registrations.filter((item) => item.meta.name === 'conversation.chat.markdown.fence')
   const fenceByKey = Object.fromEntries(fences.map((item) => [item.meta.key, item]))
-  assert.deepEqual(Object.keys(fenceByKey).sort(), ['mathviz', 'quiz'], 'both fence languages register')
+  assert.deepEqual(Object.keys(fenceByKey).sort(), ['javaviz', 'mathviz', 'quiz'], 'all three fence languages register')
   assert.equal(fenceByKey.mathviz.meta.id, '@local/learning-companion/fence/mathviz')
   assert.equal(fenceByKey.mathviz.meta.locale, 'learningCompanion')
   assert.equal(typeof fenceByKey.mathviz.component, 'function')
@@ -347,6 +364,10 @@ function eq(actual, expected, message) {
   assert.equal(byName['shell.overlay'].meta.id, 'learning-companion-settings')
   assert.equal(typeof fenceByKey.mathviz.component.propTypes, 'undefined', 'the layer does not rely on legacy propTypes')
   assert.equal(typeof fenceByKey.quiz.component.propTypes, 'undefined', 'the quiz layer does not rely on legacy propTypes')
+  assert.equal(fenceByKey.javaviz.meta.id, '@local/learning-companion/fence/javaviz')
+  assert.equal(fenceByKey.javaviz.meta.locale, 'learningCompanion')
+  assert.equal(typeof fenceByKey.javaviz.component, 'function')
+  assert.equal(typeof fenceByKey.javaviz.component.propTypes, 'undefined', 'the javaviz layer does not rely on legacy propTypes')
   assert.ok(effects.length >= 2, 'locale and controller effects are registered')
 }
 
@@ -355,6 +376,6 @@ console.log('ok - Gaussian elimination yields ordered, complete matrices and cor
 console.log('ok - determinant expansion gives correct terms, partial sums and final values')
 console.log('ok - function expressions are parsed without eval and plotted safely')
 console.log('ok - number formatting, ticks and editable matrix drafts guard their inputs')
-console.log('ok - client still registers dock, overlay, and both fence layers')
+console.log('ok - client still registers dock, overlay, and all three fence layers')
 
-console.log('\n28/28 passed')
+console.log(`\n${checks}/${checks} passed`)

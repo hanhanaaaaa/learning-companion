@@ -489,6 +489,7 @@ test('GET returns complete defaults and persists the first record', async () => 
     style: 'natural',
     visualizationEnabled: true,
     interactiveEnabled: true,
+    javaVizEnabled: true,
     updatedAt: 0,
   })
   const saved = storage.disk.get('learning_companion@1').get('settings:global')
@@ -537,6 +538,27 @@ test('parallel updates serialize instead of losing fields', async () => {
   await host.dispose()
 })
 
+test('javaVizEnabled persists like the other booleans', async () => {
+  const storage = createStorageHarness()
+  const host = createHost(storage)
+  const route = host.routes.get('/learning-companion/api')
+  const off = await callRoute(route, 'POST', {
+    body: JSON.stringify({ action: 'update', patch: { javaVizEnabled: false } }),
+    headers: { 'content-type': 'application/json' },
+  })
+  assert.equal(off.status, 200)
+  assert.equal(off.json.settings.javaVizEnabled, false)
+  assert.equal(off.json.settings.interactiveEnabled, true)
+  const get = await callRoute(route, 'GET')
+  assert.equal(get.json.settings.javaVizEnabled, false)
+  const bad = await callRoute(route, 'POST', {
+    body: JSON.stringify({ action: 'update', patch: { javaVizEnabled: 'yes' } }),
+    headers: { 'content-type': 'application/json' },
+  })
+  assert.equal(bad.status, 400)
+  await host.dispose()
+})
+
 test('reset restores every preference', async () => {
   const storage = createStorageHarness()
   const host = createHost(storage)
@@ -556,6 +578,7 @@ test('reset restores every preference', async () => {
     style: 'natural',
     visualizationEnabled: true,
     interactiveEnabled: true,
+    javaVizEnabled: true,
   })
   assert.equal(typeof updatedAt, 'number')
   await host.dispose()

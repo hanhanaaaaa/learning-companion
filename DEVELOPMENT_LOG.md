@@ -189,3 +189,51 @@
 - 关闭互动练习是提示词层控制，fence 始终注册（与可视化一致）。
 - 卡片作答状态不持久化；blank 对内部空格敏感；英文 UI 词典未实测。
 - Java 可视化、学习记录、真实重启/跨模型/并发验证仍未开始（第六至第八阶段）。
+
+## 2026-12-30 · 第六阶段：Java 编程教学可视化（javaviz）
+
+### 1. 目标与边界
+
+- 依审查定名开发"Java 编程教学可视化与代码执行过程分析"：语法高亮与逐行讲解、变量与表达式变化、方法调用与调用栈、类与对象、继承/重写、多态分派、三类错误定位、算法执行演示。
+- 边界（审查特别提醒）：帮学生**看懂执行过程**，不重造 IntelliJ IDEA；不编译、不运行、不调试 Java——围栏内容全部是模型人工推演的演示数据，卡片脚注固定声明。
+
+### 2. 实现
+
+- 协议：`javaviz` 围栏，五种 kind（`walkthrough` / `trace` / `oop` / `dispatch` / `errors`），严格 allow-list + `JAVA_VIZ_LIMITS`（代码 ≤120 行、trace ≤40 步、classes ≤8 等，信封 ≤24000 字符）；未知字段/超限/非法枚举/行号越界一律错误卡；`extends`、`class` 等保留字字段归一化为 `cls` 等内部名。
+- 高亮：本地词法 `javaTokenize`（关键字/类型/字面量/字符串转义/hex/下划线/指数/后缀数字/注解/跨行块注释/运算符最长匹配含 `->`、`::`），不引第三方库、绝不执行代码。
+- 组件：`JvWalkthroughCard` / `JvTraceCard` / `JvOopCard` / `JvDispatchCard` / `JvErrorsCard`（徽标+标题+note 头共用 `JvCardHead`；walkthrough/trace 复用 `useVizStepper` 与 `VizStepControls`；trace 渲染变量表变化高亮 + 调用栈 + 输入输出；dispatch 自下而上查找链 + 结论；errors 行内高亮 + 修复/原理列表）；`JavavizFenceLayer` 流式占位 → 解析 → 错误边界；`__test` 导出纯函数。
+- 贯通第五字段 `javaVizEnabled`：`index.js` `normalizeSettings`/`sanitizePatch`/默认值；`client.js` DEFAULTS / normalize / 设置弹层 `SwitchRow`「Java 可视化」；`prompt.js` `JAVA_VIZ_GUIDANCE` / `JAVA_VIZ_OFF_GUIDANCE` 按开关拼入教学人格；locale zh/en 各 36 键；CSS `.lc-jv*` 主题 token + reduced-motion。
+- Skill：`teaching-companion/SKILL.md` 与 references 补 javaviz 五 kind 协议、"演示数据非真实运行"的诚实边界与关闭分支。
+
+### 3. 测试
+
+- 新增 `scripts/javaviz.test.mjs` 70 项（信封/五 kind 合法非法/allow-list/上限/tokenize 形态/归一化）；host +1（18/18）、prompt +1（14/14）、skill +1（7/7）。
+- mathviz 套件尾部计数从手写 `28/28` 改为动态汇总，真实执行 **165/165**；历史报告按当时真实执行结果保留，README 与本日志同步更正。
+- 全套 **368/368**（javaviz 70 + quiz 94 + prompt 14 + skill 7 + host 18 + mathviz 165）。
+
+### 4. 真实对话验收（新会话"Java多态的方法调用解析"，7 轮）
+
+- oop + dispatch 同轮产出并附 quiz 变式题（第五阶段回归）；`Animal a = new Dog()` 查找链 Dog 命中→Animal/Object 跳过、「实际执行 Dog.shout()」。
+- trace：while 求和 18 步，CUA 实测 下一步→「步骤 2 / 18」、上一步起始禁用、重播可用、变量 i 高亮；errors：三处坏代码逐条 定位/修复/原理，错误行高亮。
+- 畸形围栏：两轮引导模型原样输出三行残缺 JSON → 「这张卡片暂时无法显示」错误卡 + `JSON 解析失败：Expected ',' or ']'…` + 可展开原文；另记录模型主动读源码确认降级行为（不谎称截图）。
+- 关闭「Java 可视化」：本轮 system 提示词实测携带禁用文案；教师改用普通 java 代码块 + 文字，**无 javaviz 卡**；同轮 quiz 错答判分回归通过。重新开启后契约恢复。
+- 证据：`docs/evidence/sixth-stage/` 8 张截图 + `session-javaviz-live.md` 转录 + 原始日志 zstd + SHA256SUMS（11 条）。
+
+### 5. 过程中发现与修复
+
+1. `prompt.js` 契约初版未转义反引号致语法错误；教训：apply_patch 按字面写，不解释转义。
+2. 跨 realm 断言：`node --test` 下 deepStrictEqual 因原型 realm 不同误报 → 统一 JSON 序列化比较（沿用第四阶段教训）。
+3. mathviz 计数手写 28 与真实 165 不符 → 动态汇总（文档诚信问题，非功能问题）。
+4. CUA 操作教训：陈旧节点 id 误点 native 标题栏「关闭」导致主窗关闭，`Start-Process` 重开无损恢复；坐标点击前必须本轮有截图；输入前用坐标点击保证聚焦。
+
+### 6. 收尾与状态
+
+- 版本升 `0.6.0`；新增 `SIXTH_STAGE_VERIFICATION.md`；更新 `PROJECT_STATUS.md`、`TECHNICAL_REPORT.md`（§11）、本日志、`TODO.md`、`README.md`。
+- 插件经 禁用→启用 重载生效；设置恢复默认（Java 可视化开）；未改 DSH 核心、无新增网络请求、未执行模型代码。
+- **暂停，等待第六阶段审查；不进入第七阶段。**
+
+### 尚未完成 / 留给后续
+
+- 三个 fence（mathviz/quiz/javaviz）关闭仍为提示词层，硬拦截方案在 TODO。
+- dispatch 的 `super` 多级链与接口默认冲突、walkthrough 真实出卡、oop refs 箭头出卡、英文 UI 实测在 TODO。
+- 学习进度与判分回传（第七阶段）、真实重启/跨模型/并发（第八阶段）未开始。

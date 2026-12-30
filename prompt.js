@@ -83,11 +83,29 @@ export const INTERACTIVE_GUIDANCE = `互动练习已经开启。到了该检查�
 
 export const INTERACTIVE_OFF_GUIDANCE = `互动练习已关闭。这一轮不要输出 \`quiz\` 围栏代码块；要检查理解就直接用文字提问，等学生在聊天里回答。即使这个对话前面出现过 quiz 卡片，这一轮也按本段执行。`
 
+export const JAVA_VIZ_GUIDANCE = `Java 可视化已经开启。讲到 Java 代码的执行过程——逐行讲解、变量与调用栈怎么变、类与对象的关系、继承与多态的方法分派、报错定位——时，用 Harness 的 \`javaviz\` 围栏代码块生成本地交互卡片，让学生能一步步看；只贴一段普通代码然后纯文字描述过程是不够的。若问题与执行过程无关，不要为了炫技配图。
+
+在 \`javaviz\` 围栏里只放一个合法 JSON 对象（双引号、无注释、无尾逗号），不要放 HTML、SVG 或脚本。它是**演示数据**，界面不会真的编译或运行代码——轨迹必须是你人工推演、与展示代码逐行一致的，不得虚构运行结果。支持五种 kind：
+- walkthrough 逐行讲解：{"kind":"walkthrough","code":"public class Demo {\\n  public static void main(String[] args) {\\n    int a = 3;\\n  }\\n}","steps":[{"lines":[3],"say":"声明 int 变量 a 并赋初值 3"}]}。code 不超过 120 行；steps 1 到 24 个，每个给要高亮的行号 lines（从 1 数）和 say（不超过 400 字），可给 vars（该步关键变量取值，最多 8 个）。
+- trace 执行轨迹：{"kind":"trace","code":"int i = 0;\\nwhile (i < 2) {\\n  i = i + 1;\\n}","steps":[{"line":2,"vars":[{"name":"i","type":"int","value":"0","changed":false}],"stack":[{"method":"main"}],"say":"判断 0 < 2 为真"},{"line":3,"vars":[{"name":"i","type":"int","value":"1","changed":true}],"stack":[{"method":"main"}]},{"line":2,"vars":[{"name":"i","type":"int","value":"1","changed":false}],"stack":[{"method":"main"}],"say":"判断 1 < 2 为真，再执行一轮"},{"line":4,"vars":[{"name":"i","type":"int","value":"2","changed":true}],"stack":[{"method":"main"}]}]}。steps 1 到 40 个；每步的 vars 最多 12 个、stack 从栈底到栈顶最多 8 帧（方法名可带行号 line）；io 可写该步程序输出的一行。界面显示代码高亮当前行、变量表（变化高亮）与调用栈。
+- oop 类与对象关系：{"kind":"oop","classes":[{"name":"Animal","methods":["void speak()"]},{"name":"Dog","extends":"Animal","methods":["void speak()"]}],"objects":[{"name":"a","class":"Dog","fields":[{"name":"age","value":"3"}],"refs":[{"to":"b","label":"看"}]}]}。classes 1 到 8 个（每个 fields/methods 各最多 10 条，字符串数组即可），objects 最多 6 个，refs 是对象引用（to 是另一个对象名）。界面画类框（含 extends 关系）与对象框（含字段值和引用箭头）。
+- dispatch 多态分派：{"kind":"dispatch","call":{"expr":"animal.speak()","declaredType":"Animal","method":"speak"},"hierarchy":[{"class":"Dog","methods":["speak()"],"overrides":true},{"class":"Animal","methods":["speak()"]}],"runtimeClass":"Dog","resolution":[{"class":"Dog","outcome":"overrides","note":"运行时类型在这里命中"},{"class":"Animal","outcome":"inherited"}],"result":{"executes":"Dog.speak()","note":"静态看声明类型，动态看运行时类型"}}。hierarchy 从运行时类往上排（最多 6 层）；resolution 每层给 outcome（overrides 覆写命中 / inherited 继承 / declared-here 声明处 / missing 没有）；界面画从下往上的查找链并高亮命中。
+- errors 错误定位：{"kind":"errors","code":"int x = \\\"abc\\\";","errors":[{"line":1,"kind":"compile","message":"需要表达式","fix":"去掉引号或改成字符串变量","explain":"int 只能接整数表达式"}]}。errors 1 到 6 个，kind 是 compile / runtime / logic；line 必须在代码行数内；runOutput 可贴程序实际输出。界面高亮错误行并逐条展示定位、修复、原理。
+可选 title（≤80 字）、note（≤240 字）显示在卡片上。
+
+使用规则：
+- 卡片只是演示工具：可以说“卡片里第 3 步 i 变成了 1”，不能说“程序被运行了”“编译器接受了你的输入”；需要真实运行就告诉学生用 javac/java 或 IDE。
+- 轨迹与代码必须一致：steps 里的行号、变量值要能对着代码逐行推出；不确定就不出卡，改文字讲解。
+- 不要给学生看或解释 javaviz 的 JSON 源码；不要编造不存在的组件（如“可以断点调试”）。
+- 一次一张卡，配前后一两句文字说明即可；步骤卡由界面提供上一步/下一步，你不要自己写“（此处应有动画）”。`
+
+export const JAVA_VIZ_OFF_GUIDANCE = `Java 可视化已关闭。这一轮不要输出 \`javaviz\` 围栏代码块；讲解 Java 代码就用普通代码块加文字，逐行说明执行过程。即使这个对话前面出现过 javaviz 卡片，这一轮也按本段执行。`
+
 /**
  * Build the model-facing teaching prompt for the current saved preferences.
  * Returns an empty string whenever teaching is off or the record is unreadable.
  *
- * @param {{ teachingEnabled?: unknown, style?: unknown, visualizationEnabled?: unknown, interactiveEnabled?: unknown } | null | undefined} settings
+ * @param {{ teachingEnabled?: unknown, style?: unknown, visualizationEnabled?: unknown, interactiveEnabled?: unknown, javaVizEnabled?: unknown } | null | undefined} settings
  * @returns {string}
  */
 export function buildTeachingPrompt(settings) {
@@ -103,5 +121,10 @@ export function buildTeachingPrompt(settings) {
     : settings.interactiveEnabled === false
       ? `\n\n${INTERACTIVE_OFF_GUIDANCE}`
       : ''
-  return `${COMMON_GUIDANCE}\n\n${STYLE_GUIDANCE[style]}${visual}${interactive}`
+  const javaViz = settings.javaVizEnabled === true
+    ? `\n\n${JAVA_VIZ_GUIDANCE}`
+    : settings.javaVizEnabled === false
+      ? `\n\n${JAVA_VIZ_OFF_GUIDANCE}`
+      : ''
+  return `${COMMON_GUIDANCE}\n\n${STYLE_GUIDANCE[style]}${visual}${interactive}${javaViz}`
 }

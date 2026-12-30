@@ -18,6 +18,7 @@ window.__ModuleLoader__.load({
       style: 'natural',
       visualizationEnabled: true,
       interactiveEnabled: true,
+      javaVizEnabled: true,
       updatedAt: 0,
     }
     const STYLES = [
@@ -57,7 +58,7 @@ window.__ModuleLoader__.load({
       vizDesc: '在需要时用矩阵、图像和关系图把抽象知识展开。',
       practiceTitle: '互动练习',
       practiceDesc: '把知识点变成能作答、能订正的小练习。',
-      laterNote: '教学模式、讲解方式、数学可视化与互动练习已接入对话，更改从下一次请求起生效。',
+      laterNote: '教学模式、讲解方式、数学可视化、互动练习与 Java 可视化已接入对话，更改从下一次请求起生效。',
       localOnly: '仅保存在本机',
       saving: '正在保存…',
       saveFailed: '保存失败，请再试一次',
@@ -136,6 +137,39 @@ window.__ModuleLoader__.load({
       quizInvalidTitle: '这道题暂时无法显示',
       quizInvalidDesc: '题目数据格式不正确。可以查看源代码，或让 AI 按 quiz 规范重新出题。',
       quizSource: '查看题目源代码',
+      javaVizTitle: 'Java 可视化',
+      javaVizDesc: '讲解 Java 代码时展示逐行执行、调用栈、类与对象、多态分派和报错定位卡片。',
+      javavizKindWalkthrough: '逐行讲解',
+      javavizKindTrace: '执行轨迹',
+      javavizKindOop: '类与对象',
+      javavizKindDispatch: '多态分派',
+      javavizKindErrors: '错误定位',
+      javavizInvalidTitle: '这张卡片暂时无法显示',
+      javavizInvalidDesc: 'Java 演示数据格式不正确。可以查看源代码，或让 AI 按 javaviz 规范重新生成。',
+      javavizSource: '查看卡片源代码',
+      javavizDemoNote: '演示数据：卡片不会运行代码，步骤来自老师的人工推演。',
+      javavizCode: '代码',
+      javavizVars: '变量',
+      javavizStack: '调用栈',
+      javavizOutput: '程序输出',
+      javavizClasses: '类',
+      javavizObjects: '对象',
+      javavizFields: '字段',
+      javavizMethods: '方法',
+      javavizExtends: '继承自',
+      javavizDeclared: '声明类型',
+      javavizRuntime: '运行时类型',
+      javavizSearchOrder: '从运行时类型往上查找',
+      javavizHit: '命中',
+      javavizExecutes: '实际执行',
+      javavizErrCompile: '编译错误',
+      javavizErrRuntime: '运行时错误',
+      javavizErrLogic: '逻辑错误',
+      javavizErrLine: '第',
+      javavizErrLineSuffix: '行',
+      javavizFix: '修复建议',
+      javavizWhy: '原因',
+      javavizRunOutput: '运行输出',
     }
 
     const en = {
@@ -169,7 +203,7 @@ window.__ModuleLoader__.load({
       vizDesc: 'Open up abstract ideas with matrices, graphs, and diagrams when they help.',
       practiceTitle: 'Interactive practice',
       practiceDesc: 'Turn ideas into exercises you can answer and correct.',
-      laterNote: 'Teaching mode, style, math visuals, and interactive practice now shape replies, starting with your next request.',
+      laterNote: 'Teaching mode, style, math visuals, interactive practice, and Java visuals now shape replies, starting with your next request.',
       localOnly: 'Stored only on this computer',
       saving: 'Saving…',
       saveFailed: 'Couldn’t save. Please try again.',
@@ -248,6 +282,39 @@ window.__ModuleLoader__.load({
       quizInvalidTitle: 'This exercise cannot be shown yet',
       quizInvalidDesc: 'The exercise data is not valid. You can inspect the source or ask the AI to regenerate it using the quiz format.',
       quizSource: 'Show exercise source',
+      javaVizTitle: 'Java visuals',
+      javaVizDesc: 'Step-through execution, call stack, classes & objects, dispatch, and error-finding cards when explaining Java code.',
+      javavizKindWalkthrough: 'Line-by-line',
+      javavizKindTrace: 'Execution trace',
+      javavizKindOop: 'Classes & objects',
+      javavizKindDispatch: 'Method dispatch',
+      javavizKindErrors: 'Error finder',
+      javavizInvalidTitle: 'This card cannot be shown yet',
+      javavizInvalidDesc: 'The Java demo data is not valid. You can inspect the source or ask the AI to regenerate it using the javaviz format.',
+      javavizSource: 'Show card source',
+      javavizDemoNote: 'Demo data: this card never runs code — steps come from the teacher’s walkthrough.',
+      javavizCode: 'Code',
+      javavizVars: 'Variables',
+      javavizStack: 'Call stack',
+      javavizOutput: 'Program output',
+      javavizClasses: 'Classes',
+      javavizObjects: 'Objects',
+      javavizFields: 'Fields',
+      javavizMethods: 'Methods',
+      javavizExtends: 'extends',
+      javavizDeclared: 'Declared type',
+      javavizRuntime: 'Runtime type',
+      javavizSearchOrder: 'Lookup goes up from the runtime type',
+      javavizHit: 'hit',
+      javavizExecutes: 'Actually runs',
+      javavizErrCompile: 'Compile error',
+      javavizErrRuntime: 'Runtime error',
+      javavizErrLogic: 'Logic error',
+      javavizErrLine: 'Line ',
+      javavizErrLineSuffix: '',
+      javavizFix: 'Fix',
+      javavizWhy: 'Why',
+      javavizRunOutput: 'Run output',
     }
 
     const CSS = `
@@ -467,6 +534,82 @@ window.__ModuleLoader__.load({
 .lc-quizActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .lc-quizFooter { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--dsw-alias-label-tertiary); }
 
+.lc-jv { display: flex; flex-direction: column; gap: 10px; }
+.lc-jvCode { border: 1px solid var(--dsw-alias-border-l1); border-radius: 11px; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 66%, transparent); overflow-x: auto; padding: 4px 0; font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12px; line-height: 1.65; }
+.lc-jvLine { display: flex; align-items: flex-start; min-width: max-content; padding: 1px 10px 1px 0; border-left: 3px solid transparent; }
+.lc-jvLine[data-hl="true"] { background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 9%, transparent); border-left-color: var(--dsw-alias-state-business-primary); }
+.lc-jvLine[data-cur="true"] { background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 13%, transparent); border-left-color: var(--dsw-alias-state-warn-primary); }
+.lc-jvLine[data-err="true"] { background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent); border-left-color: var(--dsw-alias-state-error-primary); }
+.lc-jvLine[data-err="true"][data-ekind="runtime"] { background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 12%, transparent); border-left-color: var(--dsw-alias-state-warn-primary); }
+.lc-jvLine[data-err="true"][data-ekind="logic"] { background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 12%, transparent); border-left-color: var(--dsw-alias-label-tertiary); }
+.lc-jvGutter { flex: none; width: 36px; padding-right: 9px; text-align: right; color: var(--dsw-alias-label-tertiary); user-select: none; }
+.lc-jvText { white-space: pre; color: var(--dsw-alias-label-primary); }
+.lc-jv-kw { color: var(--dsw-alias-state-business-primary); }
+.lc-jv-type { color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 80%, var(--dsw-alias-label-primary)); }
+.lc-jv-lit { color: var(--dsw-alias-state-warn-primary); }
+.lc-jv-num { color: var(--dsw-alias-state-warn-primary); }
+.lc-jv-str { color: var(--dsw-alias-state-success-primary); }
+.lc-jv-chr { color: var(--dsw-alias-state-success-primary); }
+.lc-jv-comment { color: var(--dsw-alias-label-tertiary); font-style: italic; }
+.lc-jv-annot { color: var(--dsw-alias-state-error-primary); }
+.lc-jv-punct { color: var(--dsw-alias-label-secondary); }
+.lc-jvSec { display: block; margin: 0 0 5px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--dsw-alias-label-secondary); }
+.lc-jvSayPanel { display: flex; flex-direction: column; gap: 7px; padding: 9px 11px; border-radius: 10px; background: color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, transparent); border: 1px solid var(--dsw-alias-border-l1); }
+.lc-jvSay { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--dsw-alias-label-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-jvVars { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.lc-jvVar { display: inline-flex; align-items: baseline; gap: 5px; margin: 0; padding: 2px 8px; border-radius: 7px; font-size: 12px; background: var(--dsw-alias-bg-layer-1); border: 1px solid var(--dsw-alias-border-l1); }
+.lc-jvVar[data-changed="true"] { border-color: var(--dsw-alias-state-warn-primary); background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 10%, transparent); }
+.lc-jvVarName { font-weight: 600; color: var(--dsw-alias-label-primary); }
+.lc-jvVarType { color: var(--dsw-alias-label-tertiary); font-size: 11px; }
+.lc-jvVarValue { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 11.5px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.lc-jvGrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+.lc-jvSide { display: flex; flex-direction: column; gap: 8px; }
+.lc-jvStack { display: flex; flex-direction: column; gap: 4px; }
+.lc-jvFrame { padding: 4px 9px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px; font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 11.5px; color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-layer-1); }
+.lc-jvFrame[data-top="true"] { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary); font-weight: 600; }
+.lc-jvFrameLine { color: var(--dsw-alias-label-tertiary); }
+.lc-jvIo { margin: 0; padding: 7px 10px; border-radius: 8px; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 80%, transparent); border: 1px solid var(--dsw-alias-border-l1); font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dsw-alias-label-primary); }
+.lc-jvClass, .lc-jvObj { padding: 8px 11px; margin: 0 0 7px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px; background: var(--dsw-alias-bg-layer-1); }
+.lc-jvClassName, .lc-jvObjName { font-size: 12.5px; font-weight: 650; color: var(--dsw-alias-label-primary); }
+.lc-jvObjType { margin-left: 6px; font-weight: 400; font-size: 11.5px; color: var(--dsw-alias-label-tertiary); }
+.lc-jvClassMeta { margin-top: 2px; font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+.lc-jvMembers { margin-top: 5px; display: flex; flex-direction: column; gap: 2px; }
+.lc-jvMemberSec { font-size: 11px; font-weight: 600; color: var(--dsw-alias-label-secondary); margin-bottom: 1px; }
+.lc-jvMember { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 11.5px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.lc-jvClassNote { margin-top: 4px; font-size: 11.5px; line-height: 1.55; color: var(--dsw-alias-label-secondary); }
+.lc-jvObjFields { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.lc-jvRefs { display: flex; flex-direction: column; gap: 2px; margin-top: 5px; }
+.lc-jvRef { font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+.lc-jvCallRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
+.lc-jvCall { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12px; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.lc-jvCallMeta { font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+.lc-jvChain { display: flex; flex-direction: column; gap: 4px; }
+.lc-jvChainItem { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; padding: 5px 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 9px; }
+.lc-jvChainItem::before { content: '↑'; position: absolute; left: 10px; bottom: -12px; font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+.lc-jvChainItem:last-child::before { display: none; }
+.lc-jvChainItem[data-hit="true"] { border-color: var(--dsw-alias-state-success-primary); background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 8%, transparent); }
+.lc-jvChainItem[data-outcome="missing"] { opacity: 0.72; }
+.lc-jvChainClass { font-family: var(--dsw-font-mono, ui-monospace, 'SFMono-Regular', Consolas, monospace); font-size: 12px; font-weight: 600; color: var(--dsw-alias-label-primary); }
+.lc-jvChainMethods { font-size: 11.5px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.lc-jvChainOutcome { font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+.lc-jvChainNote { flex: 1 1 100%; font-size: 11.5px; color: var(--dsw-alias-label-tertiary); margin: 0; }
+.lc-jvChainHitMark { margin-left: auto; color: var(--dsw-alias-state-success-primary); }
+.lc-jvResult { display: flex; flex-direction: column; gap: 3px; }
+.lc-jvErrList { display: flex; flex-direction: column; gap: 7px; }
+.lc-jvErr { padding: 8px 11px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 72%, transparent); }
+.lc-jvErr[data-ekind="compile"] { border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent); }
+.lc-jvErr[data-ekind="runtime"] { border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 55%, transparent); }
+.lc-jvErrHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.lc-jvErrKind { font-size: 11px; font-weight: 650; color: var(--dsw-alias-label-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 14%, transparent); padding: 1px 7px; border-radius: 999px; }
+.lc-jvErr[data-ekind="runtime"] .lc-jvErrKind { background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 16%, transparent); }
+.lc-jvErr[data-ekind="logic"] .lc-jvErrKind { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent); }
+.lc-jvErrLine { font-size: 11.5px; color: var(--dsw-alias-label-secondary); }
+.lc-jvErrMsg { margin: 5px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--dsw-alias-label-primary); overflow-wrap: anywhere; }
+.lc-jvErrFix, .lc-jvErrWhy { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.lc-jvErrLabel { font-weight: 600; margin-right: 6px; color: var(--dsw-alias-label-primary); }
+.lc-jvRunOut { margin-top: 2px; }
+.lc-jvDemo { margin: 2px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--dsw-alias-label-tertiary); }
+
 @media (prefers-reduced-motion: reduce) {
   .lc-vizBtn { transition: none; }
   .lc-quizOption, .lc-quizLetter { transition: none; }
@@ -476,7 +619,7 @@ window.__ModuleLoader__.load({
     function normalizeSettings(raw) {
       const out = { ...DEFAULTS }
       if (!raw || typeof raw !== 'object') return out
-      for (const key of ['teachingEnabled', 'visualizationEnabled', 'interactiveEnabled']) {
+      for (const key of ['teachingEnabled', 'visualizationEnabled', 'interactiveEnabled', 'javaVizEnabled']) {
         if (typeof raw[key] === 'boolean') out[key] = raw[key]
       }
       if (raw.style === 'natural' || raw.style === 'concise' || raw.style === 'strict') out.style = raw.style
@@ -949,6 +1092,17 @@ window.__ModuleLoader__.load({
                     disabled,
                     variant: 'tool',
                     onChange: (next) => controller.update({ interactiveEnabled: next }),
+                  }),
+                  h(SwitchRow, {
+                    t,
+                    labelId: 'lc-javaviz-label',
+                    descId: 'lc-javaviz-desc',
+                    title: t('javaVizTitle'),
+                    description: t('javaVizDesc'),
+                    checked: settings.javaVizEnabled,
+                    disabled,
+                    variant: 'tool',
+                    onChange: (next) => controller.update({ javaVizEnabled: next }),
                   }),
                 ),
               ),
@@ -2653,6 +2807,550 @@ window.__ModuleLoader__.load({
       )
     }
 
+    // ---------- javaviz: validated Java execution-visualisation core ----------
+
+    const JAVA_VIZ_LIMITS = Object.freeze({
+      fenceChars: 24000,
+      codeChars: 6000,
+      codeLines: 120,
+      title: 80,
+      note: 240,
+      walkthroughSteps: 24,
+      say: 400,
+      walkVars: 8,
+      traceSteps: 40,
+      traceSay: 300,
+      traceVars: 12,
+      stackDepth: 8,
+      io: 120,
+      name: 32,
+      value: 48,
+      type: 32,
+      method: 64,
+      className: 40,
+      classes: 8,
+      objects: 6,
+      members: 10,
+      implements: 6,
+      refs: 8,
+      callExpr: 120,
+      hierarchy: 6,
+      resolution: 8,
+      outcomeNote: 200,
+      executes: 120,
+      resultNote: 200,
+      errors: 6,
+      errMessage: 200,
+      errFix: 200,
+      errExplain: 400,
+      runOutput: 500,
+    })
+
+    const JAVAVIZ_KINDS = ['walkthrough', 'trace', 'oop', 'dispatch', 'errors']
+    const JV_OUTCOMES = ['overrides', 'inherited', 'declared-here', 'missing']
+    const JV_ERROR_KINDS = ['compile', 'runtime', 'logic']
+
+    const jvPlain = (value) => !!value && typeof value === 'object' && !Array.isArray(value)
+
+    function jvRequired(condition, message) {
+      if (!condition) throw new Error(message)
+    }
+
+    /** Trimmed non-empty string within max, or throws with the JSON path. */
+    function jvText(value, path, max) {
+      jvRequired(typeof value === 'string' && value.trim() !== '', `${path} 必须是非空字符串`)
+      const text = value.trim()
+      jvRequired(text.length <= max, `${path} 不能超过 ${max} 个字符`)
+      return text
+    }
+
+    function jvOptText(value, path, max) {
+      if (value === undefined || value === null) return undefined
+      return jvText(value, path, max)
+    }
+
+    function jvOptBool(value, path) {
+      if (value === undefined || value === null) return undefined
+      jvRequired(typeof value === 'boolean', `${path} 必须是布尔值`)
+      return value
+    }
+
+    function jvInt(value, path, min, max) {
+      jvRequired(typeof value === 'number' && Number.isInteger(value), `${path} 必须是整数`)
+      jvRequired(value >= min && (max === undefined || value <= max), `${path} 必须在 ${min} 到 ${max} 之间`)
+      return value
+    }
+
+    function jvOptInt(value, path, min, max) {
+      if (value === undefined || value === null) return undefined
+      return jvInt(value, path, min, max)
+    }
+
+    /** Array of trimmed strings, 1..maxItems entries, each within maxLen. */
+    function jvTextList(value, path, maxItems, maxLen) {
+      jvRequired(Array.isArray(value) && value.length >= 1 && value.length <= maxItems,
+        `${path} 必须是 1 到 ${maxItems} 项的数组`)
+      return value.map((item, index) => jvText(item, `${path}[${index}]`, maxLen))
+    }
+
+    function jvOptTextList(value, path, maxItems, maxLen) {
+      if (value === undefined || value === null) return undefined
+      if (Array.isArray(value) && value.length === 0) return []
+      return jvTextList(value, path, maxItems, maxLen)
+    }
+
+    function jvCode(value, path) {
+      const code = jvText(value, path, JAVA_VIZ_LIMITS.codeChars)
+      const lines = code.split(/\r\n|\r|\n/).length
+      jvRequired(lines <= JAVA_VIZ_LIMITS.codeLines, `${path} 不能超过 ${JAVA_VIZ_LIMITS.codeLines} 行`)
+      return code
+    }
+
+    function jvLineCount(code) {
+      return code.split(/\r\n|\r|\n/).length
+    }
+
+    function jvLine(value, path, lineCount) {
+      return jvInt(value, path, 1, lineCount)
+    }
+
+    function jvBase(raw, path) {
+      const out = { kind: raw.kind }
+      out.title = jvOptText(raw.title, `${path}.title`, JAVA_VIZ_LIMITS.title)
+      out.note = jvOptText(raw.note, `${path}.note`, JAVA_VIZ_LIMITS.note)
+      return out
+    }
+
+    function jvAssertNoExtras(source, allowed, path) {
+      for (const key of Object.keys(source)) {
+        if (!allowed.includes(key)) throw new Error(`${path} 含不支持的字段 ${key}`)
+      }
+    }
+
+    function jvVarsEntry(value, path, maxName, maxValue) {
+      jvRequired(jvPlain(value), `${path} 必须是对象`)
+      jvAssertNoExtras(value, ['name', 'type', 'value', 'changed'], path)
+      const out = { name: jvText(value.name, `${path}.name`, maxName || JAVA_VIZ_LIMITS.name) }
+      const type = jvOptText(value.type, `${path}.type`, JAVA_VIZ_LIMITS.type)
+      if (type !== undefined) out.type = type
+      out.value = jvText(value.value, `${path}.value`, maxValue || JAVA_VIZ_LIMITS.value)
+      const changed = jvOptBool(value.changed, `${path}.changed`)
+      if (changed !== undefined) out.changed = changed
+      return out
+    }
+
+    function javavizWalkthrough(raw, path) {
+      const out = jvBase(raw, path)
+      jvAssertNoExtras(raw, ['kind', 'title', 'note', 'code', 'steps'], path)
+      out.code = jvCode(raw.code, `${path}.code`)
+      const lineCount = jvLineCount(out.code)
+      jvRequired(Array.isArray(raw.steps) && raw.steps.length >= 1 && raw.steps.length <= JAVA_VIZ_LIMITS.walkthroughSteps,
+        `${path}.steps 必须是 1 到 ${JAVA_VIZ_LIMITS.walkthroughSteps} 步`)
+      out.steps = raw.steps.map((step, index) => {
+        const stepPath = `${path}.steps[${index}]`
+        jvRequired(jvPlain(step), `${stepPath} 必须是对象`)
+        jvAssertNoExtras(step, ['lines', 'say', 'vars'], stepPath)
+        jvRequired(Array.isArray(step.lines) && step.lines.length >= 1 && step.lines.length <= lineCount,
+          `${stepPath}.lines 必须是 1 到 ${lineCount} 个行号`)
+        const lines = step.lines.map((line, i) => jvLine(line, `${stepPath}.lines[${i}]`, lineCount))
+        const entry = { lines, say: jvText(step.say, `${stepPath}.say`, JAVA_VIZ_LIMITS.say) }
+        if (step.vars !== undefined && step.vars !== null) {
+          jvRequired(Array.isArray(step.vars) && step.vars.length <= JAVA_VIZ_LIMITS.walkVars,
+            `${stepPath}.vars 最多 ${JAVA_VIZ_LIMITS.walkVars} 个`)
+          entry.vars = step.vars.map((item, i) => jvVarsEntry(item, `${stepPath}.vars[${i}]`))
+        }
+        return entry
+      })
+      return out
+    }
+
+    function javavizTrace(raw, path) {
+      const out = jvBase(raw, path)
+      jvAssertNoExtras(raw, ['kind', 'title', 'note', 'code', 'steps'], path)
+      out.code = jvCode(raw.code, `${path}.code`)
+      const lineCount = jvLineCount(out.code)
+      jvRequired(Array.isArray(raw.steps) && raw.steps.length >= 1 && raw.steps.length <= JAVA_VIZ_LIMITS.traceSteps,
+        `${path}.steps 必须是 1 到 ${JAVA_VIZ_LIMITS.traceSteps} 步`)
+      out.steps = raw.steps.map((step, index) => {
+        const stepPath = `${path}.steps[${index}]`
+        jvRequired(jvPlain(step), `${stepPath} 必须是对象`)
+        jvAssertNoExtras(step, ['line', 'vars', 'stack', 'say', 'io'], stepPath)
+        const entry = { line: jvLine(step.line, `${stepPath}.line`, lineCount) }
+        if (step.vars !== undefined && step.vars !== null) {
+          jvRequired(Array.isArray(step.vars) && step.vars.length <= JAVA_VIZ_LIMITS.traceVars,
+            `${stepPath}.vars 最多 ${JAVA_VIZ_LIMITS.traceVars} 个`)
+          entry.vars = step.vars.map((item, i) => jvVarsEntry(item, `${stepPath}.vars[${i}]`))
+        }
+        if (step.stack !== undefined && step.stack !== null) {
+          jvRequired(Array.isArray(step.stack) && step.stack.length >= 1 && step.stack.length <= JAVA_VIZ_LIMITS.stackDepth,
+            `${stepPath}.stack 必须是 1 到 ${JAVA_VIZ_LIMITS.stackDepth} 帧`)
+          entry.stack = step.stack.map((frame, i) => {
+            const framePath = `${stepPath}.stack[${i}]`
+            jvRequired(jvPlain(frame), `${framePath} 必须是对象`)
+            jvAssertNoExtras(frame, ['method', 'line'], framePath)
+            const out2 = { method: jvText(frame.method, `${framePath}.method`, JAVA_VIZ_LIMITS.method) }
+            const fl = jvOptInt(frame.line, `${framePath}.line`, 1)
+            if (fl !== undefined) out2.line = fl
+            return out2
+          })
+        }
+        const say = jvOptText(step.say, `${stepPath}.say`, JAVA_VIZ_LIMITS.traceSay)
+        if (say !== undefined) entry.say = say
+        const io = jvOptText(step.io, `${stepPath}.io`, JAVA_VIZ_LIMITS.io)
+        if (io !== undefined) entry.io = io
+        return entry
+      })
+      return out
+    }
+
+    function javavizOop(raw, path) {
+      const out = jvBase(raw, path)
+      jvAssertNoExtras(raw, ['kind', 'title', 'note', 'classes', 'objects'], path)
+      jvRequired(Array.isArray(raw.classes) && raw.classes.length >= 1 && raw.classes.length <= JAVA_VIZ_LIMITS.classes,
+        `${path}.classes 必须是 1 到 ${JAVA_VIZ_LIMITS.classes} 个类`)
+      const classNames = new Set()
+      out.classes = raw.classes.map((cls, index) => {
+        const clsPath = `${path}.classes[${index}]`
+        jvRequired(jvPlain(cls), `${clsPath} 必须是对象`)
+        jvAssertNoExtras(cls, ['name', 'extends', 'implements', 'fields', 'methods', 'note'], clsPath)
+        const entry = { name: jvText(cls.name, `${clsPath}.name`, JAVA_VIZ_LIMITS.className) }
+        jvRequired(!classNames.has(entry.name), `${clsPath}.name 重复：${entry.name}`)
+        classNames.add(entry.name)
+        const ext = jvOptText(cls.extends, `${clsPath}.extends`, JAVA_VIZ_LIMITS.className)
+        if (ext !== undefined) {
+          jvRequired(ext !== entry.name, `${clsPath}.extends 不能是自己`)
+          entry.extends = ext
+        }
+        const impl = jvOptTextList(cls.implements, `${clsPath}.implements`, JAVA_VIZ_LIMITS.implements, JAVA_VIZ_LIMITS.className)
+        if (impl !== undefined) entry.implements = impl
+        const fields = jvOptTextList(cls.fields, `${clsPath}.fields`, JAVA_VIZ_LIMITS.members, JAVA_VIZ_LIMITS.method)
+        if (fields !== undefined) entry.fields = fields
+        const methods = jvOptTextList(cls.methods, `${clsPath}.methods`, JAVA_VIZ_LIMITS.members, JAVA_VIZ_LIMITS.method)
+        if (methods !== undefined) entry.methods = methods
+        const note = jvOptText(cls.note, `${clsPath}.note`, JAVA_VIZ_LIMITS.note)
+        if (note !== undefined) entry.note = note
+        return entry
+      })
+      for (const cls of out.classes) {
+        if (cls.extends !== undefined) {
+          jvRequired(classNames.has(cls.extends), `${cls.name} 的 extends 目标 ${cls.extends} 不在 classes 里`)
+        }
+      }
+      if (raw.objects !== undefined && raw.objects !== null) {
+        jvRequired(Array.isArray(raw.objects) && raw.objects.length >= 1 && raw.objects.length <= JAVA_VIZ_LIMITS.objects,
+          `${path}.objects 必须是 1 到 ${JAVA_VIZ_LIMITS.objects} 个对象`)
+        const objNames = new Set()
+        out.objects = raw.objects.map((obj, index) => {
+          const objPath = `${path}.objects[${index}]`
+          jvRequired(jvPlain(obj), `${objPath} 必须是对象`)
+          jvAssertNoExtras(obj, ['name', 'class', 'fields', 'refs'], objPath)
+          const entry = {
+            name: jvText(obj.name, `${objPath}.name`, JAVA_VIZ_LIMITS.name),
+            cls: jvText(obj.class, `${objPath}.class`, JAVA_VIZ_LIMITS.className),
+          }
+          jvRequired(!objNames.has(entry.name), `${objPath}.name 重复：${entry.name}`)
+          objNames.add(entry.name)
+          jvRequired(classNames.has(entry.cls), `${objPath}.class ${entry.cls} 不在 classes 里`)
+          if (obj.fields !== undefined && obj.fields !== null) {
+            jvRequired(Array.isArray(obj.fields) && obj.fields.length <= JAVA_VIZ_LIMITS.members,
+              `${objPath}.fields 最多 ${JAVA_VIZ_LIMITS.members} 个`)
+            entry.fields = obj.fields.map((item, i) => jvVarsEntry(item, `${objPath}.fields[${i}]`))
+          }
+          if (obj.refs !== undefined && obj.refs !== null) {
+            jvRequired(Array.isArray(obj.refs) && obj.refs.length <= JAVA_VIZ_LIMITS.refs,
+              `${objPath}.refs 最多 ${JAVA_VIZ_LIMITS.refs} 条`)
+            entry.refs = obj.refs.map((ref, i) => {
+              const refPath = `${objPath}.refs[${i}]`
+              jvRequired(jvPlain(ref), `${refPath} 必须是对象`)
+              jvAssertNoExtras(ref, ['to', 'label'], refPath)
+              const target = jvText(ref.to, `${refPath}.to`, JAVA_VIZ_LIMITS.name)
+              jvRequired(objNames.has(target) || raw.objects.some((o, oi) => oi > index && jvPlain(o) && o.name === target),
+                `${refPath}.to ${target} 必须是本卡片里的对象`)
+              const out2 = { to: target }
+              const label = jvOptText(ref.label, `${refPath}.label`, JAVA_VIZ_LIMITS.value)
+              if (label !== undefined) out2.label = label
+              return out2
+            })
+          }
+          return entry
+        })
+        // refs may point at later objects; re-validate now all names are known
+        for (const obj of out.objects) {
+          for (const ref of obj.refs || []) {
+            jvRequired(objNames.has(ref.to), `对象 ${obj.name} 的引用目标 ${ref.to} 不存在`)
+          }
+        }
+      }
+      return out
+    }
+
+    function javavizDispatch(raw, path) {
+      const out = jvBase(raw, path)
+      jvAssertNoExtras(raw, ['kind', 'title', 'note', 'code', 'call', 'hierarchy', 'runtimeClass', 'resolution', 'result'], path)
+      const code = jvOptText(raw.code, `${path}.code`, JAVA_VIZ_LIMITS.codeChars)
+      if (code !== undefined) {
+        jvRequired(jvLineCount(code) <= JAVA_VIZ_LIMITS.codeLines, `${path}.code 不能超过 ${JAVA_VIZ_LIMITS.codeLines} 行`)
+        out.code = code
+      }
+      jvRequired(jvPlain(raw.call), `${path}.call 必须是对象`)
+      jvAssertNoExtras(raw.call, ['expr', 'declaredType', 'method'], `${path}.call`)
+      out.call = {
+        expr: jvText(raw.call.expr, `${path}.call.expr`, JAVA_VIZ_LIMITS.callExpr),
+        declaredType: jvText(raw.call.declaredType, `${path}.call.declaredType`, JAVA_VIZ_LIMITS.className),
+        method: jvText(raw.call.method, `${path}.call.method`, JAVA_VIZ_LIMITS.method),
+      }
+      jvRequired(Array.isArray(raw.hierarchy) && raw.hierarchy.length >= 1 && raw.hierarchy.length <= JAVA_VIZ_LIMITS.hierarchy,
+        `${path}.hierarchy 必须是 1 到 ${JAVA_VIZ_LIMITS.hierarchy} 层`)
+      const hierarchyNames = new Set()
+      out.hierarchy = raw.hierarchy.map((layer, index) => {
+        const layerPath = `${path}.hierarchy[${index}]`
+        jvRequired(jvPlain(layer), `${layerPath} 必须是对象`)
+        jvAssertNoExtras(layer, ['class', 'methods', 'overrides'], layerPath)
+        const entry = { cls: jvText(layer.class, `${layerPath}.class`, JAVA_VIZ_LIMITS.className) }
+        jvRequired(!hierarchyNames.has(entry.cls), `${layerPath}.class 重复：${entry.cls}`)
+        hierarchyNames.add(entry.cls)
+        const methods = jvOptTextList(layer.methods, `${layerPath}.methods`, JAVA_VIZ_LIMITS.members, JAVA_VIZ_LIMITS.method)
+        if (methods !== undefined) entry.methods = methods
+        const overrides = jvOptBool(layer.overrides, `${layerPath}.overrides`)
+        if (overrides !== undefined) entry.overrides = overrides
+        return entry
+      })
+      out.runtimeClass = jvText(raw.runtimeClass, `${path}.runtimeClass`, JAVA_VIZ_LIMITS.className)
+      jvRequired(hierarchyNames.has(out.runtimeClass), `${path}.runtimeClass 必须出现在 hierarchy 里`)
+      jvRequired(Array.isArray(raw.resolution) && raw.resolution.length >= 1 && raw.resolution.length <= JAVA_VIZ_LIMITS.resolution,
+        `${path}.resolution 必须是 1 到 ${JAVA_VIZ_LIMITS.resolution} 条`)
+      out.resolution = raw.resolution.map((step, index) => {
+        const stepPath = `${path}.resolution[${index}]`
+        jvRequired(jvPlain(step), `${stepPath} 必须是对象`)
+        jvAssertNoExtras(step, ['class', 'outcome', 'note'], stepPath)
+        const cls = jvText(step.class, `${stepPath}.class`, JAVA_VIZ_LIMITS.className)
+        jvRequired(hierarchyNames.has(cls), `${stepPath}.class ${cls} 不在 hierarchy 里`)
+        const outcome = jvText(step.outcome, `${stepPath}.outcome`, 20)
+        jvRequired(JV_OUTCOMES.includes(outcome), `${stepPath}.outcome 必须是 ${JV_OUTCOMES.join(' / ')}`)
+        const entry = { cls, outcome }
+        const note = jvOptText(step.note, `${stepPath}.note`, JAVA_VIZ_LIMITS.outcomeNote)
+        if (note !== undefined) entry.note = note
+        return entry
+      })
+      if (raw.result !== undefined && raw.result !== null) {
+        jvRequired(jvPlain(raw.result), `${path}.result 必须是对象`)
+        jvAssertNoExtras(raw.result, ['executes', 'note'], `${path}.result`)
+        out.result = { executes: jvText(raw.result.executes, `${path}.result.executes`, JAVA_VIZ_LIMITS.executes) }
+        const note = jvOptText(raw.result.note, `${path}.result.note`, JAVA_VIZ_LIMITS.resultNote)
+        if (note !== undefined) out.result.note = note
+      }
+      return out
+    }
+
+    function javavizErrors(raw, path) {
+      const out = jvBase(raw, path)
+      jvAssertNoExtras(raw, ['kind', 'title', 'note', 'code', 'errors', 'runOutput'], path)
+      out.code = jvCode(raw.code, `${path}.code`)
+      const lineCount = jvLineCount(out.code)
+      jvRequired(Array.isArray(raw.errors) && raw.errors.length >= 1 && raw.errors.length <= JAVA_VIZ_LIMITS.errors,
+        `${path}.errors 必须是 1 到 ${JAVA_VIZ_LIMITS.errors} 条`)
+      out.errors = raw.errors.map((item, index) => {
+        const itemPath = `${path}.errors[${index}]`
+        jvRequired(jvPlain(item), `${itemPath} 必须是对象`)
+        jvAssertNoExtras(item, ['line', 'col', 'kind', 'message', 'fix', 'explain'], itemPath)
+        const entry = {
+          line: jvLine(item.line, `${itemPath}.line`, lineCount),
+          errKind: jvText(item.kind, `${itemPath}.kind`, 12),
+          message: jvText(item.message, `${itemPath}.message`, JAVA_VIZ_LIMITS.errMessage),
+        }
+        jvRequired(JV_ERROR_KINDS.includes(entry.errKind), `${itemPath}.kind 必须是 ${JV_ERROR_KINDS.join(' / ')}`)
+        const col = jvOptInt(item.col, `${itemPath}.col`, 1)
+        if (col !== undefined) entry.col = col
+        const fix = jvOptText(item.fix, `${itemPath}.fix`, JAVA_VIZ_LIMITS.errFix)
+        if (fix !== undefined) entry.fix = fix
+        const explain = jvOptText(item.explain, `${itemPath}.explain`, JAVA_VIZ_LIMITS.errExplain)
+        if (explain !== undefined) entry.explain = explain
+        return entry
+      })
+      const runOutput = jvOptText(raw.runOutput, `${path}.runOutput`, JAVA_VIZ_LIMITS.runOutput)
+      if (runOutput !== undefined) out.runOutput = runOutput
+      return out
+    }
+
+    function javavizNormalize(raw) {
+      jvRequired(jvPlain(raw), 'javaviz 数据必须是一个 JSON 对象')
+      const kind = jvText(raw.kind, 'kind', 20)
+      jvRequired(JAVAVIZ_KINDS.includes(kind), `kind 必须是 ${JAVAVIZ_KINDS.join(' / ')}`)
+      if (kind === 'walkthrough') return javavizWalkthrough(raw, 'walkthrough')
+      if (kind === 'trace') return javavizTrace(raw, 'trace')
+      if (kind === 'oop') return javavizOop(raw, 'oop')
+      if (kind === 'dispatch') return javavizDispatch(raw, 'dispatch')
+      return javavizErrors(raw, 'errors')
+    }
+
+    function parseJavaviz(code) {
+      try {
+        const text = typeof code === 'string' ? code.trim() : ''
+        jvRequired(text !== '', 'javaviz 代码块是空的')
+        jvRequired(text.length <= JAVA_VIZ_LIMITS.fenceChars, `javaviz 数据不能超过 ${JAVA_VIZ_LIMITS.fenceChars} 个字符`)
+        let raw = null
+        try {
+          raw = JSON.parse(text)
+        } catch (error) {
+          return { ok: false, error: `JSON 解析失败：${error && error.message ? error.message : String(error)}` }
+        }
+        return { ok: true, value: javavizNormalize(raw) }
+      } catch (error) {
+        return { ok: false, error: error && error.message ? error.message : String(error) }
+      }
+    }
+
+    const JV_KEYWORDS = new Set(['abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class',
+      'const', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends', 'final', 'finally', 'float', 'for',
+      'goto', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package',
+      'private', 'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized',
+      'this', 'throw', 'throws', 'transient', 'try', 'var', 'void', 'volatile', 'while'])
+    const JV_TYPES = new Set(['String', 'Object', 'Integer', 'Long', 'Double', 'Float', 'Boolean', 'Character',
+      'Byte', 'Short', 'Math', 'System', 'List', 'ArrayList', 'LinkedList', 'HashMap', 'HashSet', 'Scanner',
+      'Exception', 'RuntimeException', 'NullPointerException'])
+    const JV_LITERALS = new Set(['true', 'false', 'null'])
+    const JV_OPERATORS = ['>>>=', '...', '->', '::', '++', '--', '==', '!=', '<=', '>=', '&&', '||', '+=', '-=',
+      '*=', '/=', '%=', '&=', '|=', '^=', '>>', '<<', '+', '-', '*', '/', '%', '=', '<', '>', '!', '&', '|', '^',
+      '~', '?', ':', ';', ',', '.', '(', ')', '{', '}', '[', ']']
+
+    /**
+     * Tiny dependency-free Java lexer for display only. Returns flat tokens
+     * {type,text}: kw, type, lit, str, chr, num, annot, comment, id, punct,
+     * ws, nl. comment/string tokens may contain newlines; it never throws.
+     */
+    function javaTokenize(source) {
+      const src = typeof source === 'string' ? source : String(source ?? '')
+      const tokens = []
+      const isIdentStart = (c) => /[A-Za-z_$]/.test(c)
+      const isIdentPart = (c) => /[A-Za-z0-9_$]/.test(c)
+      let i = 0
+      while (i < src.length) {
+        const ch = src[i]
+        if (ch === '\n') {
+          tokens.push({ type: 'nl', text: '\n' })
+          i += 1
+          if (src[i] === '\r') i += 1
+          continue
+        }
+        if (ch === '\r') {
+          tokens.push({ type: 'nl', text: '\r' })
+          i += 1
+          continue
+        }
+        if (ch === ' ' || ch === '\t') {
+          let j = i
+          while (j < src.length && (src[j] === ' ' || src[j] === '\t')) j += 1
+          tokens.push({ type: 'ws', text: src.slice(i, j) })
+          i = j
+          continue
+        }
+        if (ch === '/' && src[i + 1] === '/') {
+          let j = src.indexOf('\n', i)
+          if (j === -1) j = src.length
+          tokens.push({ type: 'comment', text: src.slice(i, j) })
+          i = j
+          continue
+        }
+        if (ch === '/' && src[i + 1] === '*') {
+          let j = src.indexOf('*/', i + 2)
+          j = j === -1 ? src.length : j + 2
+          tokens.push({ type: 'comment', text: src.slice(i, j) })
+          i = j
+          continue
+        }
+        if (ch === '"') {
+          let j = i + 1
+          while (j < src.length) {
+            if (src[j] === '\\') {
+              j += 2
+              continue
+            }
+            if (src[j] === '"' || src[j] === '\n') {
+              j += 1
+              break
+            }
+            j += 1
+          }
+          tokens.push({ type: 'str', text: src.slice(i, Math.min(j, src.length)) })
+          i = j
+          continue
+        }
+        if (ch === "'") {
+          let j = i + 1
+          while (j < src.length) {
+            if (src[j] === '\\') {
+              j += 2
+              continue
+            }
+            if (src[j] === "'" || src[j] === '\n') {
+              j += 1
+              break
+            }
+            j += 1
+          }
+          tokens.push({ type: 'chr', text: src.slice(i, Math.min(j, src.length)) })
+          i = j
+          continue
+        }
+        if (ch === '@' && isIdentStart(src[i + 1] || '')) {
+          let j = i + 1
+          while (j < src.length && isIdentPart(src[j])) j += 1
+          tokens.push({ type: 'annot', text: src.slice(i, j) })
+          i = j
+          continue
+        }
+        if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(src[i + 1] || ''))) {
+          let j = i
+          if (ch === '0' && (src[j + 1] === 'x' || src[j + 1] === 'X')) {
+            j += 2
+            while (j < src.length && /[0-9a-fA-F_]/.test(src[j])) j += 1
+          } else {
+            while (j < src.length && /[0-9_]/.test(src[j])) j += 1
+            if (src[j] === '.') {
+              j += 1
+              while (j < src.length && /[0-9_]/.test(src[j])) j += 1
+            }
+            if (src[j] === 'e' || src[j] === 'E') {
+              let k = j + 1
+              if (src[k] === '+' || src[k] === '-') k += 1
+              if (/[0-9]/.test(src[k] || '')) {
+                j = k
+                while (j < src.length && /[0-9_]/.test(src[j])) j += 1
+              }
+            }
+          }
+          if (/[lLfFdD]/.test(src[j] || '')) j += 1
+          tokens.push({ type: 'num', text: src.slice(i, j) })
+          i = j
+          continue
+        }
+        if (isIdentStart(ch)) {
+          let j = i
+          while (j < src.length && isIdentPart(src[j])) j += 1
+          const word = src.slice(i, j)
+          let type = 'id'
+          if (JV_KEYWORDS.has(word)) type = 'kw'
+          else if (JV_LITERALS.has(word)) type = 'lit'
+          else if (JV_TYPES.has(word)) type = 'type'
+          tokens.push({ type, text: word })
+          i = j
+          continue
+        }
+        let matched = ''
+        for (const op of JV_OPERATORS) {
+          if (src.startsWith(op, i) && op.length > matched.length) matched = op
+        }
+        if (matched) {
+          tokens.push({ type: 'punct', text: matched })
+          i += matched.length
+          continue
+        }
+        tokens.push({ type: 'id', text: ch })
+        i += 1
+      }
+      return tokens
+    }
+
     function MathVizCard({ spec, t, code }) {
       const labels = {
         matrix: t('vizKindMatrix'),
@@ -2940,6 +3638,366 @@ window.__ModuleLoader__.load({
       return h(VizErrorBoundary, { t, code, fallbackTitle: t('quizInvalidTitle'), fallbackDesc: t('quizInvalidDesc') }, h(QuizCard, { key: code, spec: parsed.value, t }))
     }
 
+    // ---------- javaviz cards ----------
+
+    /** Turn javaTokenize output into per-line token arrays for rendering. */
+    function jvSplitLines(tokens) {
+      const lines = [[]]
+      for (const token of tokens) {
+        if (token.type === 'nl') {
+          lines.push([])
+          continue
+        }
+        if (token.text.indexOf('\n') !== -1) {
+          const parts = token.text.split(/\r\n|\r|\n/)
+          parts.forEach((part, index) => {
+            if (index > 0) lines.push([])
+            if (part) lines[lines.length - 1].push({ type: token.type, text: part })
+          })
+          continue
+        }
+        if (token.type !== 'ws' || token.text) lines[lines.length - 1].push(token)
+      }
+      return lines
+    }
+
+    function JavaCodeBlock({ code, highlight, current, errorKinds, ariaLabel }) {
+      const lines = React.useMemo(() => jvSplitLines(javaTokenize(code)), [code])
+      const active = highlight instanceof Set ? highlight : new Set(highlight || [])
+      const errMap = errorKinds instanceof Map ? errorKinds : new Map(Object.entries(errorKinds || {}))
+      return h(
+        'div',
+        { className: 'lc-jvCode', role: 'img', 'aria-label': ariaLabel },
+        ...lines.map((tokens, index) => {
+          const number = index + 1
+          const errKind = errMap.get(number) || errMap.get(String(number))
+          return h(
+            'div',
+            {
+              key: number,
+              className: 'lc-jvLine',
+              'data-hl': active.has(number) ? 'true' : 'false',
+              'data-cur': current === number ? 'true' : 'false',
+              'data-err': errKind ? 'true' : 'false',
+              'data-ekind': errKind || undefined,
+            },
+            h('span', { className: 'lc-jvGutter', 'aria-hidden': 'true' }, String(number)),
+            h(
+              'span',
+              { className: 'lc-jvText' },
+              tokens.length === 0
+                ? ' '
+                : tokens.map((token, i) => h('span', { key: i, className: `lc-jv-${token.type}` }, token.text)),
+            ),
+          )
+        }),
+      )
+    }
+
+    function JavaVarChips({ vars, t }) {
+      if (!vars || vars.length === 0) return null
+      return h(
+        'div',
+        { className: 'lc-jvVars' },
+        h('span', { className: 'lc-jvSec' }, t('javavizVars')),
+        ...vars.map((item, index) => h(
+          'span',
+          { key: index, className: 'lc-jvVar', 'data-changed': item.changed ? 'true' : 'false' },
+          h('span', { className: 'lc-jvVarName' }, item.name),
+          item.type ? h('span', { className: 'lc-jvVarType' }, item.type) : null,
+          h('span', { className: 'lc-jvVarValue' }, item.value),
+        )),
+      )
+    }
+
+    function JavaStackBar({ stack, t }) {
+      if (!stack || stack.length === 0) return null
+      const frames = [...stack].reverse()
+      return h(
+        'div',
+        { className: 'lc-jvStack' },
+        h('span', { className: 'lc-jvSec' }, t('javavizStack')),
+        ...frames.map((frame, index) => h(
+          'div',
+          { key: index, className: 'lc-jvFrame', 'data-top': index === 0 ? 'true' : 'false' },
+          frame.method,
+          typeof frame.line === 'number' ? h('span', { className: 'lc-jvFrameLine' }, `:${frame.line}`) : null,
+        )),
+      )
+    }
+
+    function JvStepPlayer({ total, player, children }) {
+      return h(
+        React.Fragment,
+        null,
+        ...children,
+        h(VizStepControls, {
+          t: player.t,
+          index: player.index,
+          total,
+          playing: player.playing,
+          previous: player.previous,
+          next: player.next,
+          replay: player.replay,
+        }),
+      )
+    }
+
+    function JvWalkthroughCard({ spec, t }) {
+      const player = useVizStepper(spec.steps.length)
+      const step = spec.steps[player.index]
+      return h(
+        'div',
+        { className: 'lc-jv' },
+        h(JavaCodeBlock, {
+          code: spec.code,
+          highlight: new Set(step.lines),
+          errorKinds: null,
+          ariaLabel: t('javavizCode'),
+        }),
+        h(
+          'div',
+          { key: `s${player.index}`, className: 'lc-jvSayPanel' },
+          h('p', { className: 'lc-jvSay' }, step.say),
+          step.vars ? h(JavaVarChips, { vars: step.vars, t }) : null,
+        ),
+        h(VizStepControls, {
+          t,
+          index: player.index,
+          total: spec.steps.length,
+          playing: player.playing,
+          previous: player.previous,
+          next: player.next,
+          replay: player.replay,
+        }),
+      )
+    }
+
+    function JvTraceCard({ spec, t }) {
+      const player = useVizStepper(spec.steps.length)
+      const step = spec.steps[player.index]
+      return h(
+        'div',
+        { className: 'lc-jv' },
+        h(
+          'div',
+          { key: `s${player.index}`, className: 'lc-jvGrid' },
+          h(JavaCodeBlock, {
+            code: spec.code,
+            highlight: [step.line],
+            current: step.line,
+            errorKinds: null,
+            ariaLabel: t('javavizCode'),
+          }),
+          h(
+            'div',
+            { className: 'lc-jvSide' },
+            h(JavaVarChips, { vars: step.vars, t }),
+            h(JavaStackBar, { stack: step.stack, t }),
+          ),
+        ),
+        step.say ? h('p', { className: 'lc-jvSay' }, step.say) : null,
+        step.io ? h('pre', { className: 'lc-jvIo' }, step.io) : null,
+        h(VizStepControls, {
+          t,
+          index: player.index,
+          total: spec.steps.length,
+          playing: player.playing,
+          previous: player.previous,
+          next: player.next,
+          replay: player.replay,
+        }),
+      )
+    }
+
+    function JvOopCard({ spec, t }) {
+      const objects = spec.objects || []
+      return h(
+        'div',
+        { className: 'lc-jv lc-jvGrid' },
+        h(
+          'div',
+          null,
+          h('p', { className: 'lc-jvSec' }, t('javavizClasses')),
+          ...spec.classes.map((cls, index) => h(
+            'div',
+            { key: index, className: 'lc-jvClass' },
+            h('div', { className: 'lc-jvClassName' }, cls.name),
+            cls.extends
+              ? h('div', { className: 'lc-jvClassMeta' }, `${t('javavizExtends')} ${cls.extends}`)
+              : null,
+            cls.implements && cls.implements.length
+              ? h('div', { className: 'lc-jvClassMeta' }, `implements ${cls.implements.join(', ')}`)
+              : null,
+            cls.fields && cls.fields.length
+              ? h('div', { className: 'lc-jvMembers' }, h('span', { className: 'lc-jvMemberSec' }, t('javavizFields')), ...cls.fields.map((m, i) => h('div', { key: `f${i}`, className: 'lc-jvMember' }, m)))
+              : null,
+            cls.methods && cls.methods.length
+              ? h('div', { className: 'lc-jvMembers' }, h('span', { className: 'lc-jvMemberSec' }, t('javavizMethods')), ...cls.methods.map((m, i) => h('div', { key: `m${i}`, className: 'lc-jvMember' }, m)))
+              : null,
+            cls.note ? h('div', { className: 'lc-jvClassNote' }, cls.note) : null,
+          )),
+        ),
+        objects.length
+          ? h(
+            'div',
+            null,
+            h('p', { className: 'lc-jvSec' }, t('javavizObjects')),
+            ...objects.map((obj, index) => h(
+              'div',
+              { key: index, className: 'lc-jvObj' },
+              h('div', { className: 'lc-jvObjName' }, obj.name, h('span', { className: 'lc-jvObjType' }, obj.cls)),
+              obj.fields && obj.fields.length
+                ? h('div', { className: 'lc-jvObjFields' }, ...obj.fields.map((f, i) => h('span', { key: i, className: 'lc-jvVar' }, h('span', { className: 'lc-jvVarName' }, f.name), h('span', { className: 'lc-jvVarValue' }, f.value))))
+                : null,
+              obj.refs && obj.refs.length
+                ? h('div', { className: 'lc-jvRefs' }, ...obj.refs.map((r, i) => h('span', { key: i, className: 'lc-jvRef' }, `→ ${r.to}${r.label ? ` (${r.label})` : ''}`)))
+                : null,
+            )),
+          )
+          : null,
+      )
+    }
+
+    function JvDispatchCard({ spec, t }) {
+      const resolutionByClass = new Map()
+      for (const item of spec.resolution) {
+        if (!resolutionByClass.has(item.cls)) resolutionByClass.set(item.cls, item)
+      }
+      let hitClass = null
+      for (const layer of spec.hierarchy) {
+        const outcome = resolutionByClass.get(layer.cls)
+        if (outcome && (outcome.outcome === 'overrides' || outcome.outcome === 'declared-here')) {
+          hitClass = layer.cls
+          break
+        }
+      }
+      return h(
+        'div',
+        { className: 'lc-jv' },
+        h(
+          'div',
+          { className: 'lc-jvCallRow' },
+          h('span', { className: 'lc-jvCall' }, spec.call.expr),
+          h('span', { className: 'lc-jvCallMeta' }, `${t('javavizDeclared')} ${spec.call.declaredType}`),
+          h('span', { className: 'lc-jvCallMeta' }, `${t('javavizRuntime')} ${spec.runtimeClass}`),
+        ),
+        spec.code
+          ? h(JavaCodeBlock, { code: spec.code, highlight: null, errorKinds: null, ariaLabel: t('javavizCode') })
+          : null,
+        h(
+          'div',
+          { className: 'lc-jvChain' },
+          h('p', { className: 'lc-jvSec' }, t('javavizSearchOrder')),
+          ...spec.hierarchy.map((layer, index) => {
+            const outcome = resolutionByClass.get(layer.cls)
+            const hit = layer.cls === hitClass
+            return h(
+              'div',
+              { key: index, className: 'lc-jvChainItem', 'data-hit': hit ? 'true' : 'false', 'data-outcome': outcome ? outcome.outcome : 'missing' },
+              h('span', { className: 'lc-jvChainClass' }, layer.cls),
+              layer.methods && layer.methods.length ? h('span', { className: 'lc-jvChainMethods' }, layer.methods.join(' · ')) : null,
+              outcome && outcome.outcome !== 'missing' ? h('span', { className: 'lc-jvChainOutcome' }, outcome.outcome === 'overrides' || outcome.outcome === 'declared-here' ? t('javavizHit') : outcome.outcome) : null,
+              outcome && outcome.note ? h('span', { className: 'lc-jvChainNote' }, outcome.note) : null,
+              hit ? h('span', { className: 'lc-jvChainHitMark', 'aria-hidden': 'true' }, '✓') : null,
+            )
+          }),
+        ),
+        spec.result
+          ? h(
+            'div',
+            { className: 'lc-jvResult' },
+            h('span', { className: 'lc-jvSec' }, t('javavizExecutes')),
+            h('span', { className: 'lc-jvCall' }, spec.result.executes),
+            spec.result.note ? h('p', { className: 'lc-jvSay' }, spec.result.note) : null,
+          )
+          : null,
+      )
+    }
+
+    function JvErrorsCard({ spec, t }) {
+      const errorKinds = new Map()
+      for (const item of spec.errors) {
+        if (!errorKinds.has(item.line)) errorKinds.set(item.line, item.errKind)
+      }
+      const kindLabel = {
+        compile: t('javavizErrCompile'),
+        runtime: t('javavizErrRuntime'),
+        logic: t('javavizErrLogic'),
+      }
+      return h(
+        'div',
+        { className: 'lc-jv' },
+        h(JavaCodeBlock, { code: spec.code, highlight: null, errorKinds, ariaLabel: t('javavizCode') }),
+        h(
+          'div',
+          { className: 'lc-jvErrList' },
+          ...spec.errors.map((item, index) => h(
+            'div',
+            { key: index, className: 'lc-jvErr', 'data-ekind': item.errKind },
+            h(
+              'div',
+              { className: 'lc-jvErrHead' },
+              h('span', { className: 'lc-jvErrKind' }, kindLabel[item.errKind] || item.errKind),
+              h('span', { className: 'lc-jvErrLine' }, `${t('javavizErrLine')}${item.line}${t('javavizErrLineSuffix')}${item.col ? `:${item.col}` : ''}`),
+            ),
+            h('p', { className: 'lc-jvErrMsg' }, item.message),
+            item.fix ? h('p', { className: 'lc-jvErrFix' }, h('span', { className: 'lc-jvErrLabel' }, t('javavizFix')), item.fix) : null,
+            item.explain ? h('p', { className: 'lc-jvErrWhy' }, h('span', { className: 'lc-jvErrLabel' }, t('javavizWhy')), item.explain) : null,
+          )),
+        ),
+        spec.runOutput
+          ? h('div', { className: 'lc-jvRunOut' }, h('p', { className: 'lc-jvSec' }, t('javavizRunOutput')), h('pre', { className: 'lc-jvIo' }, spec.runOutput))
+          : null,
+      )
+    }
+
+    function JavaVizCard({ spec, t, code }) {
+      const labels = {
+        walkthrough: t('javavizKindWalkthrough'),
+        trace: t('javavizKindTrace'),
+        oop: t('javavizKindOop'),
+        dispatch: t('javavizKindDispatch'),
+        errors: t('javavizKindErrors'),
+      }
+      const label = labels[spec.kind] || 'javaviz'
+      const title = spec.title || label
+      let Body = JvWalkthroughCard
+      if (spec.kind === 'trace') Body = JvTraceCard
+      else if (spec.kind === 'oop') Body = JvOopCard
+      else if (spec.kind === 'dispatch') Body = JvDispatchCard
+      else if (spec.kind === 'errors') Body = JvErrorsCard
+
+      return h(
+        'section',
+        { className: 'lc-viz lc-jvCard', 'data-kind': spec.kind, 'aria-label': title },
+        h(
+          'header',
+          { className: 'lc-vizHead' },
+          h('span', { className: 'lc-vizBadge' }, label),
+          spec.title ? h('h4', { className: 'lc-vizTitle' }, title) : null,
+        ),
+        spec.note ? h('p', { className: 'lc-vizNote' }, spec.note) : null,
+        h('div', { className: 'lc-vizBody' }, h(Body, { key: code, spec, t })),
+        h('p', { className: 'lc-jvDemo' }, t('javavizDemoNote')),
+      )
+    }
+
+    function JavavizFenceLayer(props) {
+      const code = typeof props.code === 'string' ? props.code : ''
+      const t = vizTranslator(props.t)
+      const parsed = React.useMemo(() => parseJavaviz(code), [code])
+      if (props.streaming) return props.children
+      if (!parsed.ok) {
+        return h(VizBadgeError, { t, code, error: parsed.error, title: t('javavizInvalidTitle'), desc: t('javavizInvalidDesc') })
+      }
+      return h(
+        VizErrorBoundary,
+        { t, code, fallbackTitle: t('javavizInvalidTitle'), fallbackDesc: t('javavizInvalidDesc') },
+        h(JavaVizCard, { key: code, spec: parsed.value, t, code }),
+      )
+    }
+
     function MathVizFenceLayer(props) {
       const code = typeof props.code === 'string' ? props.code : ''
       const t = vizTranslator(props.t)
@@ -2967,6 +4025,9 @@ window.__ModuleLoader__.load({
       quizParseConstant,
       quizReferenceText,
       quizInputDisplay,
+      parseJavaviz,
+      javaTokenize,
+      JAVA_VIZ_LIMITS,
     }
 
     return {
@@ -3015,6 +4076,17 @@ window.__ModuleLoader__.load({
               locale: NS,
             },
             QuizFenceLayer,
+          ),
+        )
+        ctx.slots.inject('conversation.chat.markdown.fence', () =>
+          ctx.slots.register(
+            {
+              name: 'conversation.chat.markdown.fence',
+              key: 'javaviz',
+              id: '@local/learning-companion/fence/javaviz',
+              locale: NS,
+            },
+            JavavizFenceLayer,
           ),
         )
         ctx.slots.inject('shell.overlay', () =>

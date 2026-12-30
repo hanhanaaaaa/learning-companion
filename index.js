@@ -23,7 +23,7 @@ const RECORD_KEY = 'global'
 const API_PATH = '/learning-companion/api'
 const MAX_BODY_BYTES = 16 * 1024
 const STYLE_VALUES = new Set(SUPPORTED_STYLES)
-const BOOLEAN_KEYS = ['teachingEnabled', 'visualizationEnabled', 'interactiveEnabled']
+const BOOLEAN_KEYS = ['teachingEnabled', 'visualizationEnabled', 'interactiveEnabled', 'javaVizEnabled']
 const SETTING_KEYS = new Set([...BOOLEAN_KEYS, 'style'])
 const TEACHING_RETIREMENT_NOTICE =
   '学习伴侣的教学指引已停用，请恢复你平时的对话方式。'
@@ -33,6 +33,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   style: 'natural',
   visualizationEnabled: true,
   interactiveEnabled: true,
+  javaVizEnabled: true,
 })
 
 /** Keep defaults/validation in one place so the table schema and HTTP layer agree. */
@@ -45,6 +46,7 @@ function normalizeSettings(value) {
     style: DEFAULT_SETTINGS.style,
     visualizationEnabled: DEFAULT_SETTINGS.visualizationEnabled,
     interactiveEnabled: DEFAULT_SETTINGS.interactiveEnabled,
+    javaVizEnabled: DEFAULT_SETTINGS.javaVizEnabled,
     updatedAt: 0,
   }
   for (const key of BOOLEAN_KEYS) {

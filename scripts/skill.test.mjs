@@ -107,9 +107,22 @@ test('SKILL.md describes the real mathviz surface and does not claim missing wid
   for (const kind of ['matrix', 'gaussian', 'determinant', 'vector', 'transform', 'function', 'derivation']) {
     assert.match(skill.content, new RegExp(kind))
   }
-  assert.match(skill.content, /没有 Java 执行动画或 Mermaid 图形渲染/)
+  assert.match(skill.content, /没有 Mermaid 图形渲染/)
   assert.match(skill.content, /不提前泄露|不要提前|不要先放出/)
   assert.doesNotMatch(skill.content, /我刚刚为你生成了一个可交互的高斯消元动画/)
+})
+
+test('SKILL.md describes the real javaviz surface and stays honest about it', () => {
+  const skill = loadTeachingSkill()
+  assert.match(skill.content, /```javaviz/)
+  for (const kind of ['walkthrough', 'trace', 'oop', 'dispatch', 'errors']) {
+    assert.match(skill.content, new RegExp(kind))
+  }
+  assert.match(skill.content, /不是真实运行结果|不会编译或运行 Java/)
+  assert.match(skill.content, /Java 可视化已关闭/)
+  const guide = readFileSync(path.join(SKILL_DIRECTORY, 'references/visualization-guidelines.md'), 'utf8')
+  assert.match(guide, /javaviz/)
+  assert.doesNotMatch(guide, /还不提供 Java 执行动画/)
 })
 
 test('SKILL.md describes the real quiz surface and stays honest about practice cards', () => {

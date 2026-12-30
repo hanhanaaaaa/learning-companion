@@ -1,8 +1,8 @@
-# Learning Companion 技术报告（第三、四、五阶段）
+# Learning Companion 技术报告（第三、四、五、六阶段）
 
 - 更新时间：2026-12-30
 - 对应宿主：DeepSeek Harness `0.3.0-rc.5`
-- 对应插件：`@local/learning-companion` `0.5.0`
+- 对应插件：`@local/learning-companion` `0.6.0`
 - 报告范围：自然教学人格、三种讲解风格、动态系统提示词注入、原生教学 Skill，第四阶段的数学可视化，以及第五阶段的互动练习卡；不包含 Java 可视化或学习进度。
 - 第 1–8 节为第三阶段主体；第 9 节记录第四阶段的增量实现与接口；第 10 节记录第五阶段的增量实现与判分逻辑。
 
@@ -369,3 +369,41 @@ ctx.slots.inject('conversation.chat.markdown.fence', () =>
 2. 提示词要求 `explanation` 必填、客户端按可选处理——宽容不对称（缺解析时只是少一个按钮，不出错误卡）。
 3. 填空对内部空格敏感，依赖模型列全常见写法。
 4. 无多选题、无代码练习、无错题重练（属后续阶段）；英文 UI 未实测。
+
+## 11. 第六阶段：Java 执行可视化（javaviz）
+
+### 11.1 范围与结果
+
+- 定位（审查意见）：帮学生**看懂执行过程**，不是重造 IDE；插件不编译、不运行、不调试 Java，围栏内容全部是模型人工推演的**演示数据**，卡片脚注固定声明这一点。
+- 交付：`javaviz` 围栏 + 五种卡片（walkthrough / trace / oop / dispatch / errors）、本地词法高亮 `javaTokenize`、第五个偏好字段 `javaVizEnabled`（Host 存储 / HTTP 校验 / 设置开关 / 提示词契约四层贯通）。
+- 版本 `0.6.0`；无新增依赖；`javaviz.test.mjs` 70 项，全套 368/368（mathviz 计数同时从手写 28 更正为动态 165）。
+
+### 11.2 官方接口
+
+- 与 mathviz / quiz 相同：`ctx.slots.inject('conversation.chat.markdown.fence', { key: 'javaviz', id: '@local/learning-companion/fence/javaviz', locale, render })`；流式未闭合围栏原样透传，闭合后解析。
+- 设置开关沿用 `SwitchRow` 组件与 `controller.update({ javaVizEnabled })`；提示词在 `buildTeachingPrompt` 中按开关注入 `JAVA_VIZ_GUIDANCE`（五 kind 协议、诚实边界、一次一卡）或 `JAVA_VIZ_OFF_GUIDANCE`（显式禁用，防止沿用上文卡片习惯——第四阶段教训的直接应用）。
+
+### 11.3 输入协议与安全边界
+
+- 信封：正文 trim 后必须是非空、≤24000 字符的合法 JSON 对象；`kind` ∈ 五种；严格 allow-list，未知字段直接拒绝（错误卡列出字段名），不静默丢弃。
+- 分层校验器：`javavizWalkthrough / Trace / Oop / Dispatch / Errors` 各自检查必填、类型、枚举（如 `errors.kind ∈ compile|runtime|logic`、`resolution.outcome ∈ overrides|inherited|declared-here|missing`）、数量与长度上限（`JAVA_VIZ_LIMITS`），行号必须在代码行数内，`lineCount(javaCode) ≤ 120`。
+- 归一化：`oop.object.class`、`dispatch.*.class`、`errors.item.kind` 等保留字冲突字段在校验后重命名为 `cls` / `errKind` 供组件使用；`extends` 原样保留（仅作为数据读取，绝不进入 JSX 展开）。
+- 渲染安全：组件全部走 React 文本节点与内联 style，无 `eval` / `new Function` / `innerHTML` / `dangerouslySetInnerHTML`；高亮由本地 tokenizer 产出 `{type,text}` 平面 token 数组，模型无法注入样式或标记。
+
+### 11.4 高亮与算法
+
+- `javaTokenize(source)`：单遍扫描，顺序处理 块/行注释（块注释跨行为单 token）→ 字符串/字符（转义容错）→ 数字（hex、二进制、下划线分隔、指数、类型后缀）→ 标识符/关键字/字面量/类型名 → 注解 → 运算符（`JV_OPERATORS` 按长度降序最长匹配，含 `->`、`::`、`>>>=`、`...`）→ 标点/换行；对任意输入不抛异常，未识别字符归入 punct。
+- trace 步进复用 `useVizStepper`（1.5s 自动播放、边界禁用、重播）；变量表按 `changed` 高亮；调用栈按数组序自栈底渲染、末帧高亮。
+- dispatch 查找链按 `hierarchy` 顺序自下而上绘制，`resolution.outcome` 决定命中/跳过样式，`result.executes` 作为结论 chip。
+
+### 11.5 交互与渲染验收
+
+- 真实会话 7 轮（`docs/evidence/sixth-stage/`）：oop+dispatch 同轮产出并附 quiz 回归；trace 18 步 CUA 实测步进/回退/重播；errors 三错误逐条定位；模型原样复述畸形围栏 → 「这张卡片暂时无法显示」错误徽标 + 解析失败原因 + 可展开原文；关闭开关后本轮 system 提示词实测携带禁用文案、回答改用普通代码块 + 文字，quiz 卡不受影响；重开后契约恢复。
+
+### 11.6 已知限制
+
+1. 演示数据质量依赖模型推演，插件无法校验其与真实 JVM 行为一致（只能校验与展示代码的行号对应关系）。
+2. 关闭开关是提示词层控制，fence 始终注册（与 mathviz / quiz 相同，TODO 有硬拦截方案）。
+3. 用户消息气泡不渲染围栏，错误徽标路径只能由助手回复触发。
+4. dispatch 不覆盖 `super` 多级链与接口默认方法冲突；高亮是词法级，`var`/泛型/record 按标识符着色。
+5. 英文 UI 词典未实测；单模型单会话验证。

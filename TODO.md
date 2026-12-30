@@ -1,6 +1,6 @@
 # Learning Companion 待办
 
-> **第五阶段已通过审查验收（2026-12-30）**；当前开发**第六阶段：Java 编程教学可视化与代码执行过程分析**。
+> **第六阶段（Java 编程教学可视化 javaviz）已完成开发与真实对话验收（2026-12-30），等待审查**；第五阶段已通过验收。
 
 ## 已勾选：第五阶段（2026-12-29）
 
@@ -16,6 +16,28 @@
 - [x] 版本 `0.5.0`；更新 `PROJECT_STATUS.md`、`DEVELOPMENT_LOG.md`、`TODO.md`；设置恢复默认（互动练习开）。
 - [x] 暂停开发，等待审查；不开始第六阶段。
 - [x] 2026-12-30 审查：**通过验收**，允许进入第六阶段；4 条非阻断意见（quiz 关闭非硬拦截、explanation 校验不一致、作答状态不持久化、判分结果不回传模型）转入下方清单，不返工、不扩题型。
+
+## 已勾选：第六阶段（2026-12-30）
+
+- [x] 沿用 `conversation.chat.markdown.fence`，新注册 key `javaviz`；与 mathviz、quiz 互不影响。
+- [x] 严格 allow-list 的 javaviz JSON 协议：`walkthrough` / `trace` / `oop` / `dispatch` / `errors` 五种 kind，尺寸/数量/长度/行号上限，未知字段报错不静默；信封 ≤24000 字符。
+- [x] 本地 Java 词法高亮 `javaTokenize`（无高亮库、无 eval、不运行代码）；卡片脚注固定标注"演示数据，非真实执行"。
+- [x] 五种卡片交互：walkthrough/trace 复用步进器（上一步/下一步/重播，CUA 实测）；trace 变量变化高亮 + 调用栈 + 输入输出；oop 类框 + 继承 + 对象引用；dispatch 自下而上查找链与命中/跳过；errors 错误行高亮 + 修复建议 + 原理。
+- [x] 第五个偏好字段 `javaVizEnabled` 贯通：Host 存储 / `sanitizePatch` / 设置弹层「Java 可视化」开关 / `JAVA_VIZ_GUIDANCE` 与 `JAVA_VIZ_OFF_GUIDANCE` 提示词（与可视化、互动练习开关独立）。
+- [x] 更新 `teaching-companion/SKILL.md` 与 `scripts/skill.test.mjs`（javaviz 五 kind 协议与诚实边界）。
+- [x] 单元测试：javaviz 70/70、quiz 94/94、prompt 14/14、skill 7/7、host 18/18、mathviz 165/165（计数改动态汇总），合计 **368/368**。
+- [x] 真实对话验收（7 轮、8 张截图 + 转录 + 原始日志，`docs/evidence/sixth-stage/`）：oop+dispatch 同轮、trace 18 步实测、errors 三错定位、畸形围栏错误徽标、关闭后代码块+文字（quiz 回归）、重新开启契约恢复、第四/五阶段未回退。
+- [x] 版本 `0.6.0`；更新 `SIXTH_STAGE_VERIFICATION.md`、`PROJECT_STATUS.md`、`TECHNICAL_REPORT.md` §11、`DEVELOPMENT_LOG.md`、`README.md`、`TODO.md`；设置恢复默认（Java 可视化开）。
+- [x] 暂停开发，等待审查；不开始第七阶段。
+
+## 第六阶段的可选改进（不阻断本阶段验收）
+
+- [ ] **dispatch 深水区**：`super.m()` 多级链、接口默认方法冲突（diamond）未覆盖；oop `refs` 引用箭头未在真实对话出卡验证（单测已覆盖）。
+- [ ] **walkthrough 真实出卡**：验收对话中模型对逐步讲解选了 trace（同管线）；walkthrough 形态仅单测覆盖，可补一次真实出卡。
+- [ ] **语义级校验**：errors/trace 的行号对应已校验，但推演内容与真实 JVM 行为的一致性无法本地校验；可考虑输出「常见错误模式」自查提示或未来接本机编译器（涉及边界决策，需谨慎）。
+- [ ] **硬拦截**：mathviz / quiz / javaviz 三个 fence 的关闭都仍是提示词层；可在 fence 层读取设置统一拦截（三个开关一起做）。
+- [ ] 高亮是词法级：`var`、泛型参数、record 等按标识符着色；如需更强可加少量语义规则。
+- [ ] 英文 UI（`javaviz*` 词典）未实测。
 
 ## 第五阶段的可选改进（不阻断本阶段验收）
 
