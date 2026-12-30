@@ -1,9 +1,9 @@
 # Learning Companion 项目状态
 
-- 更新时间：2026-12-29（Asia/Shanghai）
+- 更新时间：2026-12-30（Asia/Shanghai）
 - 宿主：DeepSeek Harness `0.3.0-rc.5`（桌面端 profile `desktop`）
 - 插件：`@local/learning-companion`，版本 `0.5.0`
-- 当前阶段：**第五阶段（互动练习卡）已实现并通过单元与真实对话验收；等待审查，随后进入第六阶段。**
+- 当前阶段：**第五阶段已通过审查验收（2026-12-30）；正在开发第六阶段：Java 编程教学可视化与代码执行过程分析。**
 
 ## 当前可用能力
 
@@ -48,6 +48,7 @@
 
 | 验证 | 结果 | 依据 |
 | --- | --- | --- |
+| 审查 | 第五阶段通过验收（2026-12-30） | 审查意见 4 条非阻断问题已转入 TODO（判分回传列为第七阶段重点）；文档入口已统一 |
 | 单元测试 | **158/158 通过** | quiz 94/94、prompt 13/13、skill 6/6、host 17/17、mathviz 28/28 |
 | 真实对话：四种题型 | 通过 | 新会话中自然出题：single（一元二次）、boolean（0 是偶数）、blank（H₂O）、calc（1÷3，tolerance 0.01）全部渲染为卡片，教学节奏一题一停 |
 | 真实对话：判分与重试闭环 | 通过 | single 先错后对（第 2 次作答）；提示块、解析块、答错后参考答案、答对后隐藏参考答案均正确；boolean 错答后 ✓ 参考答案高亮正确选项 |
@@ -82,6 +83,8 @@
 
 ## 证据与文档
 
+- 第五阶段实测报告：[`FIFTH_STAGE_VERIFICATION.md`](FIFTH_STAGE_VERIFICATION.md)
+- 真实会话转录、原始日志、21 张截图与 SHA-256：[`docs/evidence/fifth-stage/`](docs/evidence/fifth-stage/)
 - 第四阶段实测报告：[`FOURTH_STAGE_VERIFICATION.md`](FOURTH_STAGE_VERIFICATION.md)
 - 真实会话转录：[`docs/evidence/fourth-stage/mathviz-session.md`](docs/evidence/fourth-stage/mathviz-session.md)
 - 原始日志、20 张截图与 SHA-256：[`docs/evidence/fourth-stage/`](docs/evidence/fourth-stage/)
@@ -118,5 +121,6 @@
 
 ## 下一步
 
-- 等待对第五阶段的审查（代码、真实对话表现、上述限制）。
-- 审查通过后才进入第六阶段（Java 可视化）；当前不提前开发。
+- 第六阶段开发中：**Java 编程教学可视化与代码执行过程分析**（语法高亮与逐行讲解、变量与表达式变化、方法调用与调用栈、类与对象关系、继承 / super / 重写、多态与运行时方法、错误定位、算法执行过程）。
+- 边界（审查意见）：做"看懂执行过程"的可视化，不做完整 Java IDE；不做真实代码执行。
+- 审查意见遗留项跟进：判分结果回传对话（高优先，并入第七阶段）、quiz/可视化关闭硬拦截（中）、explanation 校验一致性（中）、作答状态持久化（低）。

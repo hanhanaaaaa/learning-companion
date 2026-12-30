@@ -1,6 +1,6 @@
 # Learning Companion
 
-面向 DeepSeek Harness 的原生教学增强插件。**第五阶段：互动练习卡（quiz）已完成并通过真实对话验收**；Java 可视化与学习记录尚未开始。
+面向 DeepSeek Harness 的原生教学增强插件。**第五阶段：互动练习卡（quiz）已通过审查验收（2026-12-30）**；当前开发 **第六阶段：Java 编程教学可视化与代码执行过程分析**；学习记录尚未开始。
 
 - 插件 ID：`@local/learning-companion`
 - 当前版本：`0.5.0`（第四阶段 `0.4.0`，第三阶段 `0.3.0`）
@@ -54,7 +54,7 @@ learning-companion/
 ├─ FIFTH_STAGE_VERIFICATION.md   第五阶段实测、缺陷复盘、证据索引
 ├─ FOURTH_STAGE_VERIFICATION.md  第四阶段实测、缺陷复盘、证据索引
 ├─ THIRD_STAGE_VERIFICATION.md   第三阶段实测与证据索引
-├─ TECHNICAL_REPORT.md      实现与接口说明（第三、四阶段）
+├─ TECHNICAL_REPORT.md      实现与接口说明（第三、四、五阶段）
 ├─ DEVELOPMENT_LOG.md       分阶段开发日志
 ├─ TODO.md                  后续待办与未验证项
 ├─ docs/DETAIL.md           插件详情页
